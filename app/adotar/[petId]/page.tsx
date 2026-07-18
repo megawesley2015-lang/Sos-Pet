@@ -204,7 +204,7 @@ export default async function AdotarPetPage({ params }: { params: { petId: strin
                     ))}
                   </ul>
                   <p className="mt-3 flex items-start gap-1.5 text-xs text-fg-muted">
-                    <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-brand-400" />
+                    <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0 text-brand-500" />
                     Informações fornecidas pela ONG responsável. Sempre consulte um veterinário.
                   </p>
                 </div>

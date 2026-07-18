@@ -195,7 +195,7 @@ export default async function AdotarPage({
                   href={value ? `/adotar?species=${value}` : "/adotar"}
                   className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     (searchParams.species ?? "") === value
-                      ? "bg-brand-500 text-white shadow-glow-brand"
+                      ? "bg-brand-500 text-white shadow-warm-card"
                       : "border border-warm-200 bg-white text-fg-muted hover:border-brand-300 hover:text-brand-600"
                   }`}
                 >
