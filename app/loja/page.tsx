@@ -138,7 +138,7 @@ export default async function LojaPage({
             <p className="text-fg-muted">Nenhum produto disponível nesta categoria.</p>
             <Link
               href="/loja"
-              className="mt-4 inline-block text-sm text-brand-400 hover:underline"
+              className="mt-4 inline-block text-sm text-brand-500 hover:underline"
             >
               Ver todos os produtos →
             </Link>

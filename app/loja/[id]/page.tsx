@@ -99,7 +99,7 @@ export default async function ProdutoDetalhe({
 
             {/* Preço */}
             <div className="mt-6 flex items-baseline gap-3">
-              <span className="font-display text-3xl font-black text-brand-400">
+              <span className="font-display text-3xl font-black text-brand-500">
                 {fmt(typedProduct.price_cents)}
               </span>
               {typedProduct.original_price_cents && (
