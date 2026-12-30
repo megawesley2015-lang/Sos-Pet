@@ -111,9 +111,9 @@ export default async function OngDashboardPage() {
   };
   const HEALTH_COLOR: Record<string, string> = {
     healthy: "text-success bg-success/10 border-success/30",
-    recovering: "text-brand-300 bg-brand-500/10 border-brand-500/30",
+    recovering: "text-brand-700 bg-brand-500/10 border-brand-500/30",
     critical: "text-danger bg-danger/10 border-danger/30",
-    treated: "text-cyan-300 bg-cyan-500/10 border-cyan-500/20",
+    treated: "text-[#0F6E56] bg-[#E1F5EE] border-[#20B2AA]/30",
   };
   const STATUS_LABEL: Record<string, string> = {
     available: "Disponível",
@@ -132,8 +132,8 @@ export default async function OngDashboardPage() {
       value: totalPets ?? 0,
       sub: "Disponíveis e em lar temporário",
       icon: PawPrint,
-      color: "text-cyan-400",
-      bg: "bg-cyan-500/10 border-cyan-500/20",
+      color: "text-[#0F6E56]",
+      bg: "bg-[#E1F5EE] border-[#20B2AA]/30",
       href: "/ong/pets",
     },
     {
@@ -142,7 +142,7 @@ export default async function OngDashboardPage() {
       sub: "Registros médicos totais",
       icon: FileText,
       color: "text-fg-muted",
-      bg: "bg-ink-600/40 border-white/10",
+      bg: "bg-warm-50 border-warm-200",
       href: "/ong/prontuarios",
     },
     {
@@ -150,7 +150,7 @@ export default async function OngDashboardPage() {
       value: adoptedPets ?? 0,
       sub: "Total histórico",
       icon: Heart,
-      color: "text-brand-400",
+      color: "text-brand-600",
       bg: "bg-brand-500/10 border-brand-500/20",
       href: "/ong/adocoes",
     },
@@ -160,7 +160,7 @@ export default async function OngDashboardPage() {
       sub: "Medicamentos em curso",
       icon: Pill,
       color: "text-fg-muted",
-      bg: "bg-ink-600/40 border-white/10",
+      bg: "bg-warm-50 border-warm-200",
       href: "/ong/pets",
     },
     {
@@ -168,8 +168,8 @@ export default async function OngDashboardPage() {
       value: vaccineDueCount,
       sub: "Doses vencidas ou a vencer",
       icon: Syringe,
-      color: vaccineDueCount > 0 ? "text-brand-400" : "text-fg-muted",
-      bg: vaccineDueCount > 0 ? "bg-brand-500/10 border-brand-500/30" : "bg-ink-600/40 border-white/10",
+      color: vaccineDueCount > 0 ? "text-brand-600" : "text-fg-muted",
+      bg: vaccineDueCount > 0 ? "bg-brand-500/10 border-brand-500/30" : "bg-warm-50 border-warm-200",
       alert: vaccineDueCount > 0,
       href: "/ong/pets",
     },
@@ -179,7 +179,7 @@ export default async function OngDashboardPage() {
       sub: "Precisam de atenção urgente",
       icon: AlertTriangle,
       color: (criticalPets ?? 0) > 0 ? "text-danger" : "text-fg-muted",
-      bg: (criticalPets ?? 0) > 0 ? "bg-danger/10 border-danger/30" : "bg-ink-600/40 border-white/10",
+      bg: (criticalPets ?? 0) > 0 ? "bg-danger/10 border-danger/30" : "bg-warm-50 border-warm-200",
       alert: (criticalPets ?? 0) > 0,
       href: "/ong/pets?health=critical",
     },
@@ -238,7 +238,7 @@ export default async function OngDashboardPage() {
           <Link
             key={label}
             href={href}
-            className={`relative rounded-xl border p-5 transition hover:brightness-110 ${bg}`}
+            className={`relative rounded-xl border p-5 shadow-warm-card transition hover:shadow-warm-hover ${bg}`}
           >
             {alert && (
               <span className="absolute right-3 top-3 h-2 w-2 animate-pulse rounded-full bg-brand-500" />
@@ -254,7 +254,7 @@ export default async function OngDashboardPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Últimos 5 pets resgatados */}
         {recentPets && recentPets.length > 0 && (
-          <div className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+          <div className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-fg">Últimos resgatados</h2>
               <Link href="/ong/pets" className="text-xs text-fg-muted hover:text-fg">
@@ -266,7 +266,7 @@ export default async function OngDashboardPage() {
                 <Link
                   key={pet.id}
                   href={`/ong/pets/${pet.id}`}
-                  className="flex items-center gap-3 rounded-lg bg-ink-600/40 px-3 py-2.5 transition hover:bg-ink-600/70"
+                  className="flex items-center gap-3 rounded-lg bg-warm-50 px-3 py-2.5 transition hover:bg-warm-100"
                 >
                   <span className="text-xl">
                     {pet.species === "dog" ? "🐶" : pet.species === "cat" ? "🐱" : "🐾"}
@@ -275,7 +275,7 @@ export default async function OngDashboardPage() {
                     <p className="truncate text-sm font-medium text-fg">
                       {pet.name ?? "Sem nome"}
                       {pet.is_castrated && (
-                        <span className="ml-1.5 text-[10px] font-bold text-cyan-400">✓ Castrado</span>
+                        <span className="ml-1.5 text-[10px] font-bold text-[#0F6E56]">✓ Castrado</span>
                       )}
                     </p>
                     <p className="text-xs text-fg-subtle">
@@ -296,7 +296,7 @@ export default async function OngDashboardPage() {
 
         {/* Vacinas vencendo */}
         {vaccinesDue && vaccinesDue.length > 0 && (
-          <div className="rounded-xl border border-brand-500/20 bg-ink-700/50 p-5">
+          <div className="rounded-xl border border-brand-500/20 bg-white p-5 shadow-warm-card">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-fg">💉 Vacinas (próx. 30 dias)</h2>
             </div>
@@ -309,14 +309,14 @@ export default async function OngDashboardPage() {
                   <Link
                     key={v.id}
                     href={`/ong/pets/${v.pet_id}/vacinas`}
-                    className="flex items-center gap-3 rounded-lg bg-ink-600/40 px-3 py-2.5 transition hover:bg-ink-600/70"
+                    className="flex items-center gap-3 rounded-lg bg-warm-50 px-3 py-2.5 transition hover:bg-warm-100"
                   >
                     <span className="text-xl">💉</span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium text-fg">{petName}</p>
                       <p className="text-xs text-fg-subtle">{v.vaccine_name}</p>
                     </div>
-                    <span className={`text-xs font-bold ${isOverdue ? "text-danger" : "text-brand-300"}`}>
+                    <span className={`text-xs font-bold ${isOverdue ? "text-danger" : "text-brand-700"}`}>
                       {isOverdue ? "⚠️ Atrasada" : new Date(v.next_dose_date!).toLocaleDateString("pt-BR")}
                     </span>
                   </Link>
@@ -328,7 +328,7 @@ export default async function OngDashboardPage() {
 
         {/* Acompanhamentos pendentes */}
         {followUpDue && followUpDue.length > 0 && (
-          <div className="rounded-xl border border-cyan-500/20 bg-ink-700/50 p-5 lg:col-span-2">
+          <div className="rounded-xl border border-[#20B2AA]/20 bg-white p-5 shadow-warm-card lg:col-span-2">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-sm font-semibold text-fg">📋 Acompanhamentos pendentes</h2>
               <Link href="/ong/adocoes" className="text-xs text-fg-muted hover:text-fg">
@@ -348,7 +348,7 @@ export default async function OngDashboardPage() {
                   <Link
                     key={adoption.id}
                     href={`/ong/adocoes/${adoption.id}`}
-                    className="flex items-center gap-3 rounded-lg bg-ink-600/40 px-3 py-2.5 transition hover:bg-ink-600/70"
+                    className="flex items-center gap-3 rounded-lg bg-warm-50 px-3 py-2.5 transition hover:bg-warm-100"
                   >
                     <span className="text-xl">{emoji}</span>
                     <div className="min-w-0 flex-1">
@@ -362,7 +362,7 @@ export default async function OngDashboardPage() {
                           <span className="text-fg-subtle">30d: {new Date(adoption.follow_up_30_date).toLocaleDateString("pt-BR")}</span>
                         ) : null}
                         {f90overdue ? (
-                          <span className="font-bold text-brand-300">⚠️ 90d: pendente</span>
+                          <span className="font-bold text-brand-700">⚠️ 90d: pendente</span>
                         ) : adoption.follow_up_90_date ? (
                           <span className="text-fg-subtle">90d: {new Date(adoption.follow_up_90_date).toLocaleDateString("pt-BR")}</span>
                         ) : null}

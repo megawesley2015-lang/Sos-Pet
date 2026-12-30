@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Loader2, ShoppingCart, Trash2 } from 'lucide-react'
 import Link from 'next/link'
@@ -16,8 +16,13 @@ export default function CheckoutPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  useEffect(() => {
+    if (items.length === 0) {
+      router.replace('/loja')
+    }
+  }, [items.length, router])
+
   if (items.length === 0) {
-    router.replace('/loja')
     return null
   }
 

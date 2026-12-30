@@ -3,16 +3,15 @@
 import { useState, useTransition } from 'react'
 import { useSearchFilters } from '@/hooks/useSearchFilters'
 
-const KIND_OPTIONS = [
+const KIND_CHIPS = [
   { value: '',      label: 'Todos' },
-  { value: 'lost',  label: '🐾 Perdidos' },
-  { value: 'found', label: '🔍 Encontrados' },
+  { value: 'lost',  label: 'Perdidos' },
+  { value: 'found', label: 'Encontrados' },
 ]
-const SPECIES_OPTIONS = [
-  { value: '',      label: 'Todas' },
-  { value: 'dog',   label: 'Cachorro' },
-  { value: 'cat',   label: 'Gato' },
-  { value: 'other', label: 'Outro' },
+const SPECIES_CHIPS = [
+  { value: 'dog',   label: '🐶 Cães' },
+  { value: 'cat',   label: '🐱 Gatos' },
+  { value: 'other', label: '🐾 Outros' },
 ]
 const SIZE_OPTIONS = [
   { value: '',       label: 'Qualquer porte' },
@@ -28,31 +27,30 @@ const RADIUS_OPTIONS = [
   { value: 20, label: '20 km' },
 ]
 
-const selectCls = `
-  rounded-lg border border-border
-  bg-bg-raised
-  text-fg-muted
-  px-3 py-2 text-sm cursor-pointer
+// ── Estilos base (pílula, alinhados ao mockup) ──
+const chipBase = 'rounded-full border px-4 py-2 text-[13px] font-semibold cursor-pointer transition-all duration-150'
+const chipIdle = 'border-border bg-bg text-fg-muted hover:border-brand-400 hover:text-brand-text'
+
+const fieldCls = `
+  rounded-full border border-border bg-bg
+  text-fg-muted px-4 py-2 text-sm cursor-pointer
   hover:border-border-strong
-  focus:border-brand-500/60
-  focus:outline-none focus:ring-2 focus:ring-brand-500/20
+  focus:border-brand-500/60 focus:outline-none focus:ring-2 focus:ring-brand-500/20
   transition-all duration-200
 `.trim()
 
-const inputCls = `${selectCls} min-w-[120px]`
+const inputCls = `${fieldCls} min-w-[130px] cursor-text`
 
 export function FilterBar() {
   const { filters, setFilter, clearFilters, activeFilterCount, requestLocation } = useSearchFilters()
-  const [geoError, setGeoError]   = useState<string | null>(null)
-  const [, startTransition]       = useTransition()
+  const [geoError, setGeoError] = useState<string | null>(null)
+  const [, startTransition]     = useTransition()
 
   const proximityActive = filters.lat !== undefined && filters.lng !== undefined
 
   function handleSetFilter(key: Parameters<typeof setFilter>[0], value: string | number | undefined) {
-    startTransition(() => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      setFilter(key, value as any)
-    })
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    startTransition(() => setFilter(key, value as any))
   }
 
   function handleClear() {
@@ -74,52 +72,81 @@ export function FilterBar() {
   }
 
   return (
-    <div className="space-y-3" aria-label="Filtros de pesquisa">
-      <div className="flex flex-wrap items-center gap-3 py-2">
+    <div
+      className="mb-8 rounded-2xl border border-border bg-bg-raised p-4 shadow-card sm:p-5"
+      aria-label="Filtros de pesquisa"
+    >
+      {/* ── Chips: tipo + espécie ── */}
+      <div className="flex flex-wrap items-center gap-2">
+        {KIND_CHIPS.map((o) => {
+          const active = (filters.kind ?? '') === o.value
+          const activeCls =
+            o.value === 'found'
+              ? 'border-accent bg-accent text-white'
+              : 'border-brand-500 bg-brand-500 text-white'
+          return (
+            <button
+              key={o.value || 'all'}
+              type="button"
+              aria-pressed={active}
+              onClick={() => handleSetFilter('kind', o.value || undefined)}
+              className={`${chipBase} ${active ? activeCls : chipIdle}`}
+            >
+              {o.label}
+            </button>
+          )
+        })}
 
-        {/* ── Filtros existentes ─────────────────────────────────────────── */}
-        <select
-          value={filters.kind ?? ''}
-          onChange={(e) => handleSetFilter('kind', e.target.value || undefined)}
-          aria-label="Filtrar por tipo"
-          className={selectCls}
-        >
-          {KIND_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-        </select>
+        <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden="true" />
 
-        <select
-          value={filters.species ?? ''}
-          onChange={(e) => handleSetFilter('species', e.target.value || undefined)}
-          aria-label="Filtrar por espécie"
-          className={selectCls}
-        >
-          {SPECIES_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-        </select>
+        {SPECIES_CHIPS.map((o) => {
+          const active = filters.species === o.value
+          return (
+            <button
+              key={o.value}
+              type="button"
+              aria-pressed={active}
+              onClick={() => handleSetFilter('species', active ? undefined : o.value)}
+              className={`${chipBase} ${active ? 'border-brand-500 bg-brand-500 text-white' : chipIdle}`}
+            >
+              {o.label}
+            </button>
+          )
+        })}
+      </div>
 
+      {/* ── Campos: cidade, cor, bairro, porte, proximidade ── */}
+      <div className="mt-3 flex flex-wrap items-center gap-2.5 border-t border-border/70 pt-3">
         <input
           key={`city-${activeFilterCount === 0 ? 'clear' : 'set'}`}
           type="text"
           defaultValue={filters.city ?? ''}
-          placeholder="Cidade..."
+          placeholder="Cidade…"
           aria-label="Filtrar por cidade"
           onBlur={(e)    => handleSetFilter('city', e.target.value.trim() || undefined)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSetFilter('city', (e.target as HTMLInputElement).value.trim() || undefined)
-          }}
+          onKeyDown={(e) => { if (e.key === 'Enter') handleSetFilter('city', (e.target as HTMLInputElement).value.trim() || undefined) }}
           className={inputCls}
         />
 
-        {/* ── Novos filtros ──────────────────────────────────────────────── */}
+        <input
+          key={`neighborhood-${activeFilterCount === 0 ? 'clear' : 'set'}`}
+          type="text"
+          defaultValue={filters.neighborhood ?? ''}
+          placeholder="Bairro…"
+          aria-label="Filtrar por bairro"
+          onBlur={(e)    => handleSetFilter('neighborhood', e.target.value.trim() || undefined)}
+          onKeyDown={(e) => { if (e.key === 'Enter') handleSetFilter('neighborhood', (e.target as HTMLInputElement).value.trim() || undefined) }}
+          className={inputCls}
+        />
+
         <input
           key={`color-${activeFilterCount === 0 ? 'clear' : 'set'}`}
           type="text"
           defaultValue={filters.color ?? ''}
-          placeholder="Cor (ex: marrom)..."
+          placeholder="Cor (ex: caramelo)…"
           aria-label="Filtrar por cor"
           onBlur={(e)    => handleSetFilter('color', e.target.value.trim() || undefined)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSetFilter('color', (e.target as HTMLInputElement).value.trim() || undefined)
-          }}
+          onKeyDown={(e) => { if (e.key === 'Enter') handleSetFilter('color', (e.target as HTMLInputElement).value.trim() || undefined) }}
           className={inputCls}
         />
 
@@ -127,33 +154,19 @@ export function FilterBar() {
           value={filters.size ?? ''}
           onChange={(e) => handleSetFilter('size', e.target.value || undefined)}
           aria-label="Filtrar por porte"
-          className={selectCls}
+          className={fieldCls}
         >
           {SIZE_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
         </select>
 
-        <input
-          key={`neighborhood-${activeFilterCount === 0 ? 'clear' : 'set'}`}
-          type="text"
-          defaultValue={filters.neighborhood ?? ''}
-          placeholder="Bairro..."
-          aria-label="Filtrar por bairro"
-          onBlur={(e)    => handleSetFilter('neighborhood', e.target.value.trim() || undefined)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSetFilter('neighborhood', (e.target as HTMLInputElement).value.trim() || undefined)
-          }}
-          className={inputCls}
-        />
-
-        {/* ── Proximidade ────────────────────────────────────────────────── */}
-        <label className="flex items-center gap-2 cursor-pointer select-none text-sm text-fg-muted">
+        <label className="flex cursor-pointer select-none items-center gap-2 text-sm text-fg-muted">
           <input
             type="checkbox"
             checked={proximityActive}
             onChange={toggleProximity}
-            className="w-4 h-4 accent-brand-500"
+            className="h-4 w-4 accent-brand-500"
           />
-          Buscar por proximidade
+          Por proximidade
         </label>
 
         {proximityActive && (
@@ -161,36 +174,25 @@ export function FilterBar() {
             value={filters.radiusKm ?? 5}
             onChange={(e) => handleSetFilter('radiusKm', Number(e.target.value))}
             aria-label="Raio de busca"
-            className={selectCls}
+            className={fieldCls}
           >
-            {RADIUS_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
+            {RADIUS_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
           </select>
         )}
 
-        {/* ── Badge + Limpar ─────────────────────────────────────────────── */}
         {activeFilterCount > 0 && (
-          <>
-            <span className="text-xs font-medium text-brand-500 bg-brand-500/10 px-2 py-1 rounded-full">
-              {activeFilterCount} {activeFilterCount === 1 ? 'filtro ativo' : 'filtros ativos'}
-            </span>
-            <button
-              type="button"
-              onClick={handleClear}
-              className="text-xs text-fg-subtle hover:text-brand-500 transition-colors"
-            >
-              Limpar todos
-            </button>
-          </>
+          <button
+            type="button"
+            onClick={handleClear}
+            className="ml-auto text-xs font-medium text-fg-subtle transition-colors hover:text-brand-text"
+          >
+            Limpar todos ({activeFilterCount})
+          </button>
         )}
       </div>
 
-      {/* ── Erro de geolocalização ─────────────────────────────────────────── */}
       {geoError && (
-        <p role="alert" className="text-xs text-red-400">
-          {geoError}
-        </p>
+        <p role="alert" className="mt-2 text-xs text-red-500">{geoError}</p>
       )}
     </div>
   )

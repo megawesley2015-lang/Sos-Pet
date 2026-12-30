@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   Building2,
+  Crown,
   ExternalLink,
   Eye,
   Globe,
@@ -170,6 +171,12 @@ export default async function PrestadorDetalhePage({ params }: PageProps) {
                 <h1 className="font-display text-2xl font-bold text-fg sm:text-3xl">
                   {capitalizeWords(prestador.nome)}
                 </h1>
+                {prestador.plan === "premium" && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-bold text-brand-500 border border-brand-500/30">
+                    <Crown className="h-3 w-3" />
+                    Premium
+                  </span>
+                )}
                 {prestador.verificado && (
                   <span
                     title="Verificado"

@@ -11,9 +11,9 @@ export const metadata = { title: "Pets — Painel ONG" };
 
 const HEALTH_COLOR: Record<HealthStatus, string> = {
   healthy: "border-success/40 bg-success/10 text-success",
-  recovering: "border-brand-500/40 bg-brand-500/10 text-brand-300",
+  recovering: "border-brand-500/40 bg-brand-500/10 text-brand-700",
   critical: "border-danger/40 bg-danger/10 text-danger",
-  treated: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",
+  treated: "border-[#20B2AA]/40 bg-[#E1F5EE] text-[#0F6E56]",
 };
 
 const HEALTH_LABEL: Record<HealthStatus, string> = {
@@ -31,8 +31,8 @@ const STATUS_LABEL: Record<ShelterPetStatus, string> = {
 };
 
 const STATUS_COLOR: Record<ShelterPetStatus, string> = {
-  available: "text-cyan-300",
-  fostered: "text-brand-300",
+  available: "text-[#0F6E56]",
+  fostered: "text-brand-700",
   adopted: "text-success",
   deceased: "text-fg-subtle",
 };
@@ -126,7 +126,7 @@ export default async function OngPetsPage({
         </div>
         <Link
           href="/ong/pets/novo"
-          className="ml-auto flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-glow-brand transition hover:bg-brand-400"
+          className="ml-auto flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-400"
         >
           <Plus className="h-4 w-4" />
           Cadastrar pet
@@ -134,7 +134,7 @@ export default async function OngPetsPage({
       </div>
 
       {/* Filtros */}
-      <div className="flex flex-wrap gap-2 rounded-xl border border-white/10 bg-ink-700/30 p-3">
+      <div className="flex flex-wrap gap-2 rounded-xl border border-warm-200 bg-white p-3 shadow-warm-card">
         <Filter className="h-4 w-4 shrink-0 self-center text-fg-subtle" />
 
         {/* Status */}
@@ -144,15 +144,15 @@ export default async function OngPetsPage({
             href={buildFilter("status", s)}
             className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
               status === s
-                ? "border-cyan-500 bg-cyan-500/20 text-cyan-200"
-                : "border-white/10 bg-ink-600/40 text-fg-muted hover:border-white/20"
+                ? "border-[#20B2AA] bg-[#E1F5EE] text-[#0F6E56]"
+                : "border-warm-200 bg-warm-50 text-fg-muted hover:border-warm-300"
             }`}
           >
             {STATUS_LABEL[s]}
           </Link>
         ))}
 
-        <span className="mx-1 text-white/20">|</span>
+        <span className="mx-1 text-warm-300">|</span>
 
         {/* Saúde */}
         {(["healthy", "recovering", "critical", "treated"] as HealthStatus[]).map((h) => (
@@ -161,15 +161,15 @@ export default async function OngPetsPage({
             href={buildFilter("health", h)}
             className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
               health === h
-                ? "border-brand-500 bg-brand-500/20 text-brand-200"
-                : "border-white/10 bg-ink-600/40 text-fg-muted hover:border-white/20"
+                ? "border-brand-500 bg-brand-500/10 text-brand-700"
+                : "border-warm-200 bg-warm-50 text-fg-muted hover:border-warm-300"
             }`}
           >
             {HEALTH_LABEL[h]}
           </Link>
         ))}
 
-        <span className="mx-1 text-white/20">|</span>
+        <span className="mx-1 text-warm-300">|</span>
 
         {/* Espécie */}
         {(["dog", "cat", "other"] as PetSpecies[]).map((sp) => (
@@ -178,15 +178,15 @@ export default async function OngPetsPage({
             href={buildFilter("species", sp)}
             className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
               species === sp
-                ? "border-cyan-500 bg-cyan-500/20 text-cyan-200"
-                : "border-white/10 bg-ink-600/40 text-fg-muted hover:border-white/20"
+                ? "border-[#20B2AA] bg-[#E1F5EE] text-[#0F6E56]"
+                : "border-warm-200 bg-warm-50 text-fg-muted hover:border-warm-300"
             }`}
           >
             {SPECIES_ICON[sp]}
           </Link>
         ))}
 
-        <span className="mx-1 text-white/20">|</span>
+        <span className="mx-1 text-warm-300">|</span>
 
         {/* Castrado */}
         {(["true", "false"] as const).map((v) => (
@@ -195,15 +195,15 @@ export default async function OngPetsPage({
             href={buildFilter("castrated", v)}
             className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
               castrated === v
-                ? "border-cyan-500 bg-cyan-500/20 text-cyan-200"
-                : "border-white/10 bg-ink-600/40 text-fg-muted hover:border-white/20"
+                ? "border-[#20B2AA] bg-[#E1F5EE] text-[#0F6E56]"
+                : "border-warm-200 bg-warm-50 text-fg-muted hover:border-warm-300"
             }`}
           >
             {v === "true" ? "✓ Castrado" : "✗ Não castrado"}
           </Link>
         ))}
 
-        <span className="mx-1 text-white/20">|</span>
+        <span className="mx-1 text-warm-300">|</span>
 
         {/* Ordenação */}
         {(["rescue_desc", "rescue_asc", "health", "name_asc"] as const).map((o) => {
@@ -219,8 +219,8 @@ export default async function OngPetsPage({
               href={buildFilter("order", o)}
               className={`rounded-full border px-3 py-1 text-xs transition ${
                 (order ?? "rescue_desc") === o
-                  ? "border-white/30 bg-ink-500 text-fg"
-                  : "border-white/10 bg-ink-600/40 text-fg-muted hover:border-white/20"
+                  ? "border-warm-300 bg-warm-100 text-fg"
+                  : "border-warm-200 bg-warm-50 text-fg-muted hover:border-warm-300"
               }`}
             >
               {labels[o]}
@@ -231,7 +231,7 @@ export default async function OngPetsPage({
 
       {/* Grid de pets */}
       {!pets || pets.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-white/10 bg-ink-700/20 py-16">
+        <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-warm-300 bg-white py-16">
           <PawPrint className="h-12 w-12 text-fg-subtle/40" strokeWidth={1} />
           <p className="text-sm text-fg-muted">Nenhum pet encontrado.</p>
           <Link
@@ -247,11 +247,11 @@ export default async function OngPetsPage({
             <Link
               key={pet.id}
               href={`/ong/pets/${pet.id}`}
-              className="group rounded-xl border border-white/5 bg-ink-700/60 p-4 transition hover:border-cyan-500/30 hover:shadow-glow-cyan"
+              className="group rounded-xl border border-warm-200 bg-white p-4 shadow-warm-card transition hover:border-[#20B2AA]/40 hover:shadow-warm-hover"
             >
               {/* Topo: emoji + nome + badges */}
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-600 text-xl">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-warm-100 text-xl">
                   {SPECIES_ICON[pet.species as PetSpecies] ?? "🐾"}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -261,7 +261,7 @@ export default async function OngPetsPage({
                   <p className="text-xs text-fg-subtle">
                     {pet.breed ?? pet.color}
                     {pet.is_castrated && (
-                      <span className="ml-1.5 font-bold text-cyan-400">· Castrado</span>
+                      <span className="ml-1.5 font-bold text-[#0F6E56]">· Castrado</span>
                     )}
                   </p>
                 </div>

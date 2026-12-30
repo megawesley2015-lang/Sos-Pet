@@ -24,8 +24,8 @@ import { isFollowUp30Overdue, isFollowUp90Overdue } from "@/lib/validation/ong";
 const STATUS_CONFIG = {
   active:      { label: "Ativo",       color: "border-success/40 bg-success/10 text-success",        icon: CheckCircle2 },
   returned:    { label: "Devolvido",   color: "border-danger/40 bg-danger/10 text-danger",             icon: RotateCcw },
-  deceased:    { label: "Falecido",    color: "border-fg-subtle/40 bg-ink-600/40 text-fg-subtle",      icon: Skull },
-  transferred: { label: "Transferido", color: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",       icon: ArrowRightLeft },
+  deceased:    { label: "Falecido",    color: "border-fg-subtle/40 bg-warm-100 text-fg-subtle",      icon: Skull },
+  transferred: { label: "Transferido", color: "border-[#20B2AA]/40 bg-[#E1F5EE] text-[#0F6E56]",       icon: ArrowRightLeft },
 } as const;
 
 type AdoptionStatus = keyof typeof STATUS_CONFIG;
@@ -122,7 +122,7 @@ export default function AdocaoDetailPage({
       <div className="flex items-center gap-3">
         <Link
           href="/ong/adocoes"
-          className="rounded-lg p-2 text-fg-muted hover:bg-ink-700 hover:text-fg"
+          className="rounded-lg p-2 text-fg-muted hover:bg-warm-100 hover:text-fg"
         >
           <ArrowLeft className="h-4 w-4" />
         </Link>
@@ -146,14 +146,14 @@ export default function AdocaoDetailPage({
       </div>
 
       {/* Dados do adotante */}
-      <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+      <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
         <h2 className="mb-4 text-sm font-semibold text-fg">Dados do adotante</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="flex items-center gap-2 text-sm">
             <Phone className="h-4 w-4 shrink-0 text-fg-subtle" />
             <a
               href={`tel:${adoption.adopter_phone}`}
-              className="text-cyan-400 hover:underline"
+              className="text-[#0F6E56] hover:underline"
             >
               {adoption.adopter_phone}
             </a>
@@ -163,7 +163,7 @@ export default function AdocaoDetailPage({
               <Mail className="h-4 w-4 shrink-0 text-fg-subtle" />
               <a
                 href={`mailto:${adoption.adopter_email}`}
-                className="text-cyan-400 hover:underline truncate"
+                className="text-[#0F6E56] hover:underline truncate"
               >
                 {adoption.adopter_email}
               </a>
@@ -183,7 +183,7 @@ export default function AdocaoDetailPage({
       </section>
 
       {/* Formulário de acompanhamento */}
-      <section className="rounded-xl border border-cyan-500/20 bg-ink-700/50 p-5">
+      <section className="rounded-xl border border-[#20B2AA]/20 bg-white p-5 shadow-warm-card">
         <h2 className="mb-1 text-sm font-semibold text-fg">Acompanhamento pós-adoção</h2>
         <p className="mb-4 text-xs text-fg-muted">
           Registre os checkpoints de 30 e 90 dias. Datas vencidas aparecem em destaque na lista.
@@ -210,7 +210,7 @@ export default function AdocaoDetailPage({
             <select
               name="status"
               defaultValue={adoption.status}
-              className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+              className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
             >
               <option value="active">Ativo — adoção em andamento</option>
               <option value="returned">Devolvido</option>
@@ -220,7 +220,7 @@ export default function AdocaoDetailPage({
           </div>
 
           {/* 30 dias */}
-          <div className="rounded-lg border border-white/5 bg-ink-600/40 p-4">
+          <div className="rounded-lg border border-warm-200 bg-warm-50 p-4">
             <div className="mb-3 flex items-center gap-2">
               <p className="text-xs font-bold uppercase tracking-wide text-fg-muted">Checkpoint 30 dias</p>
               {badge30 === "done" && (
@@ -234,7 +234,7 @@ export default function AdocaoDetailPage({
                 </span>
               )}
               {badge30 === "pending" && (
-                <span className="rounded-full border border-white/10 bg-ink-600/50 px-2 py-0.5 text-[10px] font-bold text-fg-subtle">
+                <span className="rounded-full border border-warm-200 bg-warm-100 px-2 py-0.5 text-[10px] font-bold text-fg-subtle">
                   Pendente
                 </span>
               )}
@@ -246,7 +246,7 @@ export default function AdocaoDetailPage({
                   type="date"
                   name="follow_up_30_date"
                   defaultValue={adoption.follow_up_30_date ?? ""}
-                  className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                  className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
                 />
               </div>
               <div>
@@ -256,14 +256,14 @@ export default function AdocaoDetailPage({
                   maxLength={500}
                   defaultValue={adoption.follow_up_30_notes ?? ""}
                   placeholder="Ex.: Ligação realizada, pet bem adaptado"
-                  className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                  className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           {/* 90 dias */}
-          <div className="rounded-lg border border-white/5 bg-ink-600/40 p-4">
+          <div className="rounded-lg border border-warm-200 bg-warm-50 p-4">
             <div className="mb-3 flex items-center gap-2">
               <p className="text-xs font-bold uppercase tracking-wide text-fg-muted">Checkpoint 90 dias</p>
               {badge90 === "done" && (
@@ -277,7 +277,7 @@ export default function AdocaoDetailPage({
                 </span>
               )}
               {badge90 === "pending" && (
-                <span className="rounded-full border border-white/10 bg-ink-600/50 px-2 py-0.5 text-[10px] font-bold text-fg-subtle">
+                <span className="rounded-full border border-warm-200 bg-warm-100 px-2 py-0.5 text-[10px] font-bold text-fg-subtle">
                   Pendente
                 </span>
               )}
@@ -289,7 +289,7 @@ export default function AdocaoDetailPage({
                   type="date"
                   name="follow_up_90_date"
                   defaultValue={adoption.follow_up_90_date ?? ""}
-                  className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                  className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
                 />
               </div>
               <div>
@@ -299,7 +299,7 @@ export default function AdocaoDetailPage({
                   maxLength={500}
                   defaultValue={adoption.follow_up_90_notes ?? ""}
                   placeholder="Ex.: Visita domiciliar agendada"
-                  className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                  className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
                 />
               </div>
             </div>
@@ -308,7 +308,7 @@ export default function AdocaoDetailPage({
           <button
             type="submit"
             disabled={isPending}
-            className="flex items-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-glow-brand transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isPending ? (
               <><Loader2 className="h-4 w-4 animate-spin" /> Salvando…</>
@@ -320,14 +320,14 @@ export default function AdocaoDetailPage({
       </section>
 
       {/* Link para pet */}
-      <div className="flex items-center gap-2 rounded-xl border border-white/5 bg-ink-700/30 px-4 py-3">
-        <PawPrint className="h-4 w-4 shrink-0 text-brand-400" />
+      <div className="flex items-center gap-2 rounded-xl border border-warm-200 bg-warm-50 px-4 py-3">
+        <PawPrint className="h-4 w-4 shrink-0 text-brand-600" />
         <p className="flex-1 text-sm text-fg-muted">
           Ver prontuário e ficha do pet adotado
         </p>
         <Link
           href={`/ong/pets?status=adopted`}
-          className="text-xs text-cyan-400 hover:text-cyan-300"
+          className="text-xs text-[#0F6E56] hover:underline"
         >
           Ver pets adotados →
         </Link>

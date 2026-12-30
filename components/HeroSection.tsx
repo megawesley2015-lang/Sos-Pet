@@ -62,7 +62,7 @@ function PainelAlertas({
           alertas.slice(0, 5).map((alerta) => (
             <li key={alerta.id}>
               <Link
-                href={`/achados-e-perdidos/${alerta.id}`}
+                href={`/pets/${alerta.id}`}
                 className="flex items-center gap-3 px-4 py-3 hover:bg-brand-500/5 transition-colors duration-150 group"
               >
                 {/* Avatar emoji */}

@@ -60,55 +60,60 @@ export function OnboardingClient() {
   }
 
   return (
-    <main className="mx-auto max-w-lg px-4 py-10">
-      <div className="mb-8">
-        <h1 className="text-2xl font-black text-[rgb(var(--color-fg))]">
-          Bem-vindo ao{" "}
-          <span className="text-[rgb(var(--color-primary))]">SOS Pet Aumigo</span>
-        </h1>
-        <p className="mt-1 text-sm text-[rgb(var(--color-fg-muted))]">
-          Vamos configurar sua conta em 3 passos rápidos.
-        </p>
-      </div>
-
-      <div className="mb-8">
-        <OnboardingProgress currentStep={step} />
-      </div>
-
-      {error && (
-        <div
-          role="alert"
-          className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400"
-        >
-          {error}
+    <div className="min-h-screen bg-warm-50" data-theme="light">
+      <main className="mx-auto max-w-lg px-4 py-12">
+        <div className="mb-8 text-center">
+          <div className="text-5xl leading-none">🎉</div>
+          <h1 className="mt-3 font-display text-2xl font-black text-[rgb(var(--color-fg))]">
+            Bem-vindo ao{" "}
+            <span className="text-[rgb(var(--color-primary))]">SOS Pet Aumigo</span>
+          </h1>
+          <p className="mt-1 text-sm text-[rgb(var(--color-fg-muted))]">
+            Vamos configurar sua conta em 3 passos rápidos.
+          </p>
         </div>
-      )}
 
-      {step === 1 && (
-        <StepPerfil
-          onSubmit={handleSavePerfil}
-          onSkip={handleSkip}
-          isPending={isPending}
-        />
-      )}
+        <div className="rounded-2xl border border-warm-200 bg-white p-6 shadow-warm-card sm:p-8">
+          <div className="mb-8">
+            <OnboardingProgress currentStep={step} />
+          </div>
 
-      {step === 2 && (
-        <StepTipoUsuario
-          onSelect={handleTipoUsuario}
-          onSkip={handleSkip}
-          isPending={isPending}
-        />
-      )}
+          {error && (
+            <div
+              role="alert"
+              className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-500"
+            >
+              {error}
+            </div>
+          )}
 
-      {step === 3 && (
-        <StepPrimeiroPet
-          tipoUsuario={tipoUsuario}
-          onConcluir={handleConcluir}
-          onPetCadastrado={handlePetCadastrado}
-          onSkip={handleSkip}
-          isPending={isPending}
-        />
-      )}
-    </main>
+          {step === 1 && (
+            <StepPerfil
+              onSubmit={handleSavePerfil}
+              onSkip={handleSkip}
+              isPending={isPending}
+            />
+          )}
+
+          {step === 2 && (
+            <StepTipoUsuario
+              onSelect={handleTipoUsuario}
+              onSkip={handleSkip}
+              isPending={isPending}
+            />
+          )}
+
+          {step === 3 && (
+            <StepPrimeiroPet
+              tipoUsuario={tipoUsuario}
+              onConcluir={handleConcluir}
+              onPetCadastrado={handlePetCadastrado}
+              onSkip={handleSkip}
+              isPending={isPending}
+            />
+          )}
+        </div>
+      </main>
+    </div>
   );
 }

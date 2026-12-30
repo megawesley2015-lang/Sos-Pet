@@ -23,7 +23,7 @@ export function PerfilForm({ profile, email }: PerfilFormProps) {
   return (
     <form action={formAction} noValidate>
       {state.message && state.ok && (
-        <div className="mb-4 flex items-center gap-2 rounded-lg border border-cyan-500/40 bg-cyan-500/10 p-3 text-xs text-cyan-100">
+        <div className="mb-4 flex items-center gap-2 rounded-lg border border-[#20B2AA]/40 bg-[#E1F5EE] p-3 text-xs text-[#0F6E56]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           {state.message}
         </div>
@@ -56,7 +56,7 @@ export function PerfilForm({ profile, email }: PerfilFormProps) {
         <input
           value={email}
           disabled
-          className="w-full cursor-not-allowed rounded-lg border border-white/10 bg-ink-800/40 px-3 py-2.5 text-sm text-fg-muted"
+          className="w-full cursor-not-allowed rounded-lg border border-warm-200 bg-warm-50 px-3 py-2.5 text-sm text-fg-muted"
         />
         <p className="mt-1 text-xs text-fg-subtle">
           Pra mudar o e-mail da conta, fale com o suporte.

@@ -10,13 +10,13 @@ import { WifiOff, PawPrint, RefreshCw } from "lucide-react";
  */
 export default function OfflinePage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-ink-900 px-4 text-center text-fg">
+    <div data-theme="light" className="flex min-h-screen flex-col items-center justify-center bg-warm-50 px-4 text-center text-fg">
       {/* Ícone */}
       <div className="relative mb-6">
         <div className="flex h-20 w-20 items-center justify-center rounded-3xl border-2 border-brand-500/30 bg-brand-500/10">
-          <PawPrint className="h-10 w-10 text-brand-400" />
+          <PawPrint className="h-10 w-10 text-brand-500" />
         </div>
-        <div className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink-700 bg-ink-800">
+        <div className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-warm-100">
           <WifiOff className="h-3.5 w-3.5 text-fg-subtle" />
         </div>
       </div>
@@ -36,7 +36,7 @@ export default function OfflinePage() {
         </button>
         <Link
           href="/"
-          className="flex items-center justify-center gap-2 rounded-xl border border-white/10 px-6 py-3 text-sm text-fg-muted hover:bg-white/5"
+          className="flex items-center justify-center gap-2 rounded-xl border border-warm-200 bg-white px-6 py-3 text-sm text-fg-muted hover:bg-warm-100"
         >
           Ir para home
         </Link>

@@ -18,7 +18,7 @@ export function AddMedicationForm({ petId }: { petId: string }) {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-brand-500/30 py-3 text-sm font-bold text-brand-300 transition hover:border-brand-500/60 hover:bg-brand-500/5"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-brand-500/40 py-3 text-sm font-bold text-brand-700 transition hover:border-brand-500/70 hover:bg-brand-500/10"
       >
         <Pill className="h-4 w-4" />
         Adicionar medicação
@@ -27,7 +27,7 @@ export function AddMedicationForm({ petId }: { petId: string }) {
   }
 
   return (
-    <form action={action} className="rounded-xl border border-brand-500/30 bg-ink-700/50 p-5">
+    <form action={action} className="rounded-xl border border-brand-500/30 bg-white p-5 shadow-warm-card">
       <h3 className="mb-4 text-sm font-semibold text-fg">Nova medicação</h3>
 
       {state.error && (
@@ -45,7 +45,7 @@ export function AddMedicationForm({ petId }: { petId: string }) {
             name="medication_name"
             required
             placeholder="Ex.: Amoxicilina, Prednisolona"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
           />
           {state.fieldErrors?.medication_name && (
             <p className="mt-1 text-xs text-danger">{state.fieldErrors.medication_name[0]}</p>
@@ -60,7 +60,7 @@ export function AddMedicationForm({ petId }: { petId: string }) {
             name="dosage"
             required
             placeholder="Ex.: 10mg/kg, 1 comprimido"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
           />
           {state.fieldErrors?.dosage && (
             <p className="mt-1 text-xs text-danger">{state.fieldErrors.dosage[0]}</p>
@@ -75,7 +75,7 @@ export function AddMedicationForm({ petId }: { petId: string }) {
             name="frequency"
             required
             placeholder="Ex.: 2x ao dia, a cada 8h"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
           />
           {state.fieldErrors?.frequency && (
             <p className="mt-1 text-xs text-danger">{state.fieldErrors.frequency[0]}</p>
@@ -91,7 +91,7 @@ export function AddMedicationForm({ petId }: { petId: string }) {
             type="date"
             required
             defaultValue={new Date().toISOString().split("T")[0]}
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-brand-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-brand-500/60 focus:outline-none"
           />
         </div>
 
@@ -102,7 +102,7 @@ export function AddMedicationForm({ petId }: { petId: string }) {
           <input
             name="end_date"
             type="date"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-brand-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-brand-500/60 focus:outline-none"
           />
         </div>
 
@@ -113,11 +113,11 @@ export function AddMedicationForm({ petId }: { petId: string }) {
           <input
             name="reason"
             placeholder="Ex.: Infecção, dor crônica"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
           />
         </div>
 
-        <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-ink-600/50 px-3 py-2.5">
+        <div className="flex items-center gap-3 rounded-lg border border-warm-200 bg-warm-50 px-3 py-2.5">
           <input
             name="is_ongoing"
             id="is_ongoing"
@@ -138,7 +138,7 @@ export function AddMedicationForm({ petId }: { petId: string }) {
             name="notes"
             rows={2}
             placeholder="Efeitos, cuidados especiais…"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-brand-500/60 focus:outline-none"
           />
         </div>
       </div>
@@ -147,7 +147,7 @@ export function AddMedicationForm({ petId }: { petId: string }) {
         <button
           type="submit"
           disabled={isPending}
-          className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-glow-brand transition hover:bg-brand-400 disabled:opacity-50"
+          className="flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-400 disabled:opacity-50"
         >
           {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
           Salvar medicação

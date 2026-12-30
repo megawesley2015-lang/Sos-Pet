@@ -23,53 +23,53 @@ export default async function PlaquinhaSucessoPage({
   const petId = params.pet;
 
   return (
-    <div data-theme="dark" className="min-h-screen bg-ink-900 text-fg">
+    <div data-theme="light" className="min-h-screen bg-warm-50 text-ink-800">
       <TopBar />
 
       <main className="flex min-h-[calc(100vh-64px)] flex-col items-center justify-center px-4 py-16 text-center">
         {/* Ícone de sucesso */}
         <div className="relative mb-6">
-          <div className="absolute -inset-4 rounded-full bg-green-500/20 blur-2xl" />
-          <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-green-500/20 ring-2 ring-green-500/40">
-            <CheckCircle className="h-10 w-10 text-green-400" strokeWidth={2} />
+          <div className="absolute -inset-4 rounded-full bg-green-400/20 blur-2xl" />
+          <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-green-100 ring-2 ring-green-300">
+            <CheckCircle className="h-10 w-10 text-green-600" strokeWidth={2} />
           </div>
         </div>
 
-        <h1 className="font-display text-3xl font-black text-fg sm:text-4xl">
+        <h1 className="font-display text-3xl font-black text-ink-800 sm:text-4xl">
           Pedido confirmado! 🎉
         </h1>
-        <p className="mt-3 max-w-md text-fg-muted">
+        <p className="mt-3 max-w-md text-ink-600">
           Pagamento aprovado. Vamos produzir a plaquinha do seu pet e enviar
           para o endereço cadastrado.
         </p>
 
         {/* Timeline */}
-        <div className="mt-10 w-full max-w-sm rounded-2xl border border-white/10 bg-ink-700/40 p-6 text-left shadow-warm-card">
-          <p className="mb-4 text-xs font-bold uppercase tracking-widest text-fg-subtle">
+        <div className="mt-10 w-full max-w-sm rounded-2xl border border-warm-200 bg-white p-6 text-left shadow-warm-card">
+          <p className="mb-4 text-xs font-bold uppercase tracking-widest text-ink-500">
             O que acontece agora
           </p>
           <ol className="space-y-4">
             {[
               {
                 icon: CheckCircle,
-                color: "text-green-400",
-                bg: "bg-green-500/20",
+                color: "text-green-600",
+                bg: "bg-green-100",
                 title: "Pagamento aprovado",
                 desc: "Perfil digital do pet criado e ativo.",
                 done: true,
               },
               {
                 icon: QrCode,
-                color: "text-brand-400",
-                bg: "bg-brand-500/20",
+                color: "text-brand-600",
+                bg: "bg-brand-100",
                 title: "Produção da plaquinha",
                 desc: "Enviamos os dados ao fornecedor em breve.",
                 done: false,
               },
               {
                 icon: Package,
-                color: "text-brand-400",
-                bg: "bg-brand-500/20",
+                color: "text-brand-600",
+                bg: "bg-brand-100",
                 title: "Envio",
                 desc: "Você receberá o código de rastreio por email.",
                 done: false,
@@ -85,17 +85,17 @@ export default async function PlaquinhaSucessoPage({
                   />
                 </div>
                 <div>
-                  <p className={`text-sm font-bold ${step.done ? "text-green-400" : "text-fg"}`}>
+                  <p className={`text-sm font-bold ${step.done ? "text-green-700" : "text-ink-800"}`}>
                     {step.title}
                   </p>
-                  <p className="text-xs text-fg-muted">{step.desc}</p>
+                  <p className="text-xs text-ink-500">{step.desc}</p>
                 </div>
               </li>
             ))}
           </ol>
         </div>
 
-        <p className="mt-6 text-sm text-fg-muted">
+        <p className="mt-6 text-sm text-ink-600">
           📧 Enviamos um email de confirmação com o QR code do seu pet.
         </p>
 
@@ -104,7 +104,7 @@ export default async function PlaquinhaSucessoPage({
           {petId ? (
             <Link
               href={`/pets/${petId}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-glow-brand hover:bg-brand-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-warm-card hover:bg-brand-600"
             >
               <PawPrint className="h-4 w-4" />
               Ver perfil digital do pet
@@ -113,7 +113,7 @@ export default async function PlaquinhaSucessoPage({
           ) : (
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-glow-brand hover:bg-brand-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-warm-card hover:bg-brand-600"
             >
               Ir para a home
               <ArrowRight className="h-4 w-4" />
@@ -121,7 +121,7 @@ export default async function PlaquinhaSucessoPage({
           )}
           <Link
             href="/pets"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm font-medium text-fg-muted hover:bg-white/5"
+            className="inline-flex items-center gap-2 rounded-xl border border-warm-200 bg-white px-5 py-3 text-sm font-medium text-ink-600 hover:bg-warm-100"
           >
             Ver pets na rede
           </Link>

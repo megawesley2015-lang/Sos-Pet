@@ -33,7 +33,7 @@ export default async function PerfilPage() {
   }
 
   return (
-    <div className="min-h-screen bg-ink-800">
+    <div className="min-h-screen bg-bg" data-theme="light">
       <TopBar />
       <main className="mx-auto max-w-2xl px-4 pb-16 pt-6">
         <Link
@@ -45,8 +45,8 @@ export default async function PerfilPage() {
         </Link>
 
         <header className="mb-6 flex items-start gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-500/40 bg-cyan-500/10">
-            <UserCircle2 className="h-5 w-5 text-cyan-400" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#20B2AA]/40 bg-[#E1F5EE]">
+            <UserCircle2 className="h-5 w-5 text-[#0F6E56]" />
           </div>
           <div>
             <h1 className="font-display text-3xl font-bold">Meu perfil</h1>
@@ -56,7 +56,7 @@ export default async function PerfilPage() {
           </div>
         </header>
 
-        <div className="rounded-2xl border border-white/10 bg-ink-700/70 p-5 backdrop-blur-sm sm:p-7">
+        <div className="rounded-2xl border border-warm-200 bg-white p-5 shadow-warm-card sm:p-7">
           <PerfilForm profile={profile} email={user.email ?? ""} />
         </div>
       </main>

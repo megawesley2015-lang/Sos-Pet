@@ -37,7 +37,7 @@ export default async function VacinasPage({ params }: { params: Promise<{ id: st
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Link href={`/ong/pets/${id}`} className="rounded-lg p-2 text-fg-muted hover:bg-ink-700 hover:text-fg">
+        <Link href={`/ong/pets/${id}`} className="rounded-lg p-2 text-fg-muted hover:bg-warm-100 hover:text-fg">
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <div>
@@ -49,7 +49,7 @@ export default async function VacinasPage({ params }: { params: Promise<{ id: st
       <AddVaccineForm petId={id} />
 
       {!vaccines || vaccines.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-white/10 py-10 text-center text-sm text-fg-muted">
+        <p className="rounded-xl border border-dashed border-warm-300 py-10 text-center text-sm text-fg-muted">
           Nenhuma vacina registrada ainda.
         </p>
       ) : (
@@ -68,13 +68,13 @@ export default async function VacinasPage({ params }: { params: Promise<{ id: st
                 className={`rounded-xl border p-4 ${
                   badge === "overdue"  ? "border-danger/30 bg-danger/10" :
                   badge === "warning"  ? "border-brand-500/30 bg-brand-500/10" :
-                  "border-white/10 bg-ink-700/40"
+                  "border-warm-200 bg-white shadow-warm-card"
                 }`}
               >
                 <div className="flex items-start gap-3">
                   <Syringe className={`mt-0.5 h-5 w-5 shrink-0 ${
                     badge === "overdue" ? "text-danger" :
-                    badge === "warning" ? "text-brand-400" : "text-cyan-400"
+                    badge === "warning" ? "text-brand-600" : "text-[#0F6E56]"
                   }`} />
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ export default async function VacinasPage({ params }: { params: Promise<{ id: st
                         </span>
                       )}
                       {badge === "warning" && daysUntil !== null && (
-                        <span className="flex items-center gap-1 rounded-full border border-brand-500/40 bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold text-brand-300">
+                        <span className="flex items-center gap-1 rounded-full border border-brand-500/40 bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold text-brand-700">
                           <AlertCircle className="h-3 w-3" />
                           ⚠️ Vence em {daysUntil} dia{daysUntil !== 1 ? "s" : ""}
                         </span>

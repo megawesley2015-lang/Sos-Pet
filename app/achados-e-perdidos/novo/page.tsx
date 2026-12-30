@@ -29,7 +29,7 @@ export default function NovoPetPage() {
       const result = await cadastrarPet(formData)
 
       if (result.success) {
-        router.push(`/achados-e-perdidos/${result.data.id}?cadastrado=1`)
+        router.push(`/pets/${result.data.id}?cadastrado=1`)
         return { success: true }
       }
       return { errors: result.errors }

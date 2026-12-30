@@ -1,5 +1,5 @@
 ﻿/**
- * Sistema de Notificações Internas - Pet Aumigo
+ * Sistema de Notificações Internas - SOS Pet Aumigo
  * 
  * STATUS: 🔜 PÓS-MVP
  * 

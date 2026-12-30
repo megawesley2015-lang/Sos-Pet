@@ -10,9 +10,9 @@ export const metadata = { title: "Prontuários — Painel ONG" };
 
 const HEALTH_COLOR: Record<HealthStatus, string> = {
   healthy: "border-success/40 bg-success/10 text-success",
-  recovering: "border-brand-500/40 bg-brand-500/10 text-brand-300",
+  recovering: "border-brand-500/40 bg-brand-500/10 text-brand-700",
   critical: "border-danger/40 bg-danger/10 text-danger",
-  treated: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",
+  treated: "border-[#20B2AA]/40 bg-[#E1F5EE] text-[#0F6E56]",
 };
 const HEALTH_LABEL: Record<HealthStatus, string> = {
   healthy: "Saudável",
@@ -123,7 +123,7 @@ export default async function ProntuariosPage() {
       </div>
 
       {!pets || pets.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-white/10 bg-ink-700/20 py-16">
+        <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-warm-300 bg-white py-16">
           <FileText className="h-12 w-12 text-fg-subtle/40" strokeWidth={1} />
           <p className="text-sm text-fg-muted">Nenhum pet cadastrado ainda.</p>
           <Link
@@ -145,11 +145,11 @@ export default async function ProntuariosPage() {
               <Link
                 key={pet.id}
                 href={`/ong/pets/${pet.id}/prontuario`}
-                className="block rounded-xl border border-white/5 bg-ink-700/50 p-4 transition hover:border-cyan-500/30 hover:shadow-glow-cyan"
+                className="block rounded-xl border border-warm-200 bg-white p-4 shadow-warm-card transition hover:border-[#20B2AA]/40 hover:shadow-warm-hover"
               >
                 <div className="flex items-start gap-4">
                   {/* Avatar + nome */}
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-600 text-xl">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-warm-100 text-xl">
                     {SPECIES_ICON[pet.species as PetSpecies]}
                   </div>
 
@@ -157,7 +157,7 @@ export default async function ProntuariosPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-semibold text-fg">{pet.name ?? "Sem nome"}</p>
                       {pet.is_castrated && (
-                        <span className="rounded-full bg-cyan-500/10 px-1.5 py-0.5 text-[10px] font-bold text-cyan-400">
+                        <span className="rounded-full bg-[#E1F5EE] px-1.5 py-0.5 text-[10px] font-bold text-[#0F6E56]">
                           Castrado
                         </span>
                       )}
@@ -197,7 +197,7 @@ export default async function ProntuariosPage() {
                           <span className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
                             vaccineOverdue
                               ? "bg-danger/10 text-danger"
-                              : "bg-brand-500/10 text-brand-300"
+                              : "bg-brand-500/10 text-brand-700"
                           }`}>
                             <Syringe className="h-3 w-3" />
                             {nextVaccine.vaccine_name}{" "}
@@ -209,7 +209,7 @@ export default async function ProntuariosPage() {
                         {meds.map((med) => (
                           <span
                             key={med}
-                            className="flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-medium text-brand-300"
+                            className="flex items-center gap-1 rounded-full bg-brand-500/10 px-2 py-0.5 text-[11px] font-medium text-brand-700"
                           >
                             <Pill className="h-3 w-3" />
                             {med}

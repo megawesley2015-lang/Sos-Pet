@@ -20,7 +20,7 @@ export default function NovoPetOngPage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <Link href="/ong/pets" className="rounded-lg p-2 text-fg-muted hover:bg-ink-700 hover:text-fg">
+        <Link href="/ong/pets" className="rounded-lg p-2 text-fg-muted hover:bg-warm-100 hover:text-fg">
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <div>
@@ -37,7 +37,7 @@ export default function NovoPetOngPage() {
 
       <form action={action} className="space-y-6">
         {/* Identificação */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Identificação</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -47,7 +47,7 @@ export default function NovoPetOngPage() {
               <input
                 name="name"
                 placeholder="Ex.: Bolinha"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -58,7 +58,7 @@ export default function NovoPetOngPage() {
               <select
                 name="species"
                 required
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="dog">🐶 Cão</option>
                 <option value="cat">🐱 Gato</option>
@@ -74,7 +74,7 @@ export default function NovoPetOngPage() {
               <input
                 name="breed"
                 placeholder="Ex.: Vira-lata, SRD"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -86,7 +86,7 @@ export default function NovoPetOngPage() {
                 name="color"
                 required
                 placeholder="Ex.: Caramelo, Preto e branco"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.color} />
             </div>
@@ -98,7 +98,7 @@ export default function NovoPetOngPage() {
               <select
                 name="size"
                 required
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="small">Pequeno (até 10kg)</option>
                 <option value="medium">Médio (10–25kg)</option>
@@ -113,7 +113,7 @@ export default function NovoPetOngPage() {
               <select
                 name="sex"
                 required
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="unknown">Não identificado</option>
                 <option value="male">Macho</option>
@@ -128,14 +128,14 @@ export default function NovoPetOngPage() {
               <input
                 name="estimated_age"
                 placeholder="Ex.: 6 meses, 2 anos"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Resgate */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Resgate</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -147,7 +147,7 @@ export default function NovoPetOngPage() {
                 type="date"
                 required
                 defaultValue={new Date().toISOString().split("T")[0]}
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.rescue_date} />
             </div>
@@ -159,14 +159,14 @@ export default function NovoPetOngPage() {
               <input
                 name="rescue_location"
                 placeholder="Ex.: Rua das Flores, Centro"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Prontuário — dados fixos */}
-        <section className="rounded-xl border border-cyan-500/20 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-[#20B2AA]/20 bg-white p-5 shadow-warm-card">
           <h2 className="mb-1 text-sm font-semibold text-fg">Prontuário</h2>
           <p className="mb-4 text-xs text-fg-muted">Dados permanentes do pet</p>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -181,7 +181,7 @@ export default function NovoPetOngPage() {
                 min="0"
                 max="200"
                 placeholder="Ex.: 4.5"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.weight_kg} />
             </div>
@@ -194,7 +194,7 @@ export default function NovoPetOngPage() {
                 name="microchip"
                 maxLength={50}
                 placeholder="Número do microchip"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -203,7 +203,7 @@ export default function NovoPetOngPage() {
                 id="is_castrated"
                 name="is_castrated"
                 type="checkbox"
-                className="h-4 w-4 rounded accent-cyan-500"
+                className="h-4 w-4 rounded accent-[#20B2AA]"
               />
               <label htmlFor="is_castrated" className="text-sm font-medium text-fg">
                 Animal castrado
@@ -213,7 +213,7 @@ export default function NovoPetOngPage() {
         </section>
 
         {/* Saúde */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Saúde</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -223,7 +223,7 @@ export default function NovoPetOngPage() {
               <select
                 name="health_status"
                 required
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="healthy">Saudável</option>
                 <option value="recovering">Em recuperação</option>
@@ -239,7 +239,7 @@ export default function NovoPetOngPage() {
               <input
                 name="behavior"
                 placeholder="Ex.: Dócil, arisco com crianças"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -251,14 +251,14 @@ export default function NovoPetOngPage() {
                 name="description"
                 rows={3}
                 placeholder="Observações importantes sobre o pet…"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Foto */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-1 text-sm font-semibold text-fg">Foto</h2>
           <p className="mb-4 text-xs text-fg-muted">
             Insira a URL de uma foto já hospedada (Supabase Storage, etc.)
@@ -267,7 +267,7 @@ export default function NovoPetOngPage() {
             name="photo_url"
             type="url"
             placeholder="https://…"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
           <FieldError errors={state.fieldErrors?.photo_url} />
         </section>
@@ -276,7 +276,7 @@ export default function NovoPetOngPage() {
         <button
           type="submit"
           disabled={isPending}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-glow-brand transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? (
             <>

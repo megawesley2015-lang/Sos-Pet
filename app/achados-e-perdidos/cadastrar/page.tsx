@@ -22,12 +22,12 @@ export default function CadastrarPage() {
           <span className="text-fg-muted">Cadastrar</span>
         </nav>
 
-        <div className="mb-8">
-          <h1 className="text-2xl font-black text-fg">
-            Cadastrar <span className="text-brand-500">alerta</span>
+        <div className="mb-8 text-center">
+          <h1 className="font-display text-3xl font-black tracking-tight text-fg sm:text-4xl">
+            Cadastrar <span className="text-brand-500">pet</span>
           </h1>
-          <p className="mt-2 text-sm text-fg-muted">
-            100% gratuito · sem login obrigatório · visível em segundos
+          <p className="mx-auto mt-2.5 max-w-md text-[15px] text-fg-muted">
+            Leva 2 minutos. Gratuito, sem login obrigatório. Quanto mais detalhe, mais rápido o reencontro.
           </p>
         </div>
 

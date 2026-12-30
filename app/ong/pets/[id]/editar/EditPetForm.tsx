@@ -48,7 +48,7 @@ export function EditPetForm({ pet }: Props) {
       <div className="flex items-center gap-3">
         <Link
           href={`/ong/pets/${pet.id}`}
-          className="rounded-lg p-2 text-fg-muted hover:bg-ink-700 hover:text-fg"
+          className="rounded-lg p-2 text-fg-muted hover:bg-warm-100 hover:text-fg"
         >
           <ArrowLeft className="h-4 w-4" />
         </Link>
@@ -70,7 +70,7 @@ export function EditPetForm({ pet }: Props) {
 
       <form action={action} className="space-y-6">
         {/* Identificação */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Identificação</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -81,7 +81,7 @@ export function EditPetForm({ pet }: Props) {
                 name="name"
                 defaultValue={pet.name ?? ""}
                 placeholder="Ex.: Bolinha"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -92,7 +92,7 @@ export function EditPetForm({ pet }: Props) {
               <select
                 name="species"
                 defaultValue={pet.species}
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="dog">🐶 Cão</option>
                 <option value="cat">🐱 Gato</option>
@@ -109,7 +109,7 @@ export function EditPetForm({ pet }: Props) {
                 name="breed"
                 defaultValue={pet.breed ?? ""}
                 placeholder="Ex.: Vira-lata, SRD"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -122,7 +122,7 @@ export function EditPetForm({ pet }: Props) {
                 defaultValue={pet.color}
                 required
                 placeholder="Ex.: Caramelo, Preto e branco"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.color} />
             </div>
@@ -134,7 +134,7 @@ export function EditPetForm({ pet }: Props) {
               <select
                 name="size"
                 defaultValue={pet.size}
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="small">Pequeno (até 10kg)</option>
                 <option value="medium">Médio (10–25kg)</option>
@@ -149,7 +149,7 @@ export function EditPetForm({ pet }: Props) {
               <select
                 name="sex"
                 defaultValue={pet.sex}
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="unknown">Não identificado</option>
                 <option value="male">Macho</option>
@@ -165,14 +165,14 @@ export function EditPetForm({ pet }: Props) {
                 name="estimated_age"
                 defaultValue={pet.estimated_age ?? ""}
                 placeholder="Ex.: 6 meses, 2 anos"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Resgate */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Resgate</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -184,7 +184,7 @@ export function EditPetForm({ pet }: Props) {
                 type="date"
                 defaultValue={pet.rescue_date}
                 required
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.rescue_date} />
             </div>
@@ -197,14 +197,14 @@ export function EditPetForm({ pet }: Props) {
                 name="rescue_location"
                 defaultValue={pet.rescue_location ?? ""}
                 placeholder="Ex.: Rua das Flores, Centro"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Prontuário — dados fixos */}
-        <section className="rounded-xl border border-cyan-500/20 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-[#20B2AA]/20 bg-white p-5 shadow-warm-card">
           <h2 className="mb-1 text-sm font-semibold text-fg">Prontuário</h2>
           <p className="mb-4 text-xs text-fg-muted">Dados permanentes do pet</p>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -220,7 +220,7 @@ export function EditPetForm({ pet }: Props) {
                 max="200"
                 defaultValue={pet.weight_kg ?? ""}
                 placeholder="Ex.: 4.5"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.weight_kg} />
             </div>
@@ -234,7 +234,7 @@ export function EditPetForm({ pet }: Props) {
                 maxLength={50}
                 defaultValue={pet.microchip ?? ""}
                 placeholder="Número do microchip"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -244,7 +244,7 @@ export function EditPetForm({ pet }: Props) {
                 name="is_castrated"
                 type="checkbox"
                 defaultChecked={pet.is_castrated}
-                className="h-4 w-4 rounded accent-cyan-500"
+                className="h-4 w-4 rounded accent-[#20B2AA]"
               />
               <label htmlFor="is_castrated" className="text-sm font-medium text-fg">
                 Animal castrado
@@ -254,7 +254,7 @@ export function EditPetForm({ pet }: Props) {
         </section>
 
         {/* Saúde */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Saúde e situação</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -264,7 +264,7 @@ export function EditPetForm({ pet }: Props) {
               <select
                 name="health_status"
                 defaultValue={pet.health_status}
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="healthy">Saudável</option>
                 <option value="recovering">Em recuperação</option>
@@ -280,7 +280,7 @@ export function EditPetForm({ pet }: Props) {
               <select
                 name="status"
                 defaultValue={pet.status}
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="available">Disponível para adoção</option>
                 <option value="fostered">Em lar temporário</option>
@@ -297,7 +297,7 @@ export function EditPetForm({ pet }: Props) {
                 name="behavior"
                 defaultValue={pet.behavior ?? ""}
                 placeholder="Ex.: Dócil, arisco com crianças"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -310,14 +310,14 @@ export function EditPetForm({ pet }: Props) {
                 rows={3}
                 defaultValue={pet.description ?? ""}
                 placeholder="Observações importantes sobre o pet…"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Foto */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-1 text-sm font-semibold text-fg">Foto</h2>
           <p className="mb-4 text-xs text-fg-muted">
             URL de uma foto já hospedada (Supabase Storage, etc.)
@@ -327,7 +327,7 @@ export function EditPetForm({ pet }: Props) {
             type="url"
             defaultValue={pet.photo_url ?? ""}
             placeholder="https://…"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
           <FieldError errors={state.fieldErrors?.photo_url} />
         </section>
@@ -336,14 +336,14 @@ export function EditPetForm({ pet }: Props) {
         <div className="flex gap-3">
           <Link
             href={`/ong/pets/${pet.id}`}
-            className="flex items-center gap-2 rounded-lg border border-white/10 bg-ink-700 px-5 py-3 text-sm font-medium text-fg-muted transition hover:bg-ink-600 hover:text-fg"
+            className="flex items-center gap-2 rounded-lg border border-warm-200 bg-white px-5 py-3 text-sm font-medium text-fg-muted transition hover:bg-warm-100 hover:text-fg"
           >
             Cancelar
           </Link>
           <button
             type="submit"
             disabled={isPending}
-            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-glow-brand transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isPending ? (
               <>

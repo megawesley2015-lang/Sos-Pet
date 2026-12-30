@@ -22,7 +22,7 @@ export function AddMedicalRecordForm({ petId }: { petId: string }) {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-cyan-500/30 py-3 text-sm font-bold text-cyan-300 transition hover:border-cyan-500/60 hover:bg-cyan-500/5"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#20B2AA]/40 py-3 text-sm font-bold text-[#0F6E56] transition hover:border-[#20B2AA]/70 hover:bg-[#E1F5EE]"
       >
         <Plus className="h-4 w-4" />
         Novo registro no prontuário
@@ -33,7 +33,7 @@ export function AddMedicalRecordForm({ petId }: { petId: string }) {
   return (
     <form
       action={action}
-      className="rounded-xl border border-cyan-500/30 bg-ink-700/50 p-5"
+      className="rounded-xl border border-[#20B2AA]/30 bg-white p-5 shadow-warm-card"
     >
       <h3 className="mb-4 text-sm font-semibold text-fg">Novo registro</h3>
 
@@ -51,7 +51,7 @@ export function AddMedicalRecordForm({ petId }: { petId: string }) {
           <select
             name="type"
             required
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
           >
             <option value="consultation">Consulta</option>
             <option value="exam">Exame</option>
@@ -69,7 +69,7 @@ export function AddMedicalRecordForm({ petId }: { petId: string }) {
             name="record_date"
             type="date"
             defaultValue={new Date().toISOString().split("T")[0]}
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
           />
         </div>
 
@@ -82,7 +82,7 @@ export function AddMedicalRecordForm({ petId }: { petId: string }) {
             required
             rows={3}
             placeholder="Descreva o procedimento, resultado ou observação…"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
           {state.fieldErrors?.description && (
             <p className="mt-1 text-xs text-danger">{state.fieldErrors.description[0]}</p>
@@ -96,7 +96,7 @@ export function AddMedicalRecordForm({ petId }: { petId: string }) {
           <input
             name="vet_name"
             placeholder="Nome do vet"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
         </div>
 
@@ -111,7 +111,7 @@ export function AddMedicalRecordForm({ petId }: { petId: string }) {
             min="0"
             max="200"
             placeholder="Ex.: 4.5"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
         </div>
 
@@ -123,7 +123,7 @@ export function AddMedicalRecordForm({ petId }: { petId: string }) {
             name="notes"
             rows={2}
             placeholder="Recomendações, próximos passos…"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
         </div>
       </div>
@@ -132,7 +132,7 @@ export function AddMedicalRecordForm({ petId }: { petId: string }) {
         <button
           type="submit"
           disabled={isPending}
-          className="flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-cyan-400 disabled:opacity-50"
+          className="flex items-center gap-2 rounded-lg bg-[#20B2AA] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0F6E56] disabled:opacity-50"
         >
           {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
           Salvar registro

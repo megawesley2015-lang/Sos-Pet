@@ -1,5 +1,5 @@
 ﻿/**
- * Publicação Automática em Redes Sociais - Pet Aumigo
+ * Publicação Automática em Redes Sociais - SOS Pet Aumigo
  * 
  * STATUS: 🔮 FUTURO
  * 

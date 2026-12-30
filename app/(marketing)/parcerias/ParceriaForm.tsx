@@ -86,7 +86,7 @@ export function ParceriaForm() {
 
       <button
         type="submit"
-        className="w-full rounded-xl bg-brand-500 px-6 py-3 text-sm font-bold text-white shadow-glow-brand transition-all hover:bg-brand-400 active:scale-[0.98]"
+        className="w-full rounded-xl bg-brand-500 px-6 py-3 text-sm font-bold text-white shadow-warm-card transition-all hover:bg-brand-600 active:scale-[0.98]"
       >
         Enviar mensagem
       </button>

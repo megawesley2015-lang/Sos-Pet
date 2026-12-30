@@ -39,7 +39,7 @@ export function SOSBadge({ kind, className }: SOSBadgeProps) {
         className={cn("h-1.5 w-1.5 rounded-full", isLost && "animate-pulse")}
         style={{ backgroundColor: isLost ? "var(--color-badge-lost-fg)" : "var(--color-badge-found-fg)" }}
       />
-      {isLost ? "SOS Perdido" : "Encontrado"}
+      {isLost ? "Perdido" : "Encontrado"}
     </span>
   );
 }

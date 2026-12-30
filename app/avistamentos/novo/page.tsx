@@ -142,6 +142,9 @@ export default function NovoAvistamentoPage({
         {step === "choice" && (
           <div>
             <div className="mb-8 text-center">
+              <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-brand-700">
+                👀 Registrar avistamento
+              </span>
               <h1 className="font-display text-2xl font-bold text-fg">O que aconteceu?</h1>
               <p className="mt-1 text-sm text-fg-muted">
                 Escolha a opção que melhor descreve sua situação.
@@ -238,6 +241,9 @@ export default function NovoAvistamentoPage({
           /* ── Formulário ── */
           <>
             <div className="mb-6">
+              <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-brand-700">
+                👀 Registrar avistamento
+              </span>
               <h1 className="font-display text-2xl font-bold text-fg">Onde você viu?</h1>
               <p className="mt-1 text-sm text-fg-muted">
                 Qualquer informação ajuda o tutor a encontrar seu pet. Não precisa de conta.
@@ -375,7 +381,7 @@ export default function NovoAvistamentoPage({
               <button
                 type="submit"
                 disabled={isPending || !petId || (!lat && !address)}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-glow-brand transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isPending ? (
                   <>

@@ -1,8 +1,10 @@
 // components/pets/PetCard.tsx — card individual de pet, listagem pública
+// Visual alinhado ao mockup pets-listagem.html: header de foto em gradiente
+// colorido (fallback) ou foto real, badge no topo-esquerda, selo de tempo no
+// topo-direita e corpo com nome · meta · localização em laranja.
 
 import Link  from 'next/link'
 import Image from 'next/image'
-import { MapPin, Clock, ChevronRight, Eye } from 'lucide-react'
 import type { PetPublic, PetKind } from '@/types/pets'
 import { SOSBadge } from '@/components/ui/SOSBadge'
 
@@ -11,16 +13,40 @@ function formatTimeAgo(dateStr: string): string {
   const diffH  = Math.floor(diffMs / 3_600_000)
   const diffD  = Math.floor(diffH / 24)
 
-  if (diffH < 1)   return 'Agora mesmo'
-  if (diffH < 24)  return `${diffH}h atrás`
-  if (diffD === 1) return 'Ontem'
-  if (diffD < 7)   return `${diffD} dias atrás`
+  if (diffH < 1)   return 'agora'
+  if (diffH < 24)  return `há ${diffH}h`
+  if (diffD === 1) return 'há 1 dia'
+  if (diffD < 7)   return `há ${diffD} dias`
   return new Date(dateStr).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })
 }
 
 const SPECIES_LABEL: Record<string, string> = { dog: 'Cachorro', cat: 'Gato', other: 'Animal' }
-const SIZE_LABEL:    Record<string, string> = { small: 'Pequeno', medium: 'Médio', large: 'Grande' }
+const SIZE_LABEL:    Record<string, string> = { small: 'porte pequeno', medium: 'porte médio', large: 'porte grande' }
 
+// Paleta de gradientes do mockup (p1..p8) — usada como fundo quando não há foto.
+const GRADIENTS = [
+  'linear-gradient(135deg,#FFE4CC,#FFD0A8)',
+  'linear-gradient(135deg,#D9F2EC,#B9E6DC)',
+  'linear-gradient(135deg,#FFEAD6,#FFDCBA)',
+  'linear-gradient(135deg,#E8F0D9,#D4E8B9)',
+  'linear-gradient(135deg,#FCE3EC,#F7C9D9)',
+  'linear-gradient(135deg,#E3E8FC,#C9D2F7)',
+  'linear-gradient(135deg,#FFF0CC,#FFE49E)',
+  'linear-gradient(135deg,#D9F2EC,#B9E6DC)',
+]
+
+function gradientFor(id: string): string {
+  let h = 0
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0
+  return GRADIENTS[h % GRADIENTS.length]
+}
+
+// Pet perdido há 7+ dias entra em destaque de urgência
+const DAYS_URGENT = 7
+
+function daysSince(dateStr: string): number {
+  return Math.floor((Date.now() - new Date(dateStr).getTime()) / 86_400_000)
+}
 
 interface PetCardProps {
   pet: PetPublic
@@ -29,87 +55,74 @@ interface PetCardProps {
 export function PetCard({ pet }: PetCardProps) {
   const speciesLabel = SPECIES_LABEL[pet.species ?? ''] ?? 'Animal'
   const sizeLabel    = SIZE_LABEL[pet.size ?? ''] ?? ''
-  const displayName  = pet.name ? `${pet.name} · ${speciesLabel}` : speciesLabel
+  const displayName  = pet.name?.trim() || 'Sem nome'
   const isLost       = pet.kind === 'lost'
+  const emoji        = pet.species === 'dog' ? '🐕' : pet.species === 'cat' ? '🐈' : '🐾'
+
+  // meta: raça · porte · cor (estilo "SRD · porte médio · caramelo")
+  const meta = [pet.breed || speciesLabel, sizeLabel, pet.color].filter(Boolean).join(' · ')
+  const loc  = [pet.neighborhood, pet.city].filter(Boolean).join(', ')
+
+  // Urgência derivada da data do evento (perda) — sem campo dedicado no schema
+  const referenceDate = pet.event_date ?? pet.created_at
+  const daysMissing   = daysSince(referenceDate)
+  const isUrgent      = isLost && pet.status === 'active' && daysMissing >= DAYS_URGENT
 
   return (
     <article
-      className="
-        group relative flex flex-col rounded-xl overflow-hidden
-        border border-[rgb(var(--color-border))] bg-[rgb(var(--color-bg-raised))]
-        hover:border-[rgb(var(--color-border-strong))] hover:shadow-lg hover:shadow-black/20
-        transition-[border-color,box-shadow] duration-200
-      "
+      className={`
+        group relative flex flex-col overflow-hidden rounded-[20px]
+        border bg-bg-raised shadow-card
+        transition-[border-color,box-shadow,transform] duration-300
+        hover:shadow-hover motion-safe:hover:-translate-y-[5px]
+        ${isUrgent ? 'border-brand-500 ring-2 ring-brand-500/50' : 'border-border'}
+      `}
     >
-      {/* Área clicável principal → detalhe do pet */}
       <Link
-        href={`/achados-e-perdidos/${pet.id}`}
+        href={`/pets/${pet.id}`}
         className="flex flex-col"
-        aria-label={`${isLost ? 'Pet perdido' : 'Pet encontrado'}: ${pet.name ?? speciesLabel} em ${pet.city}`}
+        aria-label={`${isLost ? 'Pet perdido' : 'Pet encontrado'}: ${displayName} em ${pet.city}`}
       >
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-[rgb(var(--color-bg-overlay))]">
+        {/* ── Header de foto (foto real ou gradiente + emoji) ── */}
+        <div className="relative h-[180px] w-full overflow-hidden" style={{ background: gradientFor(pet.id) }}>
           {pet.photo_url ? (
             <Image
               src={pet.photo_url}
               alt={pet.name ? `Foto de ${pet.name}` : `Foto de ${speciesLabel}`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.04]"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-4xl" aria-hidden="true">
-              {pet.species === 'dog' ? '🐶' : pet.species === 'cat' ? '🐱' : '🐾'}
+            <div className="flex h-full w-full items-center justify-center text-6xl" aria-hidden="true">
+              {emoji}
             </div>
           )}
-          <div className="absolute left-3 top-3"><SOSBadge kind={pet.kind as PetKind} /></div>
+
+          <div className="absolute left-3 top-3 z-10"><SOSBadge kind={pet.kind as PetKind} /></div>
+          <span className="absolute right-3 top-3 z-10 rounded-full border border-border bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-fg-muted backdrop-blur-sm">
+            {formatTimeAgo(referenceDate)}
+          </span>
         </div>
 
-        <div className="flex flex-col gap-2 p-4">
-          <div>
-            <p className="text-sm font-bold text-[rgb(var(--color-fg))] leading-tight">
-              {displayName}{pet.breed ? ` · ${pet.breed}` : ''}
+        {/* ── Corpo ── */}
+        <div className="flex flex-col gap-1.5 px-4 pb-4 pt-3.5">
+          <h4 className="text-[17px] font-bold leading-tight text-fg">{displayName}</h4>
+          {meta && <p className="text-[13px] text-fg-subtle">{meta}</p>}
+
+          {loc && (
+            <p className="mt-1 text-[12.5px] font-semibold text-brand-text">
+              <span aria-hidden="true">📍</span> {loc}
             </p>
-            {(pet.color || sizeLabel) && (
-              <p className="mt-0.5 text-xs text-[rgb(var(--color-fg-muted))]">
-                {[pet.color, sizeLabel].filter(Boolean).join(' · ')}
-              </p>
-            )}
-          </div>
+          )}
 
-          <div className="flex items-center gap-1 text-xs text-[rgb(var(--color-fg-subtle))]">
-            <MapPin className="h-3 w-3 flex-shrink-0" aria-hidden="true" />
-            <span className="truncate">{[pet.neighborhood, pet.city].filter(Boolean).join(', ')}</span>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1 text-xs text-[rgb(var(--color-fg-subtle))]">
-              <Clock className="h-3 w-3 flex-shrink-0" aria-hidden="true" />
-              <span>{formatTimeAgo(pet.created_at)}</span>
-            </div>
-            <ChevronRight className="h-4 w-4 text-[rgb(var(--color-fg-subtle))] group-hover:text-[rgb(var(--color-primary))] transition-colors duration-200" aria-hidden="true" />
-          </div>
+          {isUrgent && (
+            <p className="mt-0.5 text-[12px] font-semibold text-brand-600">
+              ⏱ Desaparecido há {daysMissing} dias
+            </p>
+          )}
         </div>
       </Link>
-
-      {/* Botão rápido de avistamento — só para pets perdidos */}
-      {isLost && (
-        <div className="px-4 pb-4">
-          <Link
-            href={`/avistamentos/novo?pet=${pet.id}`}
-            className="
-              flex items-center justify-center gap-1.5 w-full
-              rounded-lg border border-[rgb(var(--color-border))]
-              bg-[rgb(var(--color-bg-overlay))] px-3 py-2
-              text-xs font-medium text-[rgb(var(--color-fg-muted))]
-              hover:border-[#FF851B]/50 hover:text-[#FF851B] hover:bg-[#FF851B]/5
-              transition-colors duration-150
-            "
-          >
-            <Eye className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
-            Vi esse animal
-          </Link>
-        </div>
-      )}
     </article>
   )
 }

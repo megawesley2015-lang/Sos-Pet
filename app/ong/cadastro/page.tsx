@@ -18,7 +18,7 @@ export default function CadastroOngPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Building2 className="h-6 w-6 text-cyan-400" />
+        <Building2 className="h-6 w-6 text-[#0F6E56]" />
         <div>
           <h1 className="font-display text-2xl font-bold text-fg">Minha ONG / Abrigo</h1>
           <p className="mt-0.5 text-sm text-fg-muted">
@@ -42,7 +42,7 @@ export default function CadastroOngPage() {
 
       <form action={action} className="space-y-5">
         {/* Identificação */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Identificação</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
@@ -53,7 +53,7 @@ export default function CadastroOngPage() {
                 name="name"
                 required
                 placeholder="Ex.: Abrigo dos Patinhas"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.name} />
             </div>
@@ -65,7 +65,7 @@ export default function CadastroOngPage() {
               <select
                 name="type"
                 required
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="ong">ONG</option>
                 <option value="protetor">Protetor independente</option>
@@ -79,14 +79,14 @@ export default function CadastroOngPage() {
               <input
                 name="cnpj"
                 placeholder="00.000.000/0000-00"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Contato */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Contato</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -98,7 +98,7 @@ export default function CadastroOngPage() {
                 required
                 type="tel"
                 placeholder="(13) 99999-9999"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.phone} />
             </div>
@@ -111,7 +111,7 @@ export default function CadastroOngPage() {
                 name="email"
                 type="email"
                 placeholder="contato@ong.com.br"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.email} />
             </div>
@@ -124,7 +124,7 @@ export default function CadastroOngPage() {
                 name="city"
                 required
                 placeholder="Santos, SP"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.city} />
             </div>
@@ -136,7 +136,7 @@ export default function CadastroOngPage() {
               <input
                 name="neighborhood"
                 placeholder="Ex.: Centro"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -148,7 +148,7 @@ export default function CadastroOngPage() {
                 name="description"
                 rows={3}
                 placeholder="Descreva brevemente o trabalho da ONG…"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function CadastroOngPage() {
         <button
           type="submit"
           disabled={isPending}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#20B2AA] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0F6E56] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? (
             <>

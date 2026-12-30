@@ -61,17 +61,17 @@ export default async function OngLayout({
   ];
 
   return (
-    <div className="min-h-screen bg-ink-800">
+    <div data-theme="light" className="min-h-screen bg-warm-50">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink-900/80 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-warm-200 bg-white/80 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
           <div className="flex items-center gap-2">
-            <PawPrint className="h-5 w-5 text-cyan-400" />
+            <PawPrint className="h-5 w-5 text-[#0F6E56]" />
             <span className="font-display text-sm font-bold tracking-wide text-fg">
               {shelter?.name ?? "Painel ONG"}
             </span>
           </div>
-          <span className="ml-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-cyan-300">
+          <span className="ml-2 rounded-full border border-[#20B2AA]/40 bg-[#E1F5EE] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#0F6E56]">
             ONG
           </span>
           <span className="ml-auto text-xs text-fg-subtle">{user.email}</span>
@@ -93,7 +93,7 @@ export default async function OngLayout({
               <Link
                 key={href}
                 href={href}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-fg-muted transition-colors hover:bg-ink-700 hover:text-fg"
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-fg-muted transition-colors hover:bg-warm-100 hover:text-fg"
               >
                 <Icon className="h-4 w-4" />
                 {label}

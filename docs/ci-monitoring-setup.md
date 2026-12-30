@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-O projeto Pet Aumigo tem **duas camadas de proteção automática**:
+O projeto SOS Pet Aumigo tem **duas camadas de proteção automática**:
 
 | Camada | Ferramenta | Quando ativa | O que detecta |
 |--------|-----------|--------------|---------------|

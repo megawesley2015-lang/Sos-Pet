@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOS Pet — Mockup Visual (tema real creme claro)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ─────────────────────────────────────────────────────────────
+     TOKENS REAIS do globals.css — tema LIGHT (padrão do projeto).
+     Paleta intocável. Nada inventado.
+     ───────────────────────────────────────────────────────────── */
+  :root {
+    --brand: #FF851B;
+    --brand-400: #FFA354;
+    --brand-600: #E06A00;
+    --brand-text: #9A4E00;     /* laranja escuro — texto em fundo claro */
+    --accent: #20B2AA;
+    --accent-text: #0F6E56;    /* teal escuro — texto em fundo claro */
+    --urgent: #DC2626;
+
+    --bg: #FFF8F3;             /* creme quente — fundo das páginas de marketing */
+    --bg-raised: #FFFFFF;
+    --bg-overlay: #F3F0EB;
+    --fg: #212529;
+    --fg-muted: #6C757D;
+    --fg-subtle: #9B8E82;
+    --border: #DCD5CD;
+    --border-strong: #B4AA9E;
+
+    --warm-100: #FFF8F3;
+    --warm-200: #FFF0E6;
+    --warm-300: #FFE4CC;
+
+    /* badges semânticos reais */
+    --lost-bg: #FFF4E8; --lost-fg: #B85500; --lost-ring: #FF9933;
+    --found-bg: #E1F5EE; --found-fg: #0F6E56; --found-ring: #20B2AA;
+
+    /* sombras reais do projeto */
+    --shadow-card: 0 1px 3px rgba(26,18,8,0.06), 0 4px 12px rgba(26,18,8,0.04), 0 0 0 1px rgba(26,18,8,0.03);
+    --shadow-hover: 0 2px 8px rgba(255,133,27,0.12), 0 8px 24px rgba(26,18,8,0.08), 0 0 0 1px rgba(255,133,27,0.08);
+    --glow-brand: 0 0 20px rgba(255,133,27,0.35);
+    --glow-teal: 0 0 20px rgba(32,178,170,0.35);
+
+    --radius: 20px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+    position: relative;
+  }
+  h1, h2, h3, .display { font-family: 'Outfit', system-ui, sans-serif; }
+
+  /* ── AURORA suave (warm) — washes leves, não dark neon ── */
+  .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(120px); }
+  .orb--brand { width: 560px; height: 560px; top: -160px; left: -60px;
+    background: radial-gradient(circle, rgba(255,133,27,0.20) 0%, transparent 70%);
+    animation: float1 20s var(--ease) infinite alternate; }
+  .orb--teal { width: 460px; height: 460px; top: 120px; right: -120px;
+    background: radial-gradient(circle, rgba(32,178,170,0.16) 0%, transparent 70%);
+    animation: float2 24s var(--ease) infinite alternate; }
+  /* glow radial do topo (igual .bg-radial-warm do projeto) */
+  .topglow { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 55% at 50% -8%, rgba(255,133,27,0.10) 0%, transparent 70%); }
+  @keyframes float1 { to { transform: translate(50px, 40px) scale(1.1); } }
+  @keyframes float2 { to { transform: translate(-40px, 30px) scale(1.12); } }
+
+  .wrap { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── HEADER (igual MarketingHeader: branco translúcido) ── */
+  header { position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(18px); background: rgba(255,255,255,0.85);
+    border-bottom: 1px solid rgba(220,213,205,0.6);
+    box-shadow: 0 1px 0 0 rgba(255,133,27,0.10), 0 4px 16px rgba(26,18,8,0.04); }
+  .nav { max-width: 1140px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { font-family: 'Outfit'; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--fg); }
+  .logo span { color: var(--brand); }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-links a { color: var(--fg-muted); text-decoration: none; font-size: 14px; font-weight: 500; position: relative; transition: color 0.15s var(--ease); }
+  .nav-links a:hover { color: var(--fg); }
+  .nav-links a.active { color: var(--brand-600); }
+  .nav-links a.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; border-radius: 2px; background: var(--brand); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .search { display: flex; align-items: center; gap: 8px; background: var(--warm-200); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; width: 200px; color: var(--fg-subtle); font-size: 13px; transition: border-color 0.2s var(--ease), background 0.2s var(--ease); }
+  .search:focus-within { border-color: var(--brand-400); background: #fff; }
+  .search input { background: none; border: none; outline: none; color: var(--fg); font-size: 13px; width: 100%; }
+  .search input::placeholder { color: var(--fg-subtle); }
+
+  /* ── BOTÕES ── */
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; text-decoration: none; padding: 13px 24px; border-radius: 999px; cursor: pointer; border: none; transition: transform 0.2s var(--ease), box-shadow 0.3s var(--ease); }
+  .btn--neon { background: var(--brand); color: #fff; box-shadow: 0 4px 16px rgba(255,133,27,0.30), var(--glow-brand); }
+  .btn--neon:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,133,27,0.40), 0 0 36px rgba(255,133,27,0.5); }
+  .btn--ghost { background: #fff; color: var(--fg); border: 1px solid var(--border-strong); }
+  .btn--ghost:hover { border-color: var(--brand-400); color: var(--brand-600); }
+  .btn--sm { padding: 9px 18px; font-size: 13.5px; }
+
+  /* ── HERO ── */
+  .hero { padding: 84px 0 64px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 50px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--brand);
+    background: rgba(255,133,27,0.10); border: 1px solid rgba(255,133,27,0.25); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(38px, 5vw, 60px); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 18px; color: var(--fg); }
+  /* destaque do h1 — laranja brand sólido (igual produção) */
+  .brand-word { color: var(--brand); }
+  .hero p.sub { font-size: 18px; color: var(--fg-muted); max-width: 480px; margin-bottom: 30px; }
+  .hero p.sub strong { color: var(--fg); font-weight: 600; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .trust { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--fg-muted); font-size: 13px; }
+  .trust span { white-space: nowrap; }
+
+  /* ── Painel de Alertas recentes (igual produção — coluna direita do hero) ── */
+  .alerts { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card); overflow: hidden; }
+  .alerts-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--bg-overlay); }
+  .alerts-head .label { display: flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-subtle); }
+  .alerts-dot { position: relative; display: inline-flex; width: 8px; height: 8px; flex-shrink: 0; }
+  .alerts-dot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); animation: ping 1.6s var(--ease) infinite; }
+  .alerts-dot::after { content: ""; position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  @keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+  .alerts-count { font-size: 12px; color: var(--fg-muted); }
+  .alert-row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s var(--ease); }
+  .alert-row:last-child { border-bottom: none; }
+  .alert-row:hover { background: rgba(255,133,27,0.05); }
+  .alert-avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font-size: 16px; background: var(--bg-overlay); border: 1px solid var(--border); }
+  .alert-info { flex: 1; min-width: 0; }
+  .alert-top { display: flex; align-items: center; gap: 6px; }
+  .alert-badge { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; padding: 1px 8px; border-radius: 999px; flex-shrink: 0; border: 1px solid; }
+  .alert-badge--lost { background: var(--lost-bg); color: var(--lost-fg); border-color: rgba(255,153,51,0.4); }
+  .alert-badge--found { background: var(--found-bg); color: var(--found-fg); border-color: rgba(32,178,170,0.4); }
+  .alert-name { font-size: 14px; font-weight: 600; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .alert-city { font-size: 12px; color: var(--fg-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .alert-time { font-size: 11px; color: var(--fg-subtle); flex-shrink: 0; }
+  .alert-row:hover .alert-time { color: var(--brand-600); }
+  .alerts-foot { padding: 12px 16px; border-top: 1px solid var(--border); background: var(--bg-overlay); }
+  .alerts-foot a { font-size: 12px; font-weight: 700; color: var(--brand-600); text-decoration: none; }
+
+  /* ── SEÇÃO ── */
+  section.block { padding: 64px 0; }
+  .section-head { text-align: center; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(26px, 3.5vw, 38px); font-weight: 700; letter-spacing: -0.02em; color: var(--fg); }
+  .section-head p { color: var(--fg-muted); margin-top: 10px; }
+
+  /* ── BENTO ── */
+  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .bento-item { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card);
+    padding: 26px; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+  .bento-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .bento-item.span2 { grid-column: span 2; }
+  .bento-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; margin-bottom: 16px;
+    background: var(--lost-bg); border: 1px solid rgba(255,133,27,0.3); }
+  .bento-ico.teal { background: var(--found-bg); border-color: rgba(32,178,170,0.3); }
+  .bento-item h3 { font-size: 19px; margin-bottom: 8px; color: var(--fg); }
+  .bento-item p { color: var(--fg-muted); font-size: 14.5px; }
+
+  /* ── PET CARDS + SPOTLIGHT ── */
+  .pets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pet-card { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-card);
+    overflow: hidden; position: relative; cursor: pointer; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+  .pet-card::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0;
+    background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(255,133,27,0.12), transparent 60%);
+    transition: opacity 0.25s var(--ease); }
+  .pet-card:hover::before { opacity: 1; }
+  .pet-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+  .pet-photo { height: 190px; position: relative; }
+  .pet-photo--1 { background: linear-gradient(135deg, #FFE4CC, #FFD0A8); }
+  .pet-photo--2 { background: linear-gradient(135deg, #D9F2EC, #B9E6DC); }
+  .pet-photo--3 { background: linear-gradient(135deg, #FFEAD6, #FFDCBA); }
+  .pet-emoji { position: absolute; inset: 0; display: grid; place-items: center; font-size: 64px; }
+  .badge { position: absolute; top: 12px; left: 12px; z-index: 4; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+  .badge--lost { background: var(--lost-bg); color: var(--lost-fg); border: 1px solid var(--lost-ring); }
+  .badge--found { background: var(--found-bg); color: var(--found-fg); border: 1px solid var(--found-ring); }
+  .pet-body { padding: 16px 18px; position: relative; z-index: 4; }
+  .pet-body h4 { font-size: 18px; margin-bottom: 4px; color: var(--fg); }
+  .pet-body .meta { color: var(--fg-subtle); font-size: 13px; }
+
+  /* ── CTA final ── */
+  .cta-band { margin: 26px 0 70px; padding: 48px; border-radius: 26px; text-align: center; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--warm-200), #fff); border: 1px solid var(--border); box-shadow: var(--shadow-card); }
+  .cta-band::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 120%, rgba(255,133,27,0.12), transparent 70%); }
+  .cta-band h2 { font-size: clamp(26px, 3.5vw, 36px); margin-bottom: 12px; color: var(--fg); position: relative; }
+  .cta-band p { color: var(--fg-muted); margin-bottom: 24px; position: relative; }
+  .cta-band .btn { position: relative; }
+
+  .note { text-align: center; color: var(--fg-subtle); font-size: 12px; padding: 26px 0 50px; }
+  .note code { color: var(--brand-600); }
+
+  /* ── HALL DE REENCONTROS (prova social emocional) ── */
+  .reunions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .reunion { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow-card); overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+  .reunion:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .reunion-photo { height: 168px; position: relative; display: grid; place-items: center; }
+  .reunion-photo--1 { background: linear-gradient(135deg, #D9F2EC, #B9E6DC); }
+  .reunion-photo--2 { background: linear-gradient(135deg, #FFE4CC, #FFD0A8); }
+  .reunion-photo--3 { background: linear-gradient(135deg, #E8F0D9, #D4E8B9); }
+  .reunion-emoji { font-size: 58px; filter: drop-shadow(0 6px 10px rgba(26,18,8,0.12)); }
+  .reunion-ribbon { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    background: var(--found-bg); color: var(--found-fg); border: 1px solid var(--found-ring); }
+  .reunion-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .reunion-quote { color: var(--fg); font-size: 15px; line-height: 1.55; }
+  .reunion-meta { margin-top: auto; display: flex; align-items: center; gap: 11px; }
+  .reunion-avatar { width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--brand), var(--accent)); display: grid; place-items: center;
+    color: #fff; font-weight: 700; font-family: 'Outfit'; font-size: 15px; }
+  .reunion-who { flex: 1; }
+  .reunion-who b { display: block; font-size: 14px; color: var(--fg); font-family: 'Outfit'; line-height: 1.2; }
+  .reunion-who span { font-size: 12px; color: var(--fg-subtle); }
+  .reunion-time { font-size: 12px; font-weight: 700; color: var(--accent-text); text-align: right; line-height: 1.2; white-space: nowrap; }
+
+  /* ── FOOTER ── */
+  .footer { position: relative; z-index: 2; margin-top: 30px; border-top: 1px solid var(--border); background: var(--bg-overlay); }
+  .footer-inner { max-width: 1140px; margin: 0 auto; padding: 54px 24px 30px;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-brand .logo { font-size: 22px; margin-bottom: 12px; }
+  .footer-brand p { color: var(--fg-muted); font-size: 14px; max-width: 290px; }
+  .footer-socials { display: flex; gap: 10px; margin-top: 18px; }
+  .footer-socials a { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--bg-raised); border: 1px solid var(--border); font-size: 16px; text-decoration: none;
+    transition: border-color 0.2s var(--ease), transform 0.2s var(--ease); }
+  .footer-socials a:hover { border-color: var(--brand-400); transform: translateY(-2px); }
+  .footer-col h4 { font-family: 'Outfit'; font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--fg-subtle); margin-bottom: 14px; }
+  .footer-col a { display: block; color: var(--fg-muted); text-decoration: none; font-size: 14px; padding: 5px 0; transition: color 0.15s var(--ease); }
+  .footer-col a:hover { color: var(--brand-600); }
+  .footer-bottom { border-top: 1px solid var(--border); }
+  .footer-bottom-inner { max-width: 1140px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--fg-subtle); font-size: 13px; }
+  .footer-bottom-inner .made b { color: var(--brand-600); }
+  .footer-bottom-inner .made .heart { color: var(--urgent); }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; gap: 34px; }
+    .bento, .pets, .reunions { grid-template-columns: 1fr; }
+    .bento-item.span2 { grid-column: span 1; }
+    .nav-links, .search { display: none; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-brand { grid-column: span 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+  <div class="topglow"></div>
+  <div class="aurora">
+    <div class="orb orb--brand"></div>
+    <div class="orb orb--teal"></div>
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="logo">SOS <span>Pet</span></div>
+      <nav class="nav-links">
+        <a href="#" class="active">Achados &amp; Perdidos</a>
+        <a href="#">Adoção</a>
+        <a href="#">Mapa</a>
+        <a href="#">Prestadores</a>
+        <a href="#">Mais ▾</a>
+      </nav>
+      <div class="nav-right">
+        <div class="search">🔍 <input placeholder="Buscar pet por nome…" /></div>
+        <a href="#" class="btn btn--neon btn--sm">🆘 Perdi meu pet</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">⚡ Rede colaborativa de resgate</span>
+        <h1>Reencontre<br />quem <span class="brand-word">se perdeu.</span></h1>
+        <p class="sub">Cadastre seu pet desaparecido, dispare um alerta de resgate e conte com a rede pra trazer ele de volta. <strong>Em segundos.</strong></p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn--neon">⚠️ Cadastrar pet perdido →</a>
+          <a href="#" class="btn btn--ghost">🔍 Ver pets na rede</a>
+        </div>
+        <p class="trust">
+          <span>✓ 100% gratuito</span>
+          <span>✓ sem login obrigatório</span>
+          <span>✓ verificação anti-spam automática</span>
+          <span>✓ você no controle</span>
+        </p>
+      </div>
+
+      <div class="alerts">
+        <div class="alerts-head">
+          <span class="label"><span class="alerts-dot"></span>Alertas recentes</span>
+          <span class="alerts-count">4 ativos</span>
+        </div>
+        <div class="alert-row">
+          <div class="alert-avatar">🐶</div>
+          <div class="alert-info">
+            <div class="alert-top"><span class="alert-badge alert-badge--lost">perdido</span><span class="alert-name">Mel · cachorro</span></div>
+            <div class="alert-city">📍 Gonzaga, Santos</div>
+          </div>
+          <span class="alert-time">há 3h</span>
+        </div>
+        <div class="alert-row">
+          <div class="alert-avatar">🐱</div>
+          <div class="alert-info">
+            <div class="alert-top"><span class="alert-badge alert-badge--lost">perdido</span><span class="alert-name">Bolinha · gato</span></div>
+            <div class="alert-city">📍 Itararé, São Vicente</div>
+          </div>
+          <span class="alert-time">há 1 dia</span>
+        </div>
+        <div class="alert-row">
+          <div class="alert-avatar">🐶</div>
+          <div class="alert-info">
+            <div class="alert-top"><span class="alert-badge alert-badge--found">encontrado</span><span class="alert-name">Sem nome · cachorro</span></div>
+            <div class="alert-city">📍 Vila Matias, Santos</div>
+          </div>
+          <span class="alert-time">há 5h</span>
+        </div>
+        <div class="alert-row">
+          <div class="alert-avatar">🦜</div>
+          <div class="alert-info">
+            <div class="alert-top"><span class="alert-badge alert-badge--lost">perdido</span><span class="alert-name">Lulu · pássaro</span></div>
+            <div class="alert-city">📍 Boqueirão, Praia Grande</div>
+          </div>
+          <span class="alert-time">há 2 dias</span>
+        </div>
+        <div class="alerts-foot">
+          <a href="#">Ver todos os pets na rede →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <h2>Como a rede traz seu pet de volta</h2>
+        <p>Três passos. Sem custo. Movido pela comunidade da sua cidade.</p>
+      </div>
+      <div class="bento">
+        <div class="bento-item span2">
+          <div class="bento-ico">📣</div>
+          <h3>1. Você dispara o alerta</h3>
+          <p>Cadastre o pet em 2 minutos. O alerta acende no mapa da sua região e chega a quem está por perto — de graça, sem cobrar de quem está em pânico.</p>
+        </div>
+        <div class="bento-item">
+          <div class="bento-ico teal">📍</div>
+          <h3>2. A comunidade vê</h3>
+          <p>Tutores, protetores e prestadores da Baixada recebem e compartilham.</p>
+        </div>
+        <div class="bento-item">
+          <div class="bento-ico teal">💚</div>
+          <h3>3. Reencontro</h3>
+          <p>Quem achou fala direto com você. O caso entra no Hall de Reencontros.</p>
+        </div>
+        <div class="bento-item span2">
+          <div class="bento-ico">🤝</div>
+          <h3>Prestadores que ajudam de verdade</h3>
+          <p>Clínicas, pet shops e protetores da sua cidade aparecem pra quem mais precisa — no momento certo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <h2>Procurando agora na sua região</h2>
+        <p>Passe o mouse nos cards — eles acendem 🔦</p>
+      </div>
+      <div class="pets">
+        <div class="pet-card">
+          <div class="pet-photo pet-photo--1"><div class="pet-emoji">🐕</div><span class="badge badge--lost">PERDIDO</span></div>
+          <div class="pet-body"><h4>Mel</h4><div class="meta">SRD · Gonzaga, Santos · há 3h</div></div>
+        </div>
+        <div class="pet-card">
+          <div class="pet-photo pet-photo--2"><div class="pet-emoji">🐈</div><span class="badge badge--lost">PERDIDO</span></div>
+          <div class="pet-body"><h4>Bolinha</h4><div class="meta">Gato · Itararé, São Vicente · há 1 dia</div></div>
+        </div>
+        <div class="pet-card">
+          <div class="pet-photo pet-photo--3"><div class="pet-emoji">🐕‍🦺</div><span class="badge badge--found">ENCONTRADO</span></div>
+          <div class="pet-body"><h4>Sem nome</h4><div class="meta">SRD · Vila Matias, Santos · há 5h</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <h2>Histórias que terminaram bem 💚</h2>
+        <p>Reencontros reais de tutores da Baixada — graças a vizinhos que viram o alerta.</p>
+      </div>
+      <div class="reunions">
+        <div class="reunion">
+          <div class="reunion-photo reunion-photo--1">
+            <span class="reunion-emoji">🐕</span>
+            <span class="reunion-ribbon">✓ Reencontrado</span>
+          </div>
+          <div class="reunion-body">
+            <p class="reunion-quote">Achei que tinha perdido a Mel pra sempre. Em poucas horas uma moça do bairro reconheceu pela foto e me chamou. Voltou pra casa no mesmo dia.</p>
+            <div class="reunion-meta">
+              <div class="reunion-avatar">C</div>
+              <div class="reunion-who"><b>Carla M.</b><span>Gonzaga, Santos</span></div>
+              <div class="reunion-time">voltou em<br />6 horas</div>
+            </div>
+          </div>
+        </div>
+        <div class="reunion">
+          <div class="reunion-photo reunion-photo--2">
+            <span class="reunion-emoji">🐈</span>
+            <span class="reunion-ribbon">✓ Reencontrado</span>
+          </div>
+          <div class="reunion-body">
+            <p class="reunion-quote">O Tom fugiu numa noite de chuva. Alguém achou e cadastrou como encontrado. O app cruzou os dois cadastros e me avisou. Surreal.</p>
+            <div class="reunion-meta">
+              <div class="reunion-avatar">R</div>
+              <div class="reunion-who"><b>Rafael S.</b><span>Itararé, São Vicente</span></div>
+              <div class="reunion-time">voltou em<br />2 dias</div>
+            </div>
+          </div>
+        </div>
+        <div class="reunion">
+          <div class="reunion-photo reunion-photo--3">
+            <span class="reunion-emoji">🐕‍🦺</span>
+            <span class="reunion-ribbon">✓ Reencontrado</span>
+          </div>
+          <div class="reunion-body">
+            <p class="reunion-quote">Sou protetora e uso a rede toda semana. O alcance na Baixada é real — a comunidade compartilha e os pets aparecem. Gratidão.</p>
+            <div class="reunion-meta">
+              <div class="reunion-avatar">D</div>
+              <div class="reunion-who"><b>Dona Iraci</b><span>Vila Matias, Santos</span></div>
+              <div class="reunion-time">voltou em<br />36 horas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <h2>Cada minuto conta. 🆘</h2>
+      <p>Cadastre seu pet perdido agora — leva 2 minutos e é de graça.</p>
+      <a href="#" class="btn btn--neon">Cadastrar pet perdido</a>
+    </section>
+
+    <p class="note">
+      Mockup · tema real LIGHT (<code>#FFF8F3</code> creme · <code>#FF851B</code> · <code>#20B2AA</code>) ·
+      efeitos suaves: aurora warm, cards brancos elevados, glow brand, spotlight hover, bento · respeita <code>prefers-reduced-motion</code>
+    </p>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="logo">SOS <span>Pet</span></div>
+        <p>A rede da Baixada Santista que une tutores, protetores e prestadores para trazer pets perdidos de volta pra casa. Gratuito pra quem mais precisa.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="WhatsApp">💬</a>
+          <a href="#" aria-label="Facebook">👍</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <a href="#">Achados &amp; Perdidos</a>
+        <a href="#">Registrar avistamento</a>
+        <a href="#">Mapa de avistamentos</a>
+        <a href="#">Adoção</a>
+        <a href="#">Prestadores</a>
+      </div>
+      <div class="footer-col">
+        <h4>Cidades</h4>
+        <a href="#">Santos</a>
+        <a href="#">Guarujá</a>
+        <a href="#">São Vicente</a>
+        <a href="#">Praia Grande</a>
+        <a href="#">Cubatão · Bertioga · +3</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sobre</h4>
+        <a href="#">Como funciona</a>
+        <a href="#">Hall de Reencontros</a>
+        <a href="#">Parcerias</a>
+        <a href="#">Dicas</a>
+        <a href="#">Loja de plaquinhas</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>© 2026 SOS Pet Aumigo · Todos os direitos reservados</span>
+        <span class="made">Feito com <span class="heart">♥</span> na <b>Baixada Santista</b></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('.pet-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

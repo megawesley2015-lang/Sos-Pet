@@ -72,6 +72,15 @@ export async function POST(request: NextRequest) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const db = service as any
 
+  // Assinatura premium de prestador
+  if (payment.metadata?.tipo === 'premium_mensal' && payment.metadata?.prestador_id) {
+    await db
+      .from('prestadores')
+      .update({ plan: 'premium', destaque: true })
+      .eq('id', payment.metadata.prestador_id)
+    return NextResponse.json({ success: true })
+  }
+
   const { data: orders } = await db
     .from('store_orders')
     .select('id, items, shipping_address, user_id')

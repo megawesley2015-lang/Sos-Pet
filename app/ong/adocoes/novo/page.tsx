@@ -39,7 +39,7 @@ export default function NovaAdocaoPage({
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Link href="/ong/adocoes" className="rounded-lg p-2 text-fg-muted hover:bg-ink-700 hover:text-fg">
+        <Link href="/ong/adocoes" className="rounded-lg p-2 text-fg-muted hover:bg-warm-100 hover:text-fg">
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <div>
@@ -56,7 +56,7 @@ export default function NovaAdocaoPage({
 
       <form action={action} className="space-y-5">
         {/* Pet */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Pet adotado</h2>
           <div>
             <label className="mb-1.5 block text-xs font-medium text-fg-muted">
@@ -66,7 +66,7 @@ export default function NovaAdocaoPage({
               name="pet_id"
               required
               defaultValue={defaultPetId}
-              className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+              className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
             >
               <option value="">-- Selecione --</option>
               {pets.map((pet) => (
@@ -80,7 +80,7 @@ export default function NovaAdocaoPage({
         </section>
 
         {/* Adotante */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Dados do adotante</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -91,7 +91,7 @@ export default function NovaAdocaoPage({
                 name="adopter_name"
                 required
                 placeholder="Nome do adotante"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.adopter_name} />
             </div>
@@ -105,7 +105,7 @@ export default function NovaAdocaoPage({
                 required
                 type="tel"
                 placeholder="(13) 99999-9999"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.adopter_phone} />
             </div>
@@ -118,7 +118,7 @@ export default function NovaAdocaoPage({
                 name="adopter_email"
                 type="email"
                 placeholder="email@exemplo.com"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.adopter_email} />
             </div>
@@ -131,7 +131,7 @@ export default function NovaAdocaoPage({
                 name="adopter_city"
                 required
                 placeholder="Cidade do adotante"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.adopter_city} />
             </div>
@@ -143,14 +143,14 @@ export default function NovaAdocaoPage({
               <input
                 name="adopter_neighborhood"
                 placeholder="Bairro do adotante"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Adoção */}
-        <section className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
           <h2 className="mb-4 text-sm font-semibold text-fg">Dados da adoção</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -162,7 +162,7 @@ export default function NovaAdocaoPage({
                 type="date"
                 required
                 defaultValue={new Date().toISOString().split("T")[0]}
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               />
               <FieldError errors={state.fieldErrors?.adoption_date} />
             </div>
@@ -173,7 +173,7 @@ export default function NovaAdocaoPage({
               </label>
               <select
                 name="status"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               >
                 <option value="active">Ativo — adoção em andamento</option>
                 <option value="returned">Devolvido</option>
@@ -185,7 +185,7 @@ export default function NovaAdocaoPage({
         </section>
 
         {/* Acompanhamento pós-adoção */}
-        <section className="rounded-xl border border-cyan-500/20 bg-ink-700/50 p-5">
+        <section className="rounded-xl border border-[#20B2AA]/20 bg-white p-5 shadow-warm-card">
           <h2 className="mb-1 text-sm font-semibold text-fg">Acompanhamento pós-adoção</h2>
           <p className="mb-4 text-xs text-fg-muted">
             Defina as datas de retorno em 30 e 90 dias para monitorar o bem-estar do pet.
@@ -198,7 +198,7 @@ export default function NovaAdocaoPage({
               <input
                 name="follow_up_30_date"
                 type="date"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -210,7 +210,7 @@ export default function NovaAdocaoPage({
                 name="follow_up_30_notes"
                 maxLength={500}
                 placeholder="Ex.: Ligação agendada"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -221,7 +221,7 @@ export default function NovaAdocaoPage({
               <input
                 name="follow_up_90_date"
                 type="date"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
 
@@ -233,7 +233,7 @@ export default function NovaAdocaoPage({
                 name="follow_up_90_notes"
                 maxLength={500}
                 placeholder="Ex.: Visita domiciliar"
-                className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+                className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
               />
             </div>
           </div>
@@ -242,7 +242,7 @@ export default function NovaAdocaoPage({
         <button
           type="submit"
           disabled={isPending}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-bold text-white shadow-glow-brand transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-400 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? (
             <>

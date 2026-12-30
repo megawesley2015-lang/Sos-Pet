@@ -1,16 +1,18 @@
 import Link from "next/link";
-import { Search } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getUserSafe } from "@/lib/auth/safe";
 import { UserMenu } from "./UserMenu";
 import { MobileNav } from "./MobileNav";
 import { NavLinks } from "./NavLinks";
+import { HideOnHome } from "./HideOnHome";
 
 /**
- * Header das páginas públicas.
- * Logado   → UserMenu dropdown
- * Deslogado → "Entrar" ghost pill + "Criar conta" amber pill
- * Mobile   → MobileNav hamburguer com drawer (xl:hidden)
+ * Header global (claro/warm) — espelha o header do mockup (tokens.css `.nav`).
+ * Layout: logo wordmark · nav central · [Entrar/UserMenu] + CTA "Perdi meu pet".
+ * Ação primária (tutor): CTA outline "⚠️ Perdi meu pet" → /pets/novo (oculto p/ prestador
+ * e, via HideOnHome, escondido na home onde o hero já traz a ação principal).
+ * Desktop ≥880px mostra a nav; abaixo disso, CTA + hambúrguer (MobileNav).
+ * "Anuncie seu serviço" mora no drawer/footer (fora da barra, como no mockup).
  */
 export async function MarketingHeader() {
   const supabase = await createSupabaseServerClient();
@@ -35,55 +37,26 @@ export async function MarketingHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-warm-200/60 bg-white/92 backdrop-blur-xl shadow-[0_1px_0_0_rgba(255,133,27,0.10),0_4px_16px_rgba(26,18,8,0.04)]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5">
+    <header className="sticky top-0 z-40 border-b border-warm-200/60 bg-white/85 backdrop-blur-xl shadow-[0_1px_0_0_rgba(255,133,27,0.10),0_4px_16px_rgba(26,18,8,0.04)]">
+      <div className="mx-auto flex max-w-[1140px] items-center justify-between gap-6 px-6 py-3">
 
-        {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center">
-          <img
-            src="/logo.svg"
-            alt="SOS Pet Aumigo — Achados e Perdidos"
-            width={120}
-            height={56}
-            className="hidden h-12 w-auto sm:block"
-          />
-          <img
-            src="/logo-icon.svg"
-            alt="SOS Pet Aumigo"
-            width={36}
-            height={36}
-            className="h-9 w-9 sm:hidden"
-          />
+        {/* Logo wordmark (igual mockup) */}
+        <Link
+          href="/"
+          className="shrink-0 font-display text-xl font-extrabold tracking-tight text-fg"
+          aria-label="SOS Pet Aumigo — início"
+        >
+          SOS <span className="text-brand-500">Pet</span>
         </Link>
 
-        {/* Nav desktop — pill container com active state (xl+) */}
+        {/* Nav central — desktop (≥880px) */}
         <NavLinks />
 
-        {/* Ações desktop + mobile */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Ações à direita */}
+        <div className="flex shrink-0 items-center gap-3">
 
-          {/* Busca rápida — mobile/tablet */}
-          <Link
-            href="/pets"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-warm-200/80 bg-warm-100/60 text-fg-muted transition-all duration-150 hover:border-brand-300 hover:bg-warm-200/60 hover:text-brand-600 xl:hidden"
-            aria-label="Buscar pets"
-          >
-            <Search className="h-4 w-4" />
-          </Link>
-
-          {/* Auth — desktop (xl+) */}
-          <div className="hidden xl:flex xl:items-center xl:gap-2.5">
-            {role !== "prestador" && (
-              <>
-                <Link
-                  href="/para-prestadores"
-                  className="rounded-full border border-accent/40 px-3.5 py-1.5 text-xs font-semibold text-accent-text transition-all duration-150 hover:border-accent hover:bg-accent/5 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                >
-                  Anuncie seu serviço
-                </Link>
-                <span className="h-5 w-px bg-warm-200/80" aria-hidden />
-              </>
-            )}
+          {/* Desktop (≥880px): Entrar/UserMenu + CTA */}
+          <div className="hidden items-center gap-3 min-[880px]:flex">
             {user ? (
               <UserMenu
                 email={user.email ?? ""}
@@ -92,24 +65,36 @@ export async function MarketingHeader() {
                 role={role}
               />
             ) : (
-              <>
+              <Link
+                href="/login"
+                className="rounded-sm text-sm font-semibold text-fg-muted transition-colors hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+              >
+                Entrar
+              </Link>
+            )}
+            {role !== "prestador" && (
+              <HideOnHome>
                 <Link
-                  href="/login"
-                  className="rounded-full border border-warm-300/80 px-4 py-1.5 text-sm font-semibold text-fg-muted transition-all duration-150 hover:border-brand-300/70 hover:bg-warm-100/70 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                  href="/pets/novo"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-brand-500 px-4 py-1.5 text-sm font-semibold text-brand-600 transition-colors duration-150 hover:bg-brand-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                 >
-                  Entrar
+                  ⚠️ Perdi meu pet
                 </Link>
-                <Link
-                  href="/registro"
-                  className="rounded-full bg-brand-500 px-5 py-2 text-sm font-bold text-white shadow-sm transition-all duration-150 hover:bg-brand-400 hover:shadow-glow-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
-                >
-                  Criar conta
-                </Link>
-              </>
+              </HideOnHome>
             )}
           </div>
 
-          {/* Hamburguer — mobile/tablet */}
+          {/* Mobile (<880px): CTA compacto + hambúrguer */}
+          {role !== "prestador" && (
+            <HideOnHome>
+              <Link
+                href="/pets/novo"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-brand-500 px-3.5 text-xs font-semibold text-brand-600 transition-colors duration-150 hover:bg-brand-500/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1 min-[880px]:hidden"
+              >
+                ⚠️ Perdi meu pet
+              </Link>
+            </HideOnHome>
+          )}
           <MobileNav isLoggedIn={!!user} isPrestador={role === "prestador"} />
         </div>
       </div>
