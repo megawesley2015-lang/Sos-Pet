@@ -194,7 +194,7 @@ export default async function LandingPage() {
               activePets.slice(0, 4).map((p) => {
                 const perdido = p.kind === "lost";
                 return (
-                  <Link key={p.id} href={`/achados-e-perdidos/${p.id}`} className="alert-row">
+                  <Link key={p.id} href={`/pets/${p.id}`} className="alert-row">
                     <div className="alert-avatar">
                       {p.photo_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -268,7 +268,7 @@ export default async function LandingPage() {
               {activePets.slice(0, 3).map((p, i) => {
                 const perdido = p.kind === "lost";
                 return (
-                  <Link key={p.id} href={`/achados-e-perdidos/${p.id}`} className="pet-card">
+                  <Link key={p.id} href={`/pets/${p.id}`} className="pet-card">
                     <div className={`pet-photo ph${i + 1}`}>
                       {p.photo_url ? (
                         // eslint-disable-next-line @next/next/no-img-element

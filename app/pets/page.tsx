@@ -1,13 +1,16 @@
 ﻿import { Suspense } from "react";
 import Link from "next/link";
-import { Plus, Radar, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { TopBar } from "@/components/layout/TopBar";
 import { PetFilters } from "@/components/pets/PetFilters";
 import { PetGrid } from "@/components/pets/PetGrid";
-import { CTAButton } from "@/components/ui/CTAButton";
 import type { Metadata } from "next";
-import type { PetKind, PetSpecies, PetRow } from "@/lib/types/database";
+import "./pets-listagem.css";
+import type { PetKind, PetSpecies } from "@/lib/types/database";
+import type { PetPublic } from "@/types/pets";
+import { BAIXADA_SANTISTA } from "@/lib/utils/cities";
+import { PET_PUBLIC_COLUMNS } from "@/types/pets";
 
 export const metadata: Metadata = {
   title: "Achados & Perdidos",
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
  * A view pets_public já filtra status='active' — anônimos enxergam normalmente.
  */
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const PAGE_SIZE = 24;
 
@@ -41,6 +44,7 @@ interface PageProps {
     kind?: string;
     species?: string;
     city?: string;
+    q?: string;
     page?: string;
   }>;
 }
@@ -58,10 +62,7 @@ export default async function PetsPage({ searchParams }: PageProps) {
   // count: "exact" retorna o total para calcular paginação.
   let query = supabase
     .from("pets_public")
-    .select(
-      "id, name, species, kind, status, city, photo_url, created_at, breed, color, neighborhood",
-      { count: "exact" }
-    )
+    .select(PET_PUBLIC_COLUMNS, { count: "exact" })
     .order("created_at", { ascending: false })
     .range(from, to);
 
@@ -75,8 +76,15 @@ export default async function PetsPage({ searchParams }: PageProps) {
   ) {
     query = query.eq("species", params.species as PetSpecies);
   }
-  if (params.city) {
-    query = query.ilike("city", `%${params.city}%`);
+  const validCity = BAIXADA_SANTISTA.find(
+    (c) => c.toLowerCase() === params.city?.toLowerCase()
+  );
+  if (validCity) {
+    query = query.ilike("city", `%${validCity}%`);
+  }
+  const searchTerm = params.q?.trim();
+  if (searchTerm) {
+    query = query.ilike("name", `%${searchTerm}%`);
   }
 
   const { data: pets, count, error } = await query;
@@ -91,34 +99,32 @@ export default async function PetsPage({ searchParams }: PageProps) {
     if (params.kind) qs.set("kind", params.kind);
     if (params.species) qs.set("species", params.species);
     if (params.city) qs.set("city", params.city);
+    if (params.q) qs.set("q", params.q);
     if (targetPage > 1) qs.set("page", String(targetPage));
     const s = qs.toString();
     return `/pets${s ? `?${s}` : ""}`;
   }
 
   return (
-    <div data-theme="light" className="min-h-screen bg-bg">
-      <div className="min-h-screen">
-        <TopBar />
+    <div className="pets-page relative min-h-screen bg-bg">
+      <div className="aurora" aria-hidden="true" />
+      <TopBar />
 
-        <main className="mx-auto max-w-6xl px-4 pb-20 pt-6">
-          {/* Hero */}
-          <section className="mb-6 animate-fade-in">
-            <h1 className="font-display text-3xl font-bold leading-tight text-fg sm:text-4xl">
+        <main className="relative z-[2] mx-auto max-w-6xl px-4 pb-20">
+          {/* Cabeçalho */}
+          <section className="animate-fade-in pb-7 pt-14">
+            <h1 className="font-display text-[clamp(30px,4vw,44px)] font-extrabold leading-tight tracking-[-0.02em] text-fg">
               Achados &amp;{" "}
               <span className="text-brand-500">Perdidos</span>
             </h1>
-            <p className="mt-1.5 flex items-center gap-2 text-sm text-fg-muted">
-              <Radar className="h-4 w-4 text-brand-500" strokeWidth={2} />
-              <span>
-                {count ?? 0} pets ativos{" "}
-                {params.city ? `em ${params.city}` : "na rede"} agora
-              </span>
+            <p className="mt-2.5 text-[16px] text-fg-muted">
+              Pets perdidos e encontrados na Baixada Santista. Reconheceu algum?
+              Clique e fale direto com quem cadastrou.
             </p>
           </section>
 
           {/* Filtros */}
-          <section className="mb-6">
+          <section className="mb-7">
             <Suspense fallback={<div className="h-16" />}>
               <PetFilters />
             </Suspense>
@@ -137,7 +143,7 @@ export default async function PetsPage({ searchParams }: PageProps) {
                 </p>
               </div>
             ) : (
-              <PetGrid pets={(pets ?? []) as unknown as PetRow[]} />
+              <PetGrid pets={(pets ?? []) as unknown as PetPublic[]} />
             )}
           </section>
 
@@ -186,18 +192,6 @@ export default async function PetsPage({ searchParams }: PageProps) {
             </nav>
           )}
         </main>
-
-        {/* CTA flutuante */}
-        <div className="fixed bottom-6 left-1/2 z-30 -translate-x-1/2">
-          <CTAButton
-            href="/pets/novo"
-            variant="primary"
-            icon={<Plus className="h-4 w-4" strokeWidth={3} />}
-          >
-            Registrar Pet
-          </CTAButton>
-        </div>
-      </div>
     </div>
   );
 }

@@ -128,6 +128,8 @@ export const PetAlertMap = forwardRef(function PetAlertMap(
   useEffect(() => {
     if (!mounted || !mapRef.current) return;
 
+    let resizeObserver: ResizeObserver | null = null;
+
     // Carrega Leaflet via CDN se não carregado
     const loadLeaflet = async () => {
       if (!(window as any).L) {
@@ -171,6 +173,17 @@ export const PetAlertMap = forwardRef(function PetAlertMap(
         }
       ).addTo(map);
 
+      // Corrige a medição do Leaflet quando o container só ganha tamanho após o
+      // layout (grid/flex) — sem isso o mapa renderiza parcialmente (size = 256).
+      // whenReady + chamadas escalonadas cobrem o caso do layout assentar tarde.
+      const refresh = () => map.invalidateSize({ animate: false });
+      map.whenReady(refresh);
+      [0, 200, 500, 1000].forEach((ms) => setTimeout(refresh, ms));
+      if (mapRef.current) {
+        resizeObserver = new ResizeObserver(refresh);
+        resizeObserver.observe(mapRef.current);
+      }
+
       // Layer groups
       const petLayer      = L.layerGroup().addTo(map);
       const sentinelLayer = L.layerGroup();
@@ -181,35 +194,31 @@ export const PetAlertMap = forwardRef(function PetAlertMap(
       const now = Date.now();
       pets.forEach((pet) => {
         const isNew = now - new Date(pet.created_at).getTime() < 24 * 60 * 60 * 1000;
-        const color = pet.kind === "lost" ? "#f97316" : "#22d3ee"; // orange / cyan
+        const color = pet.kind === "lost" ? "#FF851B" : "#20B2AA"; // brand (perdido) / accent teal (encontrado)
         const emoji = SPECIES_EMOJI[pet.species] ?? "🐾";
 
         const iconHtml = `
-          <div style="position:relative;width:36px;height:44px;">
+          <div style="position:relative;width:30px;height:38px;">
             ${isNew ? `<div style="
-              position:absolute;top:0;left:0;width:36px;height:36px;border-radius:50%;
-              background:${color};opacity:0.25;
+              position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;
+              background:${color};opacity:0.3;
               animation:sosPulse 2s ease-out infinite;
             "></div>` : ""}
             <div style="
               position:absolute;top:0;left:0;
-              width:36px;height:36px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
-              background:${color};border:2px solid rgba(0,0,0,0.4);
-              box-shadow:0 0 12px ${color}80;
+              width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+              background:${color};border:2px solid #ffffff;
+              box-shadow:0 2px 5px rgba(0,0,0,0.35);
             "></div>
-            <div style="
-              position:absolute;top:5px;left:5px;
-              font-size:16px;line-height:1;
-            ">${emoji}</div>
           </div>
         `;
 
         const icon = L.divIcon({
           html: iconHtml,
           className: "",
-          iconSize: [36, 44],
-          iconAnchor: [18, 44],
-          popupAnchor: [0, -44],
+          iconSize: [30, 38],
+          iconAnchor: [15, 38],
+          popupAnchor: [0, -38],
         });
 
         const marker = L.marker([pet.latitude, pet.longitude], { icon });
@@ -275,9 +284,9 @@ export const PetAlertMap = forwardRef(function PetAlertMap(
       sightings.forEach((sg) => {
         const iconHtml = `
           <div style="
-            width:14px;height:14px;border-radius:50%;
-            background:#fbbf24;border:2px solid #92400e;
-            box-shadow:0 0 6px #fbbf2480;
+            width:13px;height:13px;border-radius:50%;
+            background:#fbbf24;border:2px solid #ffffff;
+            box-shadow:0 1px 3px rgba(0,0,0,0.35);
           "></div>
         `;
         const icon = L.divIcon({ html: iconHtml, className: "", iconSize: [14, 14], iconAnchor: [7, 7] });
@@ -322,6 +331,7 @@ export const PetAlertMap = forwardRef(function PetAlertMap(
     });
 
     return () => {
+      if (resizeObserver) resizeObserver.disconnect();
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
@@ -394,7 +404,7 @@ export const PetAlertMap = forwardRef(function PetAlertMap(
           Perdido
         </div>
         <div className="flex items-center gap-1.5 text-fg-muted">
-          <span className="inline-block w-3 h-3 rounded-full bg-cyan-500" />
+          <span className="inline-block w-3 h-3 rounded-full bg-[#20B2AA]" />
           Encontrado
         </div>
         {sightings.length > 0 && (

@@ -42,12 +42,76 @@ export default async function SentinelaPage() {
     <div className="min-h-screen bg-bg" data-theme="light">
       <TopBar />
       <main className="mx-auto max-w-4xl px-4 pb-16 pt-8">
-        {/* Header */}
+        {/* Hero editorial */}
+        <section className="mb-12 text-center">
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-brand-700">
+            👁️ Rede Sentinela
+          </span>
+          <h1 className="font-display text-3xl font-black leading-tight text-fg sm:text-4xl">
+            Olhos pela cidade
+            <br />
+            <span className="text-brand-500">trabalhando por você.</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-base text-fg-muted">
+            Moradores e comércios com câmera viram <strong>sentinelas</strong>: quando um pet
+            some por perto, eles são avisados pra checar as imagens. Mais olhos, mais reencontros.
+          </p>
+          <Link
+            href="/sentinela/novo"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-400"
+          >
+            <Plus className="h-4 w-4" />
+            Quero ser sentinela
+          </Link>
+        </section>
+
+        {/* Como funciona */}
+        <section className="mb-12">
+          <h2 className="mb-6 text-center font-display text-xl font-bold text-fg">
+            Como a Sentinela funciona
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {[
+              {
+                n: "01 — CADASTRO",
+                title: "Você marca sua câmera",
+                desc: "Comércio ou casa com câmera entra na rede e marca o ponto no mapa. Leva 1 minuto.",
+              },
+              {
+                n: "02 — ALERTA",
+                title: "Pet some por perto",
+                desc: "Quando um pet é dado como perdido no raio da sua câmera, você recebe um aviso.",
+              },
+              {
+                n: "03 — IMAGEM",
+                title: "Você dá uma olhada",
+                desc: "Confere a gravação no horário indicado. Um clipe pode ser a pista que faltava.",
+              },
+            ].map((step) => (
+              <div
+                key={step.n}
+                className="rounded-2xl border border-warm-200 bg-white p-6 shadow-warm-card"
+              >
+                <div className="font-display text-xs font-bold tracking-widest text-[#0F6E56]">
+                  {step.n}
+                </div>
+                <h3 className="mt-2.5 font-display text-base font-bold text-fg">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
+                  {step.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Header da lista real */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-3xl font-bold text-fg">
-              Rede <span className="text-brand-500">Sentinela</span>
-            </h1>
+            <h2 className="font-display text-2xl font-bold text-fg">
+              Estabelecimentos na rede
+            </h2>
             <p className="mt-1 text-sm text-fg-muted">
               {partners.length} estabelecimento{partners.length !== 1 ? "s" : ""} na rede ·{" "}
               {verified.length} verificado{verified.length !== 1 ? "s" : ""}
@@ -55,7 +119,7 @@ export default async function SentinelaPage() {
           </div>
           <Link
             href="/sentinela/novo"
-            className="flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-glow-brand hover:bg-brand-400"
+            className="flex items-center gap-2 rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-brand-400"
           >
             <Plus className="h-4 w-4" />
             Cadastrar estabelecimento
@@ -73,7 +137,7 @@ export default async function SentinelaPage() {
             </p>
             <Link
               href="/sentinela/novo"
-              className="rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-glow-brand hover:bg-brand-400"
+              className="rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-400"
             >
               Cadastrar agora
             </Link>
@@ -148,7 +212,7 @@ export default async function SentinelaPage() {
             </p>
             <Link
               href="/sentinela/novo"
-              className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white shadow-glow-brand hover:bg-brand-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-400"
             >
               <Plus className="h-4 w-4" />
               Cadastrar agora — é gratuito

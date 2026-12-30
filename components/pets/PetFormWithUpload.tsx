@@ -6,7 +6,10 @@ import { useRouter } from 'next/navigation'
 import { usePetForm } from '@/hooks/usePetForm'
 import { PhotoUpload } from '@/components/ui/PhotoUpload'
 
-const KIND_LABELS    = { lost: '🐾 Perdi meu pet',      found: '🔍 Encontrei um pet' }
+const KIND_OPTIONS = [
+  { value: 'lost',  ico: '😢', title: 'Perdi meu pet',    desc: 'Quero ajuda pra encontrar' },
+  { value: 'found', ico: '🤲', title: 'Encontrei um pet', desc: 'Achei e quero devolver' },
+]
 const SPECIES_LABELS = { dog: 'Cachorro', cat: 'Gato',  other: 'Outro' }
 const SIZE_LABELS    = { small: 'Pequeno (até 10kg)', medium: 'Médio (10–25kg)', large: 'Grande (acima de 25kg)' }
 const SEX_LABELS     = { male: 'Macho', female: 'Fêmea', unknown: 'Não sei' }
@@ -42,7 +45,7 @@ export function PetForm() {
   const [submitError, setSubmitError] = useState<string | null>(null)
 
   const { form, onSubmit, isSubmitting, errors, setValue, watch } = usePetForm({
-    onSuccess: (petId) => router.push(`/achados-e-perdidos/${petId}?novo=true`),
+    onSuccess: (petId) => router.push(`/pets/${petId}?novo=true`),
     onError:   (msg)   => setSubmitError(msg),
   })
 
@@ -55,19 +58,21 @@ export function PetForm() {
       {/* Tipo de registro */}
       <Field label="O que aconteceu?" required error={errors.kind?.message}>
         <div className="grid grid-cols-2 gap-3">
-          {(Object.entries(KIND_LABELS) as [string, string][]).map(([value, label]) => (
+          {KIND_OPTIONS.map((o) => (
             <label
-              key={value}
+              key={o.value}
               className={`
-                flex items-center justify-center gap-2 rounded-lg border-2
-                px-4 py-3 cursor-pointer text-sm font-semibold transition-all duration-200
-                ${kind === value
-                  ? 'border-brand-500 bg-brand-500/10 text-brand-600 shadow-sm'
-                  : 'border-warm-200 bg-warm-50 text-fg-muted hover:border-brand-300 hover:bg-brand-500/5'}
+                flex cursor-pointer flex-col items-center gap-1 rounded-2xl border-2
+                px-4 py-5 text-center transition-all duration-200
+                ${kind === o.value
+                  ? 'border-brand-500 bg-brand-500/10'
+                  : 'border-warm-200 bg-warm-50 hover:border-brand-300 hover:bg-brand-500/5'}
               `}
             >
-              <input type="radio" value={value} className="sr-only" {...register('kind')} />
-              {label}
+              <input type="radio" value={o.value} className="sr-only" {...register('kind')} />
+              <span className="text-3xl" aria-hidden="true">{o.ico}</span>
+              <span className={`text-base font-bold ${kind === o.value ? 'text-brand-600' : 'text-fg'}`}>{o.title}</span>
+              <span className="text-xs text-fg-muted">{o.desc}</span>
             </label>
           ))}
         </div>

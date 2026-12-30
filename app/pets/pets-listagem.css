@@ -1,0 +1,28 @@
+/* ─────────────────────────────────────────────────────────────
+   pets-listagem.css — fundo warm (mesh + grid técnico)
+   Equivalente a tokens.css + theme-warm.css do mockup
+   pets-listagem.html. Escopado em .pets-page.
+   ───────────────────────────────────────────────────────────── */
+
+.pets-page .aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 60% at 14% 10%, rgba(255, 133, 27, 0.20), transparent 60%),
+    radial-gradient(ellipse 50% 55% at 90% 24%, rgba(32, 178, 170, 0.17), transparent 60%),
+    radial-gradient(ellipse 60% 55% at 50% 108%, rgba(255, 163, 84, 0.13), transparent 60%);
+}
+
+.pets-page .aurora::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(176, 166, 154, 0.15) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, rgba(176, 166, 154, 0.15) 0 1px, transparent 1px 44px);
+  -webkit-mask: radial-gradient(ellipse 90% 70% at 50% 20%, #000 25%, transparent 75%);
+  mask: radial-gradient(ellipse 90% 70% at 50% 20%, #000 25%, transparent 75%);
+}

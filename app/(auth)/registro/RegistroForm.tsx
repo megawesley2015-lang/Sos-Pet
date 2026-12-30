@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { Mail } from "lucide-react";
-import { AuthCard } from "@/components/auth/AuthCard";
+import { RegistroShell } from "./RegistroShell";
 import { FormField } from "@/components/auth/FormField";
 import { FormAlert } from "@/components/auth/FormAlert";
 import { SubmitButton } from "@/components/auth/SubmitButton";
@@ -16,13 +16,13 @@ export function RegistroForm() {
 
   if (state.ok && state.successEmail) {
     return (
-      <AuthCard
+      <RegistroShell
         title="Confirme seu e-mail"
         subtitle="Quase lá! Falta só um passo."
       >
         <div className="text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-brand-500/60 bg-brand-500/10 shadow-glow-brand">
-            <Mail className="h-6 w-6 text-brand-400" />
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-brand-500/40 bg-brand-100">
+            <Mail className="h-6 w-6 text-brand-600" />
           </div>
           <p className="text-sm text-fg">
             Mandamos um link de confirmação pra{" "}
@@ -38,19 +38,19 @@ export function RegistroForm() {
             Não chegou? Confira a pasta de spam ou{" "}
             <Link
               href="/registro"
-              className="text-brand-500 hover:text-brand-400"
+              className="text-brand-600 hover:text-brand-700"
             >
               tente outro e-mail
             </Link>
             .
           </p>
         </div>
-      </AuthCard>
+      </RegistroShell>
     );
   }
 
   return (
-    <AuthCard
+    <RegistroShell
       title="Criar conta"
       subtitle="Em 30 segundos você já pode cadastrar e gerenciar pets."
       footer={
@@ -58,7 +58,7 @@ export function RegistroForm() {
           Já tem conta?{" "}
           <Link
             href="/login"
-            className="font-bold text-brand-500 hover:text-brand-400"
+            className="font-bold text-brand-600 hover:text-brand-700"
           >
             Entrar
           </Link>
@@ -118,6 +118,6 @@ export function RegistroForm() {
           .
         </p>
       </form>
-    </AuthCard>
+    </RegistroShell>
   );
 }

@@ -10,9 +10,9 @@ export const revalidate = 0;
 
 const HEALTH_COLOR: Record<HealthStatus, string> = {
   healthy: "border-success/40 bg-success/10 text-success",
-  recovering: "border-brand-500/40 bg-brand-500/10 text-brand-300",
+  recovering: "border-brand-500/40 bg-brand-500/10 text-brand-700",
   critical: "border-danger/40 bg-danger/10 text-danger",
-  treated: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",
+  treated: "border-[#20B2AA]/40 bg-[#E1F5EE] text-[#0F6E56]",
 };
 
 const HEALTH_LABEL: Record<HealthStatus, string> = {
@@ -92,7 +92,7 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Link href="/ong/pets" className="rounded-lg p-2 text-fg-muted hover:bg-ink-700 hover:text-fg">
+        <Link href="/ong/pets" className="rounded-lg p-2 text-fg-muted hover:bg-warm-100 hover:text-fg">
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <h1 className="font-display text-xl font-bold text-fg flex-1">
@@ -103,7 +103,7 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
         </span>
         <Link
           href={`/ong/pets/${id}/editar`}
-          className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-ink-700 px-3 py-2 text-xs font-medium text-fg-muted transition hover:bg-ink-600 hover:text-fg"
+          className="flex items-center gap-1.5 rounded-lg border border-warm-200 bg-white px-3 py-2 text-xs font-medium text-fg-muted transition hover:bg-warm-100 hover:text-fg"
         >
           <Pencil className="h-3.5 w-3.5" />
           Editar
@@ -111,7 +111,7 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
       </div>
 
       <div className="grid gap-5 lg:grid-cols-3">
-        <div className="relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-ink-700 lg:col-span-1">
+        <div className="relative aspect-square overflow-hidden rounded-xl border border-warm-200 bg-warm-100 lg:col-span-1">
           {pet.photo_url ? (
             <Image src={pet.photo_url} alt={pet.name ?? "Pet"} fill className="object-cover" />
           ) : (
@@ -122,7 +122,7 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
         </div>
 
         <div className="space-y-4 lg:col-span-2">
-          <div className="rounded-xl border border-white/10 bg-ink-700/50 p-5">
+          <div className="rounded-xl border border-warm-200 bg-white p-5 shadow-warm-card">
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
               Informações gerais
             </h2>
@@ -145,13 +145,13 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
               ))}
             </dl>
             {pet.behavior && (
-              <div className="mt-3 border-t border-white/5 pt-3">
+              <div className="mt-3 border-t border-warm-200 pt-3">
                 <p className="text-xs text-fg-muted">Comportamento</p>
                 <p className="mt-0.5 text-sm text-fg">{pet.behavior}</p>
               </div>
             )}
             {pet.description && (
-              <div className="mt-3 border-t border-white/5 pt-3">
+              <div className="mt-3 border-t border-warm-200 pt-3">
                 <p className="text-xs text-fg-muted">Descrição</p>
                 <p className="mt-0.5 text-sm text-fg">{pet.description}</p>
               </div>
@@ -159,20 +159,20 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
           </div>
 
           {(pet.weight_kg || pet.microchip || pet.is_castrated) && (
-            <div className="rounded-xl border border-cyan-500/20 bg-ink-700/50 p-5">
+            <div className="rounded-xl border border-[#20B2AA]/20 bg-white p-5 shadow-warm-card">
               <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
                 Prontuário
               </h2>
               <div className="flex flex-wrap gap-4 text-sm">
                 {pet.weight_kg && (
                   <div className="flex items-center gap-2 text-fg-muted">
-                    <Scale className="h-4 w-4 shrink-0 text-cyan-400" />
+                    <Scale className="h-4 w-4 shrink-0 text-[#0F6E56]" />
                     <span className="font-medium text-fg">{pet.weight_kg} kg</span>
                   </div>
                 )}
                 {pet.microchip && (
                   <div className="flex items-center gap-2 text-fg-muted">
-                    <Cpu className="h-4 w-4 shrink-0 text-cyan-400" />
+                    <Cpu className="h-4 w-4 shrink-0 text-[#0F6E56]" />
                     <span>Microchip <span className="font-medium text-fg">{pet.microchip}</span></span>
                   </div>
                 )}
@@ -188,7 +188,7 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
 
           {nextVaccine?.next_dose_date && new Date(nextVaccine.next_dose_date) <= new Date() && (
             <div className="rounded-xl border border-brand-500/30 bg-brand-500/10 px-4 py-3">
-              <p className="text-sm text-brand-200">
+              <p className="text-sm text-brand-700">
                 Vacina <strong>{nextVaccine.vaccine_name}</strong> com próxima dose em atraso (
                 {new Date(nextVaccine.next_dose_date).toLocaleDateString("pt-BR")}).
               </p>
@@ -202,9 +202,9 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
           <Link
             key={href}
             href={href}
-            className="flex items-center gap-3 rounded-xl border border-white/10 bg-ink-700/50 p-4 transition hover:border-cyan-500/30 hover:shadow-glow-cyan"
+            className="flex items-center gap-3 rounded-xl border border-warm-200 bg-white p-4 shadow-warm-card transition hover:border-[#20B2AA]/40 hover:shadow-warm-hover"
           >
-            <Icon className="h-6 w-6 text-cyan-400" />
+            <Icon className="h-6 w-6 text-[#0F6E56]" />
             <div>
               <p className="font-semibold text-fg">{label}</p>
               <p className="text-xs text-fg-muted">{count ?? 0} registro(s)</p>
@@ -214,12 +214,12 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
       </div>
 
       {lastRecord && (
-        <div className="rounded-xl border border-white/10 bg-ink-700/30 p-4">
+        <div className="rounded-xl border border-warm-200 bg-warm-50 p-4">
           <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
             Último registro no prontuário
           </p>
           <div className="flex items-start gap-2">
-            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-xs font-bold text-cyan-300">
+            <span className="rounded-full border border-[#20B2AA]/30 bg-[#E1F5EE] px-2 py-0.5 text-xs font-bold text-[#0F6E56]">
               {RECORD_TYPE_LABEL[lastRecord.type]}
             </span>
             <div>
@@ -233,14 +233,14 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
       )}
 
       {activeMeds && activeMeds.length > 0 && (
-        <div className="rounded-xl border border-white/10 bg-ink-700/30 p-4">
+        <div className="rounded-xl border border-warm-200 bg-warm-50 p-4">
           <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-fg-subtle">
             Medicações em curso ({activeMeds.length})
           </p>
           <div className="space-y-2">
             {activeMeds.map((med, i) => (
               <div key={i} className="flex items-center gap-3 text-sm">
-                <Pill className="h-4 w-4 shrink-0 text-brand-400" />
+                <Pill className="h-4 w-4 shrink-0 text-brand-600" />
                 <span className="font-medium text-fg">{med.medication_name}</span>
                 <span className="text-fg-muted">
                   {med.dosage} - {med.frequency}
@@ -254,7 +254,7 @@ export default async function OngPetDetailPage({ params }: { params: Promise<{ i
       {pet.status === "available" && (
         <Link
           href={`/ong/adocoes/novo?pet=${id}`}
-          className="flex items-center justify-center gap-2 rounded-xl border border-brand-500/40 bg-brand-500/10 py-4 text-sm font-bold text-brand-200 transition hover:bg-brand-500/20 hover:shadow-glow-brand"
+          className="flex items-center justify-center gap-2 rounded-xl border border-brand-500/40 bg-brand-500/10 py-4 text-sm font-bold text-brand-700 transition hover:bg-brand-500/20"
         >
           <Heart className="h-4 w-4" />
           Registrar adoção

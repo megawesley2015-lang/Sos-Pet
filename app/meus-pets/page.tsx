@@ -69,8 +69,7 @@ export default async function MeusPetsPage({
           <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h1 className="font-display text-3xl font-bold leading-tight">
-                Meus{" "}
-                <span className="text-brand-500 glow-text-brand">pets</span>
+                Meus <span className="text-brand-500">pets</span>
               </h1>
               <p className="mt-1 text-sm text-fg-muted">
                 {pets.length === 0

@@ -38,7 +38,7 @@ export default async function MedicacoesPage({ params }: { params: Promise<{ id:
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Link href={`/ong/pets/${id}`} className="rounded-lg p-2 text-fg-muted hover:bg-ink-700 hover:text-fg">
+        <Link href={`/ong/pets/${id}`} className="rounded-lg p-2 text-fg-muted hover:bg-warm-100 hover:text-fg">
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <div>
@@ -59,12 +59,12 @@ export default async function MedicacoesPage({ params }: { params: Promise<{ id:
             {active.map((med) => (
               <div key={med.id} className="rounded-xl border border-brand-500/20 bg-brand-500/5 p-4">
                 <div className="flex items-start gap-3">
-                  <Pill className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" />
+                  <Pill className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" />
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <p className="font-semibold text-fg">{med.medication_name}</p>
                       {!med.end_date && (
-                        <span className="rounded-full border border-brand-500/40 bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold text-brand-300">
+                        <span className="rounded-full border border-brand-500/40 bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold text-brand-700">
                           Contínua
                         </span>
                       )}
@@ -107,7 +107,7 @@ export default async function MedicacoesPage({ params }: { params: Promise<{ id:
           </h2>
           <div className="space-y-2">
             {finished.map((med) => (
-              <div key={med.id} className="flex items-center gap-3 rounded-xl border border-white/5 bg-ink-700/30 p-3 opacity-70">
+              <div key={med.id} className="flex items-center gap-3 rounded-xl border border-warm-200 bg-warm-50 p-3 opacity-70">
                 <Pill className="h-4 w-4 shrink-0 text-fg-subtle" />
                 <div className="min-w-0 flex-1 text-sm">
                   <span className="font-medium text-fg">{med.medication_name}</span>
@@ -130,7 +130,7 @@ export default async function MedicacoesPage({ params }: { params: Promise<{ id:
       )}
 
       {!medications || medications.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-white/10 py-10 text-center text-sm text-fg-muted">
+        <p className="rounded-xl border border-dashed border-warm-300 py-10 text-center text-sm text-fg-muted">
           Nenhuma medicação registrada ainda.
         </p>
       ) : null}

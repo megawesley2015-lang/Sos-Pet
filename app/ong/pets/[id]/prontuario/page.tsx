@@ -17,11 +17,11 @@ const RECORD_TYPE_LABEL: Record<string, string> = {
 };
 
 const RECORD_TYPE_COLOR: Record<string, string> = {
-  consultation: "border-cyan-500/30 bg-cyan-500/10 text-cyan-300",
+  consultation: "border-[#20B2AA]/30 bg-[#E1F5EE] text-[#0F6E56]",
   surgery: "border-danger/30 bg-danger/10 text-danger",
-  exam: "border-fg-subtle/30 bg-ink-600/40 text-fg-muted",
-  treatment: "border-brand-500/30 bg-brand-500/10 text-brand-300",
-  observation: "border-white/10 bg-ink-600/30 text-fg-subtle",
+  exam: "border-fg-subtle/30 bg-warm-100 text-fg-muted",
+  treatment: "border-brand-500/30 bg-brand-500/10 text-brand-700",
+  observation: "border-warm-200 bg-warm-50 text-fg-subtle",
 };
 
 export default async function ProntuarioPage({ params }: { params: Promise<{ id: string }> }) {
@@ -49,7 +49,7 @@ export default async function ProntuarioPage({ params }: { params: Promise<{ id:
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Link href={`/ong/pets/${id}`} className="rounded-lg p-2 text-fg-muted hover:bg-ink-700 hover:text-fg">
+        <Link href={`/ong/pets/${id}`} className="rounded-lg p-2 text-fg-muted hover:bg-warm-100 hover:text-fg">
           <ArrowLeft className="h-4 w-4" />
         </Link>
         <div>
@@ -63,7 +63,7 @@ export default async function ProntuarioPage({ params }: { params: Promise<{ id:
 
       {/* Lista de registros */}
       {!records || records.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-white/10 py-10 text-center text-sm text-fg-muted">
+        <p className="rounded-xl border border-dashed border-warm-300 py-10 text-center text-sm text-fg-muted">
           Nenhum registro no prontuário ainda.
         </p>
       ) : (
@@ -72,7 +72,7 @@ export default async function ProntuarioPage({ params }: { params: Promise<{ id:
             Histórico ({records.length} registro{records.length !== 1 ? "s" : ""})
           </h2>
           {records.map((rec) => (
-            <div key={rec.id} className="rounded-xl border border-white/10 bg-ink-700/40 p-4">
+            <div key={rec.id} className="rounded-xl border border-warm-200 bg-white p-4 shadow-warm-card">
               <div className="flex items-start gap-3">
                 <span
                   className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase ${

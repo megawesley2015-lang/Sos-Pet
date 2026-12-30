@@ -1,39 +1,77 @@
-﻿# SESSION-STATE.md — SOS Pet Aumigo
-# WAL (Write-Ahead Log) de estado da sessão atual
-# ─────────────────────────────────────────────────────────────
-# REGRA /dream: A cada 5 sessões, consolidar este arquivo → MEMORY.md
-# Última consolidação: 2026-06-08
-# ─────────────────────────────────────────────────────────────
+# SESSION-STATE.md — SOS Pet Aumigo
 
-## Estado em: 2026-06-16 — JOEL JOTA VIDEOS + 3 SPECS IMPLEMENTADOS
+Snapshot operacional gerado automaticamente. Atualize com `npm run session:update` ao iniciar/encerrar lotes ou sessões.
 
-### Concluído nesta sessão
-- [x] Transcrição + brain dos 6 vídeos Joel Jota → `.claude/brain/joel-jota-videos.md`
-- [x] Página `/para-prestadores` — landing B2B completa (commit `fc03ab4`)
-- [x] Migration `avaliacoes_prestadores` SQL + trigger sync_prestador_avaliacao (commit `d27a8b3`)
-- [x] PWA completo: manifest.json + sw.js push handler + API routes + NotificationOptIn (commit `6cfbc38`)
-- [x] Specs done: onboarding-tutor ✓, avaliacoes-prestadores ✓, pwa-push ✓
+## Snapshot automático
+- Gerado em: 30/12/2026, 18:53:15 (America/Sao_Paulo)
+- Branch: `design/urgent-clarity-clean`
+- HEAD: `1d9aa90 docs: record retrofit backlog findings`
+- Upstream: `origin/design/urgent-clarity-clean`
+- Divergência: 3 commit(s) à frente / 0 atrás
+- Working tree: 186 item(ns) pendente(s) resumidos
+- Observação: entradas sensíveis/locais foram omitidas do resumo.
 
-### Próxima sessão — o que fazer primeiro
-1. **Deploy** → `git push origin main` → Vercel CI/CD
-2. **Supabase** → Aplicar migrations: 20260616_avaliacoes_prestadores + 20260616_push_subscriptions
-3. **VAPID keys** → Gerar com `npx web-push generate-vapid-keys` + adicionar ao .env.local e Vercel
-4. **`busca-foto`** spec — matching por imagem (AI-First do Joel Jota)
-5. **Ícones PWA** → Criar icon-192.png e icon-512.png em /public/
+### Commits locais ainda não pushados
+- `1d9aa90 docs: record retrofit backlog findings`
+- `b974976 style: retrofit loja auth perfil mockups`
+- `440ec56 style: retrofit adocao ong mockups`
 
-### Estado do repositório
-- Branch: main
-- Último commit: 6cfbc38 (PWA push notifications)
-- TypeScript: 0 erros
-- Specs: onboarding-tutor ✓, avaliacoes-prestadores ✓, pwa-push ✓, busca-foto ⏳, mapa-calor ⏳, lgpd-painel ⏳
-- Migrations pendentes de deploy: 20260616_avaliacoes_prestadores, 20260616_push_subscriptions
-- Env vars novas necessárias: VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, NEXT_PUBLIC_VAPID_PUBLIC_KEY, PUSH_SEND_SECRET
+### Últimos commits
+- `1d9aa90 docs: record retrofit backlog findings`
+- `b974976 style: retrofit loja auth perfil mockups`
+- `440ec56 style: retrofit adocao ong mockups`
+- `cf16c25 docs: add retrofit mockup loop playbook`
+- `d4bc752 style: warm prestador forms`
+- `b43384f style: warm prestador contact and review components`
+- `2375a26 style: warm prestadores loading skeletons`
+- `52b853b style: warm prestadores trivial residues`
+- `9450fab chore: ignore sensitive local files`
+- `def1d47 docs: add Guaruja cartaz tracking template`
+
+### Resumo do working tree
+- staged modificados: 1
+- modificados: 76
+- removidos: 2
+- não rastreados: 107
+
+### Amostra segura do working tree
+- `M .claude/brain/assembleia-learnings.md`
+- ` M .claude/brain/inbox/wesley.md`
+- ` M .claude/settings.json`
+- ` M .specify/memory/constitution.md`
+- ` M CLAUDE.md`
+- ` M PLANO-CONSOLIDACAO-sos-pet-mvp.md`
+- ` M README.md`
+- ` M app/(auth)/registro/RegistroForm.tsx`
+- ` M app/(marketing)/page.tsx`
+- ` M app/(marketing)/parcerias/ParceriaForm.tsx`
+- ` M app/(marketing)/parcerias/page.tsx`
+- ` M app/achados-e-perdidos/[id]/page.tsx`
+- ` M app/achados-e-perdidos/cadastrar/page.tsx`
+- ` M app/achados-e-perdidos/novo/page.tsx`
+- ` M app/api/webhooks/mercadopago/route.ts`
+- ` M app/avistamentos/novo/page.tsx`
+- ` M app/cadastro/OnboardingClient.tsx`
+- ` M app/error.tsx`
+- ` M app/loja/checkout/page.tsx`
+- ` M app/meus-pets/loading.tsx`
+- ` M app/meus-pets/page.tsx`
+- ` M app/not-found.tsx`
+- ` M app/offline/page.tsx`
+- ` M app/ong/adocoes/[id]/page.tsx`
+- ` M app/ong/adocoes/novo/page.tsx`
+
+<!-- MANUAL:START -->
+## Próximos passos manuais
+- Revisar este bloco ao encerrar a sessão.
+- Registrar aqui decisões/pendências que o Git não consegue inferir.
+<!-- MANUAL:END -->
 
 ---
 
 ## Regras WAL (não apagar)
-- REGRA 1: Atualizar este arquivo antes de qualquer decisão de arquitetura
-- REGRA 2: Se um erro ocorrer 2 vezes → registrar em MEMORY.md
-- REGRA 3: Nunca ignorar políticas de RLS em novas tabelas
-- REGRA 4: Commits atômicos — não misturar contextos diferentes
-- REGRA /dream: A cada 5 sessões → consolidar para MEMORY.md
+- Atualizar este arquivo com `npm run session:update` no início e no fim de cada sessão relevante.
+- Validar com `npm run session:check` antes de entregar handoff, commit de documentação operacional ou troca de contexto.
+- Se um erro ocorrer 2 vezes, registrar em memória persistente/decisão apropriada.
+- Nunca registrar segredos, tokens, telefone, contato de tutor, dados de `.env` ou CSV local com PII.
+- Regra /dream: a cada 5 sessões, consolidar decisões não óbvias para memória persistente e manter este arquivo como handoff enxuto.

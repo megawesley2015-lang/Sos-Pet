@@ -1,4 +1,13 @@
-﻿import { HeartHandshake, Megaphone, ShieldCheck, Sparkles } from "lucide-react";
+﻿import {
+  HeartHandshake,
+  Megaphone,
+  ShieldCheck,
+  Sparkles,
+  Building2,
+  Newspaper,
+  Landmark,
+  Heart,
+} from "lucide-react";
 import { PageHeader } from "@/components/marketing/PageHeader";
 import { ParceriaForm } from "./ParceriaForm";
 
@@ -9,6 +18,29 @@ export const metadata = {
   alternates: { canonical: "/parcerias" },
   openGraph: { url: "/parcerias", type: "website" as const },
 };
+
+const tiposParceria = [
+  {
+    icon: Heart,
+    title: "ONGs & protetores",
+    desc: "Divulgue adoções e resgates na rede.",
+  },
+  {
+    icon: Building2,
+    title: "Empresas",
+    desc: "Patrocine a causa e apareça pra comunidade.",
+  },
+  {
+    icon: Newspaper,
+    title: "Imprensa",
+    desc: "Conte histórias de reencontro da Baixada.",
+  },
+  {
+    icon: Landmark,
+    title: "Poder público",
+    desc: "Integre serviços de zoonoses e proteção animal.",
+  },
+];
 
 const beneficios = [
   {
@@ -36,6 +68,28 @@ export default function ParceriasPage() {
         title="Vamos juntos resgatar mais pets"
         description="Conte sobre sua organização e como você quer somar com a rede SOS Pet Aumigo."
       />
+
+      {/* Tipos de parceiro */}
+      <section className="pt-4">
+        <div className="mx-auto grid max-w-5xl gap-4 px-4 sm:grid-cols-2 lg:grid-cols-4">
+          {tiposParceria.map((t) => (
+            <div
+              key={t.title}
+              className="rounded-2xl border border-warm-200 bg-white p-5 text-center shadow-sm"
+            >
+              <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
+                <t.icon className="h-5 w-5" strokeWidth={2.2} />
+              </div>
+              <h3 className="font-display text-base font-bold text-fg">
+                {t.title}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-fg-muted">
+                {t.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="py-16">
         <div className="mx-auto grid max-w-5xl gap-10 px-4 lg:grid-cols-[1.1fr_1fr]">

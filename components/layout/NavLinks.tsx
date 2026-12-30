@@ -54,7 +54,7 @@ export function NavLinks() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="hidden items-center gap-7 xl:flex"
+      className="hidden items-center gap-7 min-[880px]:flex"
     >
       {PRIMARY_LINKS.map(({ href, label }) => {
         const on = isNavActive(pathname, href);
@@ -69,7 +69,7 @@ export function NavLinks() {
             {on && (
               <span
                 aria-hidden
-                className={`absolute -bottom-1 left-1 right-1 h-0.5 rounded-full ${barCls}`}
+                className={`absolute -bottom-[7px] left-0 right-0 h-0.5 rounded-full ${barCls}`}
               />
             )}
           </Link>

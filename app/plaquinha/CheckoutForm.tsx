@@ -87,9 +87,9 @@ export function CheckoutForm() {
               onClick={() => step > s.n && setStep(s.n as Step)}
               className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-all ${
                 step === s.n
-                  ? "bg-brand-500 text-white shadow-glow-brand"
+                  ? "bg-brand-500 text-white"
                   : step > s.n
-                  ? "bg-brand-500/20 text-brand-400 cursor-pointer hover:bg-brand-500/30"
+                  ? "bg-brand-500/20 text-brand-600 cursor-pointer hover:bg-brand-500/30"
                   : "bg-warm-100 text-fg-muted"
               }`}
             >
@@ -213,7 +213,7 @@ export function CheckoutForm() {
           <button
             type="button"
             onClick={() => setStep(2)}
-            className="w-full rounded-xl bg-brand-500 py-3.5 text-sm font-bold text-white shadow-glow-brand transition-all hover:bg-brand-400 active:scale-95"
+            className="w-full rounded-xl bg-brand-500 py-3.5 text-sm font-bold text-white transition-all hover:bg-brand-400 active:scale-95"
           >
             Próximo →
           </button>
@@ -266,14 +266,14 @@ export function CheckoutForm() {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="flex-1 rounded-xl border border-white/10 py-3.5 text-sm font-medium text-fg-muted transition-colors hover:bg-white/5"
+              className="flex-1 rounded-xl border border-warm-200 py-3.5 text-sm font-medium text-fg-muted transition-colors hover:bg-warm-100"
             >
               ← Voltar
             </button>
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="flex-[2] rounded-xl bg-brand-500 py-3.5 text-sm font-bold text-white shadow-glow-brand transition-all hover:bg-brand-400 active:scale-95"
+              className="flex-[2] rounded-xl bg-brand-500 py-3.5 text-sm font-bold text-white transition-all hover:bg-brand-400 active:scale-95"
             >
               Próximo →
             </button>
@@ -389,13 +389,13 @@ export function CheckoutForm() {
           </div>
 
           {/* Resumo do pedido */}
-          <div className="rounded-xl border border-white/10 bg-ink-700/40 p-4">
+          <div className="rounded-xl border border-warm-200 bg-warm-50 p-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm text-fg">
-                <CreditCard className="h-4 w-4 text-brand-400" />
+                <CreditCard className="h-4 w-4 text-brand-600" />
                 Plaquinha SOS Pet Aumigo (1x)
               </div>
-              <span className="font-display text-lg font-black text-brand-400">
+              <span className="font-display text-lg font-black text-brand-600">
                 R${" "}
                 {(Number(process.env.NEXT_PUBLIC_TAG_PRICE_BRL ?? "39.90")).toLocaleString("pt-BR", {
                   minimumFractionDigits: 2,
@@ -412,14 +412,14 @@ export function CheckoutForm() {
               type="button"
               onClick={() => setStep(2)}
               disabled={isPending}
-              className="flex-1 rounded-xl border border-white/10 py-3.5 text-sm font-medium text-fg-muted transition-colors hover:bg-white/5 disabled:opacity-50"
+              className="flex-1 rounded-xl border border-warm-200 py-3.5 text-sm font-medium text-fg-muted transition-colors hover:bg-warm-100 disabled:opacity-50"
             >
               ← Voltar
             </button>
             <button
               type="submit"
               disabled={isPending}
-              className="flex flex-[2] items-center justify-center gap-2 rounded-xl bg-brand-500 py-3.5 text-sm font-bold text-white shadow-glow-brand transition-all hover:bg-brand-400 active:scale-95 disabled:opacity-70"
+              className="flex flex-[2] items-center justify-center gap-2 rounded-xl bg-brand-500 py-3.5 text-sm font-bold text-white transition-all hover:bg-brand-400 active:scale-95 disabled:opacity-70"
             >
               {isPending ? (
                 <>

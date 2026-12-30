@@ -88,14 +88,14 @@ export function MobileNav({ isLoggedIn, isPrestador = false }: MobileNavProps) {
         aria-expanded={open}
         aria-controls="mobile-nav-drawer"
         onClick={() => setOpen((v) => !v)}
-        className={`flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1 xl:hidden ${btnCls}`}
+        className={`flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-1 min-[880px]:hidden ${btnCls}`}
       >
         {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         <span>Menu</span>
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-50 xl:hidden">
+        <div className="fixed inset-0 z-50 min-[880px]:hidden">
           <div
             aria-hidden
             className="absolute inset-0 bg-black/50 backdrop-blur-sm"

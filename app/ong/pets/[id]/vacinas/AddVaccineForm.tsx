@@ -18,7 +18,7 @@ export function AddVaccineForm({ petId }: { petId: string }) {
     return (
       <button
         onClick={() => setOpen(true)}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-cyan-500/30 py-3 text-sm font-bold text-cyan-300 transition hover:border-cyan-500/60 hover:bg-cyan-500/5"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#20B2AA]/40 py-3 text-sm font-bold text-[#0F6E56] transition hover:border-[#20B2AA]/70 hover:bg-[#E1F5EE]"
       >
         <Syringe className="h-4 w-4" />
         Registrar vacina
@@ -27,7 +27,7 @@ export function AddVaccineForm({ petId }: { petId: string }) {
   }
 
   return (
-    <form action={action} className="rounded-xl border border-cyan-500/30 bg-ink-700/50 p-5">
+    <form action={action} className="rounded-xl border border-[#20B2AA]/30 bg-white p-5 shadow-warm-card">
       <h3 className="mb-4 text-sm font-semibold text-fg">Registrar vacina</h3>
 
       {state.error && (
@@ -45,7 +45,7 @@ export function AddVaccineForm({ petId }: { petId: string }) {
             name="vaccine_name"
             required
             placeholder="Ex.: V10, Antirrábica, Gripe"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
           {state.fieldErrors?.vaccine_name && (
             <p className="mt-1 text-xs text-danger">{state.fieldErrors.vaccine_name[0]}</p>
@@ -61,7 +61,7 @@ export function AddVaccineForm({ petId }: { petId: string }) {
             type="date"
             required
             defaultValue={new Date().toISOString().split("T")[0]}
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
           />
         </div>
 
@@ -72,7 +72,7 @@ export function AddVaccineForm({ petId }: { petId: string }) {
           <input
             name="next_dose_date"
             type="date"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg focus:border-[#20B2AA]/60 focus:outline-none"
           />
         </div>
 
@@ -83,7 +83,7 @@ export function AddVaccineForm({ petId }: { petId: string }) {
           <input
             name="vet_name"
             placeholder="Nome do veterinário"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
         </div>
 
@@ -94,7 +94,7 @@ export function AddVaccineForm({ petId }: { petId: string }) {
           <input
             name="batch"
             placeholder="Número do lote"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
         </div>
 
@@ -105,7 +105,7 @@ export function AddVaccineForm({ petId }: { petId: string }) {
           <input
             name="notes"
             placeholder="Reações, recomendações…"
-            className="w-full rounded-lg border border-white/10 bg-ink-600 px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-cyan-500/60 focus:outline-none"
+            className="w-full rounded-lg border border-warm-200 bg-white px-3 py-2.5 text-sm text-fg placeholder-fg-subtle focus:border-[#20B2AA]/60 focus:outline-none"
           />
         </div>
       </div>
@@ -114,7 +114,7 @@ export function AddVaccineForm({ petId }: { petId: string }) {
         <button
           type="submit"
           disabled={isPending}
-          className="flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-cyan-400 disabled:opacity-50"
+          className="flex items-center gap-2 rounded-lg bg-[#20B2AA] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0F6E56] disabled:opacity-50"
         >
           {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
           Salvar vacina

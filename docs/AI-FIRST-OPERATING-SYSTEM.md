@@ -214,6 +214,8 @@ conteúdo fake do mockup / mudanças mínimas / melhorias futuras / riscos.
 Aguarde aprovação antes de implementar.
 ```
 
+> Playbook completo deste loop (fases, gates, template, exemplo): [`docs/loops/retrofit-mockup.md`](loops/retrofit-mockup.md).
+
 ### `/validate-business <ideia>`
 ```
 Modo validação de negócio.
@@ -273,6 +275,8 @@ Regras:
 - **Evitar duplicação:** regra longa mora em um doc só. Se aparecer em dois lugares, um vira ponteiro.
 - **Memória persistente** (`~/.claude/.../memory/` + `MEMORY.md`): guardar apenas o **não-óbvio** (decisões,
   preferências, contexto que não se deriva do código). Não duplicar o que o repo já registra.
+- **Handoff de sessão** (`SESSION-STATE.md`): atualizar com `npm run session:update` ao iniciar/encerrar
+  lotes ou antes de trocar contexto; validar com `npm run session:check` quando precisar garantir que não ficou velho.
 - Ao fim de trabalho estratégico, o Documentador confirma: doc atualizado? ponteiro curto? memória alinhada?
   sem duplicação?
 
@@ -287,8 +291,10 @@ ponteiros curtos (sem duplicação) já aplicados:
 - **`AGENTS.md`** — seção "AI-First Operating System"; `AGENTS.md` é o **harness engineering** (mapa, regras,
   limites, gates) e aponta para este doc, para `docs/DESIGN-MERGE-RULES.md` e para `.claude/specs/`.
 - **`docs/DESIGN-MERGE-RULES.md`** — regras de mockup/design merge (design target × source of truth).
+- **`docs/loops/retrofit-mockup.md`** — playbook operacional do Loop 1 (retrofit visual): fases, gates, template e exemplo.
 - **`.claude/specs/`** — specs e Spec Driven Development das features.
 - **`docs/decisions/`** — decisões aprovadas (1 arquivo por decisão; ver `docs/decisions/README.md`).
+- **`SESSION-STATE.md`** — handoff automático da sessão, gerado por `npm run session:update`.
 
 Mapa de responsabilidade dos documentos:
 

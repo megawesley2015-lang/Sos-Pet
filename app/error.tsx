@@ -21,7 +21,7 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-ink-800 px-4">
+    <div data-theme="light" className="flex min-h-screen items-center justify-center bg-warm-50 px-4">
       <div className="w-full max-w-md text-center">
         <div className="mb-4 flex justify-center">
           <MascotBubble
@@ -42,7 +42,7 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-center">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-bold text-fg hover:bg-white/10"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-warm-200 bg-white px-4 py-2.5 text-sm font-bold text-fg hover:bg-warm-100"
           >
             <Home className="h-4 w-4" />
             Voltar pra home
@@ -50,7 +50,7 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-glow-brand hover:bg-brand-400"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-warm-card hover:bg-brand-400"
           >
             <RefreshCw className="h-4 w-4" />
             Tentar de novo

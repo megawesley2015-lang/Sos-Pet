@@ -535,6 +535,8 @@ Fluxo obrigatório:
 
 > As regras completas (12 itens + tokens + fluxo) vivem em `docs/DESIGN-MERGE-RULES.md`.
 > Este bloco é só um ponteiro — não duplicar o conteúdo aqui para evitar divergência.
+>
+> Playbook operacional do retrofit ("aplicar visual do mockup"): `docs/loops/retrofit-mockup.md`.
 
 ---
 
@@ -606,7 +608,7 @@ Tarefas grandes seguem o fluxo padrão:
 ## MEMORY — RESISTÊNCIA À DEGRADAÇÃO DE CONTEXTO
 
 ```
-WAL ATIVO:    SESSION-STATE.md  (atualizar ao início e fim de cada sessão)
+WAL ATIVO:    SESSION-STATE.md  (atualizar com npm run session:update)
 MEMÓRIA:      ~/.claude/projects/.../memory/MEMORY.md  (persiste entre sessões)
 CONSOLIDAÇÃO: A cada 5 sessões → /dream consolida SESSION-STATE → MEMORY.md
 
@@ -619,7 +621,11 @@ REGRA /dream:
 QUANDO INICIAR UMA SESSÃO:
   ✓ Ler SESSION-STATE.md ("Próxima sessão — o que fazer primeiro")
   ✓ Confirmar estado com: npm run typecheck
-  ✓ Atualizar data e objetivo em SESSION-STATE.md
+  ✓ Atualizar snapshot com: npm run session:update
+
+QUANDO ENCERRAR UM LOTE/SESSÃO:
+  ✓ Rodar: npm run session:update
+  ✓ Validar handoff com: npm run session:check
 ```
 
 ---

@@ -12,8 +12,8 @@ export const metadata = { title: "Adoções — Painel ONG" };
 const STATUS_CONFIG: Record<AdoptionStatus, { label: string; color: string; icon: typeof CheckCircle2 }> = {
   active:      { label: "Ativo",       color: "border-success/40 bg-success/10 text-success",        icon: CheckCircle2 },
   returned:    { label: "Devolvido",   color: "border-danger/40 bg-danger/10 text-danger",             icon: RotateCcw },
-  deceased:    { label: "Falecido",    color: "border-fg-subtle/40 bg-ink-600/40 text-fg-subtle",      icon: Skull },
-  transferred: { label: "Transferido", color: "border-cyan-500/40 bg-cyan-500/10 text-cyan-300",       icon: ArrowRightLeft },
+  deceased:    { label: "Falecido",    color: "border-fg-subtle/40 bg-warm-100 text-fg-subtle",      icon: Skull },
+  transferred: { label: "Transferido", color: "border-[#20B2AA]/40 bg-[#E1F5EE] text-[#0F6E56]",       icon: ArrowRightLeft },
 };
 
 interface SearchParams {
@@ -72,7 +72,7 @@ export default async function AdocoesPage({
         </div>
         <Link
           href="/ong/adocoes/novo"
-          className="ml-auto flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white shadow-glow-brand transition hover:bg-brand-400"
+          className="ml-auto flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-400"
         >
           <Plus className="h-4 w-4" />
           Registrar adoção
@@ -89,7 +89,7 @@ export default async function AdocoesPage({
               key={s}
               href={buildFilter(s)}
               className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition ${
-                status === s ? cfg.color : "border-white/10 bg-ink-600/40 text-fg-muted hover:border-white/20"
+                status === s ? cfg.color : "border-warm-200 bg-warm-50 text-fg-muted hover:border-warm-300"
               }`}
             >
               <Icon className="h-3 w-3" />
@@ -100,7 +100,7 @@ export default async function AdocoesPage({
       </div>
 
       {!adoptions || adoptions.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-white/10 bg-ink-700/20 py-16">
+        <div className="flex flex-col items-center gap-4 rounded-xl border border-dashed border-warm-300 bg-white py-16">
           <Heart className="h-12 w-12 text-fg-subtle/40" strokeWidth={1} />
           <p className="text-sm text-fg-muted">Nenhuma adoção registrada.</p>
           <Link
@@ -135,13 +135,13 @@ export default async function AdocoesPage({
               <Link
                 key={adoption.id}
                 href={`/ong/adocoes/${adoption.id}`}
-                className={`flex items-center gap-4 rounded-xl border p-4 transition hover:border-brand-500/30 hover:shadow-glow-brand ${
+                className={`flex items-center gap-4 rounded-xl border p-4 shadow-warm-card transition hover:border-brand-500/30 hover:shadow-warm-hover ${
                   f30overdue || f90overdue
                     ? "border-danger/20 bg-danger/5"
-                    : "border-white/5 bg-ink-700/50"
+                    : "border-warm-200 bg-white"
                 }`}
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink-600 text-xl">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-warm-100 text-xl">
                   {emoji}
                 </div>
                 <div className="min-w-0 flex-1">

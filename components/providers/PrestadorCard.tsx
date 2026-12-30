@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   Building2,
+  Crown,
   MapPin,
   ShieldCheck,
   Star,
@@ -20,48 +21,44 @@ export function PrestadorCard({ prestador }: PrestadorCardProps) {
   return (
     <Link
       href={`/prestadores/${prestador.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-white/5 bg-ink-700/70 backdrop-blur-sm transition-all hover:border-cyan-500/40 hover:shadow-glow-cyan"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-warm-200 bg-white shadow-warm-card transition-all hover:border-brand-200 hover:shadow-warm-hover"
     >
       {/* Capa + logo */}
-      <div className="relative h-32 bg-gradient-to-br from-ink-600 to-ink-900">
+      <div className="relative h-32 bg-gradient-to-br from-warm-200 to-[#E1F5EE]">
         {prestador.capa_url ? (
           <Image
             src={prestador.capa_url}
             alt=""
             fill
             sizes="(max-width: 768px) 100vw, 350px"
-            className="object-cover opacity-80"
+            className="object-cover"
           />
         ) : (
-          <div className="absolute inset-0 bg-grid-subtle opacity-50" />
+          <div className="absolute inset-0 bg-grid-subtle opacity-40" />
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-700/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/70 to-transparent" />
 
         {/* Badges no topo */}
         <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
+          {prestador.plan === "premium" && (
+            <span className="flex items-center gap-1 rounded-full border border-brand-500/30 bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-500">
+              <Crown className="h-3 w-3" />
+              Premium
+            </span>
+          )}
           {prestador.verificado && (
             <span
               title="Prestador verificado"
-              className="flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide"
-              style={{
-                background:  "var(--color-badge-verify-bg)",
-                color:       "var(--color-badge-verify-fg)",
-                borderColor: "var(--color-badge-verify-ring)",
-              }}
+              className="flex items-center gap-1 rounded-full border border-[#20B2AA]/40 bg-[#E1F5EE] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#0F6E56]"
             >
               <ShieldCheck className="h-3 w-3" />
               Verificado
             </span>
           )}
-          {prestador.destaque && (
-            <span className="rounded-full bg-brand-500/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-glow-brand">
-              Destaque
-            </span>
-          )}
         </div>
 
         {/* Logo */}
-        <div className="absolute -bottom-6 left-3 h-12 w-12 overflow-hidden rounded-xl border-2 border-ink-700 bg-ink-800">
+        <div className="absolute -bottom-6 left-3 h-12 w-12 overflow-hidden rounded-xl border-2 border-white bg-warm-100">
           {prestador.logo_url ? (
             <Image
               src={prestador.logo_url}
@@ -72,7 +69,7 @@ export function PrestadorCard({ prestador }: PrestadorCardProps) {
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center">
-              <Building2 className="h-6 w-6 text-cyan-500/50" />
+              <Building2 className="h-6 w-6 text-brand-500/50" />
             </div>
           )}
         </div>
@@ -94,7 +91,7 @@ export function PrestadorCard({ prestador }: PrestadorCardProps) {
           )}
         </div>
 
-        <p className="mt-0.5 text-[11px] uppercase tracking-wide text-cyan-400">
+        <p className="mt-0.5 text-[11px] uppercase tracking-wide text-[#0F6E56]">
           {CATEGORIA_LABEL[prestador.categoria as import("@/lib/types/database").PrestadorCategoria]}
         </p>
 
@@ -133,8 +130,8 @@ function Flag({
 }) {
   const cls =
     color === "brand"
-      ? "border-brand-500/40 bg-brand-500/10 text-brand-300"
-      : "border-cyan-500/40 bg-cyan-500/10 text-cyan-300";
+      ? "border-brand-500/40 bg-brand-500/10 text-brand-500"
+      : "border-[#20B2AA]/40 bg-[#E1F5EE] text-[#0F6E56]";
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${cls}`}
