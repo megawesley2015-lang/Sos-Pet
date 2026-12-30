@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { SearchModal } from "@/components/search/SearchModal";
 import { ArrowRight, Siren, ShieldCheck, PawPrint, MapPin } from "lucide-react";
 import { createServiceClient } from "@/lib/supabase/server";
 import FaixaParceirosServer from "@/components/FaixaParceiros.server";
@@ -230,13 +231,7 @@ export default async function LandingPage() {
         {/* ── BUSCA RÁPIDA ⌘K ── */}
         <section className="block" style={{ paddingTop: 0 }}>
           <div className="search-band">
-            <Link href="/achados-e-perdidos" className="palette-trigger">
-              🔍 Buscar pet por nome, raça ou bairro…
-              <span className="kbd">
-                <span>⌘</span>
-                <span>K</span>
-              </span>
-            </Link>
+            <SearchModal />
           </div>
         </section>
 
