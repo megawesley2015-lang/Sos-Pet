@@ -227,6 +227,19 @@ export default async function LandingPage() {
           </div>
         </section>
 
+        {/* ── BUSCA RÁPIDA ⌘K ── */}
+        <section className="block" style={{ paddingTop: 0 }}>
+          <div className="search-band">
+            <Link href="/achados-e-perdidos" className="palette-trigger">
+              🔍 Buscar pet por nome, raça ou bairro…
+              <span className="kbd">
+                <span>⌘</span>
+                <span>K</span>
+              </span>
+            </Link>
+          </div>
+        </section>
+
         {/* ── COMO FUNCIONA (bento) ── */}
         <section className="block">
           <div className="section-head">
