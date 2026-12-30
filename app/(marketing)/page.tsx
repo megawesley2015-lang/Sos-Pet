@@ -227,27 +227,32 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        {/* ── COMO FUNCIONA (Três passos) ── */}
+        {/* ── COMO FUNCIONA (bento) ── */}
         <section className="block">
           <div className="section-head">
-            <h2>Três passos para trazer seu pet de volta</h2>
-            <p>Sem custo. Movido pela comunidade da sua cidade.</p>
+            <h2>Como a rede traz seu pet de volta</h2>
+            <p>Três passos. Sem custo. Movido pela comunidade da sua cidade.</p>
           </div>
           <div className="bento">
-            <div className="bento-item">
+            <div className="bento-item span2">
               <div className="bento-ico">📣</div>
-              <h3>1. Registre</h3>
-              <p>Em menos de 1 minuto, descreve o pet, sobe uma foto e seu contato — ou cadastra um pet que você encontrou.</p>
+              <h3>1. Você dispara o alerta</h3>
+              <p>Cadastre o pet em 2 minutos. O alerta acende no mapa da sua região e chega a quem está por perto — de graça.</p>
             </div>
             <div className="bento-item">
-              <div className="bento-ico teal">📲</div>
-              <h3>2. Compartilhe</h3>
-              <p>Dispare o SOS visual: gera um cartaz pronto pra colar no WhatsApp, Instagram ou imprimir.</p>
+              <div className="bento-ico teal">📍</div>
+              <h3>2. A comunidade vê</h3>
+              <p>Tutores, protetores e prestadores da Baixada recebem e compartilham.</p>
             </div>
             <div className="bento-item">
               <div className="bento-ico teal">💚</div>
-              <h3>3. Reencontre</h3>
-              <p>Quem viu o pet entra em contato direto via telefone ou WhatsApp. Sem intermediários.</p>
+              <h3>3. Reencontro</h3>
+              <p>Quem achou fala direto com você. Entra no Hall de Reencontros.</p>
+            </div>
+            <div className="bento-item span2">
+              <div className="bento-ico">🤝</div>
+              <h3>Prestadores que ajudam de verdade</h3>
+              <p>Clínicas, pet shops e protetores da sua cidade aparecem pra quem mais precisa.</p>
             </div>
           </div>
         </section>
