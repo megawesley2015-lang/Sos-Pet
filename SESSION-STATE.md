@@ -3,20 +3,24 @@
 Snapshot operacional gerado automaticamente. Atualize com `npm run session:update` ao iniciar/encerrar lotes ou sessões.
 
 ## Snapshot automático
-- Gerado em: 30/12/2026, 18:53:15 (America/Sao_Paulo)
+- Gerado em: 30/12/2026, 19:05:45 (America/Sao_Paulo)
 - Branch: `design/urgent-clarity-clean`
-- HEAD: `1d9aa90 docs: record retrofit backlog findings`
+- HEAD: `dfb0648 style: warm retrofit Loop 1 — pages, components, tooling`
 - Upstream: `origin/design/urgent-clarity-clean`
-- Divergência: 3 commit(s) à frente / 0 atrás
-- Working tree: 186 item(ns) pendente(s) resumidos
+- Divergência: 5 commit(s) à frente / 0 atrás
+- Working tree: 14 item(ns) pendente(s) resumidos
 - Observação: entradas sensíveis/locais foram omitidas do resumo.
 
 ### Commits locais ainda não pushados
+- `dfb0648 style: warm retrofit Loop 1 — pages, components, tooling`
+- `6b98124 chore: add warm-guard eslint rls-guard session-update hooks`
 - `1d9aa90 docs: record retrofit backlog findings`
 - `b974976 style: retrofit loja auth perfil mockups`
 - `440ec56 style: retrofit adocao ong mockups`
 
 ### Últimos commits
+- `dfb0648 style: warm retrofit Loop 1 — pages, components, tooling`
+- `6b98124 chore: add warm-guard eslint rls-guard session-update hooks`
 - `1d9aa90 docs: record retrofit backlog findings`
 - `b974976 style: retrofit loja auth perfil mockups`
 - `440ec56 style: retrofit adocao ong mockups`
@@ -25,41 +29,26 @@ Snapshot operacional gerado automaticamente. Atualize com `npm run session:updat
 - `b43384f style: warm prestador contact and review components`
 - `2375a26 style: warm prestadores loading skeletons`
 - `52b853b style: warm prestadores trivial residues`
-- `9450fab chore: ignore sensitive local files`
-- `def1d47 docs: add Guaruja cartaz tracking template`
 
 ### Resumo do working tree
 - staged modificados: 1
-- modificados: 76
-- removidos: 2
-- não rastreados: 107
+- não rastreados: 13
 
 ### Amostra segura do working tree
-- `M .claude/brain/assembleia-learnings.md`
-- ` M .claude/brain/inbox/wesley.md`
-- ` M .claude/settings.json`
-- ` M .specify/memory/constitution.md`
-- ` M CLAUDE.md`
-- ` M PLANO-CONSOLIDACAO-sos-pet-mvp.md`
-- ` M README.md`
-- ` M app/(auth)/registro/RegistroForm.tsx`
-- ` M app/(marketing)/page.tsx`
-- ` M app/(marketing)/parcerias/ParceriaForm.tsx`
-- ` M app/(marketing)/parcerias/page.tsx`
-- ` M app/achados-e-perdidos/[id]/page.tsx`
-- ` M app/achados-e-perdidos/cadastrar/page.tsx`
-- ` M app/achados-e-perdidos/novo/page.tsx`
-- ` M app/api/webhooks/mercadopago/route.ts`
-- ` M app/avistamentos/novo/page.tsx`
-- ` M app/cadastro/OnboardingClient.tsx`
-- ` M app/error.tsx`
-- ` M app/loja/checkout/page.tsx`
-- ` M app/meus-pets/loading.tsx`
-- ` M app/meus-pets/page.tsx`
-- ` M app/not-found.tsx`
-- ` M app/offline/page.tsx`
-- ` M app/ong/adocoes/[id]/page.tsx`
-- ` M app/ong/adocoes/novo/page.tsx`
+- `M .claude/brain/inbox/wesley.md`
+- `?? avatar/Gemini_Generated_Image_8u6zam8u6zam8u6z.png`
+- `?? docs/marketing/pitch-prestadores-santos.md`
+- `?? docs/opiniao-codex.md`
+- `?? "docs2/Cronograma de Divulga/303/247/303/243o SaaS Pet.docx"`
+- `?? "docs2/Estruturando Spec Driven Development.docx"`
+- `?? "docs2/Projeto Web_ Next.js, Supabase, Vercel.docx"`
+- `?? "docs2/Valida/303/247/303/243o de SaaS para Desenvolvedor Solo.docx"`
+- `?? mockups/`
+- `?? screenshots/`
+- `?? scripts/shots.mjs`
+- `?? scripts/update-session-state.mjs`
+- `?? test-results/.last-run.json`
+- `?? videos/`
 
 <!-- MANUAL:START -->
 ## Próximos passos manuais
