@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Plus, PawPrint } from "lucide-react";
 import { TopBar } from "@/components/layout/TopBar";
-import { PetGrid } from "@/components/pets/PetGrid";
+import { PetCard } from "@/components/pets/PetCard";
+import { PetOwnerActions } from "@/app/meus-pets/PetOwnerActions";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getUserSafe } from "@/lib/auth/safe";
@@ -97,7 +98,18 @@ export default async function MeusPetsPage({
           ) : pets.length === 0 ? (
             <EmptyState />
           ) : (
-            <PetGrid pets={pets} />
+            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
+              {pets.map((pet, i) => (
+                <li
+                  key={pet.id}
+                  className={`flex flex-col gap-1.5 ${i < 8 ? "animate-fade-in" : ""}`}
+                  style={i < 8 ? { animationDelay: `${i * 50}ms` } : undefined}
+                >
+                  <PetCard pet={pet} />
+                  <PetOwnerActions pet={pet} />
+                </li>
+              ))}
+            </ul>
           )}
         </main>
       </div>
