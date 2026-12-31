@@ -109,7 +109,7 @@ export default function ConfiguracoesPage() {
         </p>
 
         {!hasPhone && (
-          <div className="mb-4 rounded-xl border border-yellow-500/30 bg-yellow-500/10 px-4 py-3 text-sm text-yellow-400">
+          <div className="mb-4 rounded-xl border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-700">
             Adicione um telefone ao seu perfil para ativar alertas via WhatsApp.
           </div>
         )}
@@ -118,7 +118,7 @@ export default function ConfiguracoesPage() {
           {CIDADES.map(city => (
             <div
               key={city}
-              className="flex items-center justify-between rounded-xl border border-white/10 bg-ink-700/40 px-4 py-3"
+              className="flex items-center justify-between rounded-xl border border-warm-200 bg-warm-50 px-4 py-3"
             >
               <span className="text-sm font-medium text-fg">{city}</span>
 
@@ -130,8 +130,8 @@ export default function ConfiguracoesPage() {
                   title={!hasPhone ? 'Adicione um telefone ao perfil primeiro' : undefined}
                   className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-40 ${
                     isActive(city, 'whatsapp')
-                      ? 'bg-green-500/20 text-green-400'
-                      : 'bg-ink-600 text-fg-muted hover:bg-ink-500'
+                      ? 'bg-green-50 text-green-700'
+                      : 'bg-warm-100 text-fg-muted hover:bg-warm-200'
                   }`}
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
@@ -144,8 +144,8 @@ export default function ConfiguracoesPage() {
                   onClick={() => toggle(city, 'email')}
                   className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-40 ${
                     isActive(city, 'email')
-                      ? 'bg-blue-500/20 text-blue-400'
-                      : 'bg-ink-600 text-fg-muted hover:bg-ink-500'
+                      ? 'bg-blue-50 text-blue-700'
+                      : 'bg-warm-100 text-fg-muted hover:bg-warm-200'
                   }`}
                 >
                   <Mail className="h-3.5 w-3.5" />

@@ -92,7 +92,7 @@ export default async function PerfilPage({ params }: PageProps) {
           {/* Avatar */}
           <div className="relative shrink-0">
             {profile.avatar_url ? (
-              <div className="h-24 w-24 overflow-hidden rounded-full border-2 border-brand-500/50 shadow-glow-brand">
+              <div className="h-24 w-24 overflow-hidden rounded-full border-2 border-brand-200 shadow-warm-hover">
                 <Image
                   src={profile.avatar_url}
                   alt={displayName}
@@ -102,8 +102,8 @@ export default async function PerfilPage({ params }: PageProps) {
                 />
               </div>
             ) : (
-              <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-brand-500/40 bg-brand-500/10 text-2xl font-bold text-brand-300 shadow-glow-brand">
-                {initials || <PawPrint className="h-10 w-10 text-brand-400" />}
+              <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-brand-200 bg-brand-50 text-2xl font-bold text-brand-600 shadow-warm-card">
+                {initials || <PawPrint className="h-10 w-10 text-brand-500" />}
               </div>
             )}
           </div>
@@ -119,13 +119,13 @@ export default async function PerfilPage({ params }: PageProps) {
 
             {/* Stats */}
             <div className="mt-4 flex flex-wrap justify-center gap-4 sm:justify-start">
-              <Stat value={lostCount} label="perdidos" color="text-brand-400" />
+              <Stat value={lostCount} label="perdidos" color="text-brand-600" />
               <Stat value={foundCount} label="encontrados" color="text-brand-500" />
               {resolvedCount > 0 && (
                 <Stat
                   value={resolvedCount}
                   label="reencontrados"
-                  color="text-green-400"
+                  color="text-green-600"
                   icon={<CheckCircle2 className="h-3.5 w-3.5" />}
                 />
               )}
