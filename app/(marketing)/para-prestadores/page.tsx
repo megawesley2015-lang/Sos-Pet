@@ -15,6 +15,7 @@ import {
   Star,
   TrendingUp,
   Users,
+  X,
   Zap,
 } from "lucide-react";
 import { createServiceClient } from "@/lib/supabase/server";
@@ -23,12 +24,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Para Prestadores · SOS Pet Aumigo",
   description:
-    "Apareça pra mais de 1.000 tutores de pets na Baixada Santista. Cadastro gratuito · Badge verificado · Destaque no mapa.",
+    "Apareça para tutores de pets na Baixada Santista quando eles mais precisam. Cadastro gratuito, badge verificado e destaque na busca.",
   alternates: { canonical: "/para-prestadores" },
   openGraph: {
     title: "Atraia mais clientes pet na Baixada Santista · SOS Pet Aumigo",
     description:
-      "71% dos brasileiros busca serviços pet online toda semana. Apareça pra quem está procurando agora.",
+      "Clínicas, pet shops e cuidadores: esteja na frente do tutor no momento certo — quando ele mais precisa de um serviço pet na Baixada.",
     url: "/para-prestadores",
     type: "website",
   },
@@ -36,56 +37,79 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const PLANOS = [
+type PlanResource = { texto: string; ativo: boolean };
+
+const PLANOS: {
+  id: string;
+  nome: string;
+  preco: string;
+  periodo: string;
+  destaque: boolean;
+  badge?: string;
+  descricao: string;
+  recursos: PlanResource[];
+  cta: string;
+  href: string;
+}[] = [
   {
-    id: "gratuito",
-    nome: "Gratuito",
-    preco: "R$ 0",
-    periodo: "para sempre",
+    id: "presenca",
+    nome: "Presença",
+    preco: "Grátis",
+    periodo: "pra sempre",
     destaque: false,
+    descricao: "Esteja na rede, de graça. Para começar e ser encontrado.",
     recursos: [
-      "Perfil público no diretório",
-      "Foto, endereço e categoria",
-      "Contato por WhatsApp",
-      "Aparece na busca local",
+      { texto: "Perfil na listagem de prestadores", ativo: true },
+      { texto: "Contato direto (WhatsApp)", ativo: true },
+      { texto: "1 cidade", ativo: true },
+      { texto: "Selo de verificado", ativo: false },
+      { texto: "Destaque na busca", ativo: false },
+      { texto: "Painel de métricas", ativo: false },
     ],
-    cta: "Cadastrar grátis",
+    cta: "Criar perfil grátis",
     href: "/prestadores/novo",
   },
   {
-    id: "verificado",
-    nome: "Verificado",
-    preco: "R$ 49",
+    id: "profissional",
+    nome: "Profissional",
+    preco: "R$ 197",
     periodo: "por mês",
     destaque: true,
-    badge: "Mais popular",
+    badge: "⭐ Mais escolhido",
+    descricao:
+      "Seja a primeira escolha do tutor — com selo, destaque e painel de contatos.",
     recursos: [
-      "Tudo do plano gratuito",
-      "Badge ✓ Verificado no perfil",
-      "Destaque no topo da busca",
-      "Pin no mapa com cor diferente",
-      "Botão de agendamento direto",
-      "Relatório mensal de visitas",
-      "Suporte prioritário",
+      { texto: "Tudo do plano Presença", ativo: true },
+      { texto: "Selo de verificado — confiança na hora da escolha", ativo: true },
+      { texto: "Destaque no topo da busca da sua cidade", ativo: true },
+      { texto: "Perfil completo: fotos, serviços, horários e mapa", ativo: true },
+      { texto: "Painel: visitas e cliques no WhatsApp", ativo: true },
+      { texto: "Link do perfil pra Instagram e Google", ativo: true },
+      { texto: 'Badge "Emergência 24h" (se aplicável)', ativo: true },
+      { texto: "Até 3 cidades", ativo: true },
     ],
-    cta: "Quero ser verificado",
+    cta: "Assinar Profissional",
     href: "/parcerias",
   },
   {
-    id: "parceiro",
-    nome: "Parceiro Estratégico",
-    preco: "R$ 149",
+    id: "premium",
+    nome: "Parceiro Premium",
+    preco: "R$ 397",
     periodo: "por mês",
     destaque: false,
+    descricao:
+      "Presença máxima na Baixada inteira — apareça onde a urgência do tutor acontece.",
     recursos: [
-      "Tudo do plano Verificado",
-      "Banner patrocinado na home",
-      "Notificação push pra tutores próximos",
-      "Integração com avistamentos (alerta SOS)",
-      "Página personalizada com SEO local",
-      "Relatório avançado com mapa de calor",
+      { texto: "Tudo do Profissional", ativo: true },
+      { texto: "Aparece na página do pet e nos alertas SOS", ativo: true },
+      { texto: "Banner na home da sua cidade", ativo: true },
+      { texto: "Todas as 9 cidades da Baixada Santista", ativo: true },
+      { texto: 'Selo "Parceiro oficial SOS Pet"', ativo: true },
+      { texto: "Destaque nos posts de reencontro", ativo: true },
+      { texto: "Relatório mensal de desempenho", ativo: true },
+      { texto: "Suporte prioritário no WhatsApp", ativo: true },
     ],
-    cta: "Falar com comercial",
+    cta: "Falar com a gente",
     href: "/parcerias",
   },
 ];
@@ -125,24 +149,20 @@ const BENEFICIOS = [
 
 const FAQS = [
   {
+    q: "Tem fidelidade ou multa?",
+    a: "Não. Você assina e cancela quando quiser, sem multa e sem prazo mínimo. Acreditamos em parceria, não em prender ninguém.",
+  },
+  {
+    q: "Como faço pra cancelar?",
+    a: "Um clique no seu painel — sem precisar ligar, sem retenção, sem enrolação. O destaque sai no fim do período já pago.",
+  },
+  {
     q: "Preciso de CNPJ pra me cadastrar?",
     a: "Não. Profissionais autônomos (adestrador, cuidador) também podem criar perfil. O CNPJ é opcional e ajuda na credibilidade, mas não é obrigatório.",
   },
   {
-    q: "O plano gratuito some do diretório se eu não pagar?",
-    a: "Não. O gratuito é pra sempre. Você só ativa recursos extras ao assinar o Verificado. Sem cobrança surpresa, sem cancelamento automático.",
-  },
-  {
-    q: "Posso atualizar minhas informações depois de cadastrar?",
-    a: "Sim, você tem um dashboard de prestador onde edita horários, serviços, fotos e contato a qualquer momento.",
-  },
-  {
-    q: "Como o plano Verificado me deixa no topo da busca?",
-    a: "Aplicamos um boost de relevância no algoritmo de listagem. Quando o tutor filtra por categoria e cidade, prestadores Verificados aparecem primeiro dentro dos resultados relevantes.",
-  },
-  {
-    q: "Tem contrato de fidelidade?",
-    a: "Nenhum. Você cancela quando quiser, sem multa. O acesso ao plano premium vai até o fim do período pago.",
+    q: "Vocês cobram dos tutores também?",
+    a: "Nunca. Para o tutor é 100% gratuito — cadastrar e procurar pet jamais terá custo. A receita vem só de prestadores e da loja.",
   },
 ];
 
@@ -151,7 +171,7 @@ export default async function ParaPrestadoresPage() {
 
   const prestadoresRes = await supabase
     .from("prestadores")
-    .select("*", { count: "exact", head: true })
+    .select("id", { count: "exact", head: true })
     .eq("status", "ativo");
 
   const prestadores = prestadoresRes.count ?? 0;
@@ -161,7 +181,10 @@ export default async function ParaPrestadoresPage() {
       {/* ──────────────────────────────────────────────
           HERO
       ────────────────────────────────────────────── */}
-      <section data-theme="dark" className="relative overflow-hidden bg-gradient-to-br from-ink-900 via-ink-800 to-ink-900 py-20 text-white sm:py-28">
+      <section
+        data-theme="dark"
+        className="relative overflow-hidden bg-gradient-to-br from-ink-900 via-ink-800 to-ink-900 py-20 text-white sm:py-28"
+      >
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
@@ -178,18 +201,16 @@ export default async function ParaPrestadoresPage() {
           </span>
 
           <h1 className="mt-5 font-display text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
-            Apareça pra{" "}
-            <span className="text-brand-400">
-              50.000+ famílias
-            </span>
+            Apareça pra quem{" "}
+            <span className="text-brand-400">precisa de você</span>
             <br />
-            com pets na Baixada Santista.
+            na Baixada Santista.
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base text-white/75 sm:text-lg">
-            71% dos brasileiros busca serviços pet online toda semana.
-            A Baixada Santista está procurando você agora — e a maioria dos seus
-            concorrentes ainda não tem presença digital.
+            Clínicas, pet shops, banho &amp; tosa e cuidadores: esteja na frente
+            do tutor no momento certo — quando ele mais precisa de um serviço
+            pet na Baixada.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -209,12 +230,16 @@ export default async function ParaPrestadoresPage() {
             </Link>
           </div>
 
-          {/* Stats rápidos */}
-          <div className="mt-12 flex flex-wrap justify-center gap-8 text-center">
+          <div className="mt-12 flex flex-wrap justify-center gap-10 text-center">
             {[
-              { label: "Famílias com pets na região", value: "50.000+" },
-              { label: "Cidades da Baixada Santista", value: "9" },
-              { label: "Prestadores na rede", value: prestadores.toLocaleString("pt-BR") },
+              { label: "Cidades na Baixada Santista", value: "9" },
+              {
+                label: "Prestadores na rede",
+                value:
+                  prestadores > 0
+                    ? prestadores.toLocaleString("pt-BR")
+                    : "Em crescimento",
+              },
             ].map((s) => (
               <div key={s.label}>
                 <p className="font-display text-3xl font-black text-brand-400">
@@ -238,14 +263,19 @@ export default async function ParaPrestadoresPage() {
           <h2 className="mt-3 font-display text-3xl font-black text-fg sm:text-4xl">
             Quase metade dos prestadores pet
             <br />
-            <span className="text-brand-500">não tem site nem presença digital.</span>
+            <span className="text-brand-500">
+              não tem site nem presença digital.
+            </span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-fg-muted">
             O Sebrae publicou que{" "}
-            <strong className="text-fg">47% das pequenas empresas brasileiras</strong>{" "}
+            <strong className="text-fg">
+              47% das pequenas empresas brasileiras
+            </strong>{" "}
             não tem página própria. Na prática, significa que{" "}
             <strong className="text-fg">
-              você some do radar do tutor no exato momento em que ele mais precisa
+              você some do radar do tutor no exato momento em que ele mais
+              precisa
             </strong>{" "}
             — quando o pet se perde ou adoece e ele vai buscar ajuda online.
           </p>
@@ -316,14 +346,16 @@ export default async function ParaPrestadoresPage() {
                 <strong className="text-fg">
                   Vai contratar o primeiro prestador de confiança que encontrar.
                 </strong>{" "}
-                Esse é o seu diferencial: aparecer no lugar certo, na hora certa,
-                com o badge de verificado.
+                Esse é o seu diferencial: aparecer no lugar certo, na hora
+                certa, com o badge de verificado.
               </p>
               <p className="mt-4 text-base leading-relaxed text-fg-muted">
-                Pense assim: cada tutor que usa a plataforma pra achar o pet já é
-                um cliente em potencial pra vacinação, consulta, banho e tosa,
+                Pense assim: cada tutor que usa a plataforma pra achar o pet já
+                é um cliente em potencial pra vacinação, consulta, banho e tosa,
                 hospedagem. Você deposita presença agora —{" "}
-                <strong className="text-fg">saca clientes pelo resto do ano.</strong>
+                <strong className="text-fg">
+                  saca clientes pelo resto do ano.
+                </strong>
               </p>
             </div>
 
@@ -366,7 +398,11 @@ export default async function ParaPrestadoresPage() {
       {/* ──────────────────────────────────────────────
           PLANOS
       ────────────────────────────────────────────── */}
-      <section id="planos" className="bg-ink-900 py-20 sm:py-28" data-theme="dark">
+      <section
+        id="planos"
+        className="bg-ink-900 py-20 sm:py-28"
+        data-theme="dark"
+      >
         <div className="mx-auto max-w-6xl px-4">
           <div className="text-center text-white">
             <p className="text-xs font-bold uppercase tracking-widest text-brand-300">
@@ -377,7 +413,8 @@ export default async function ParaPrestadoresPage() {
               <span className="text-brand-400">Escale quando quiser.</span>
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-white/60">
-              Sem contrato de fidelidade. Sem cobrança surpresa. Cancele quando quiser.
+              Sem contrato de fidelidade. Sem cobrança surpresa. Cancele quando
+              quiser.
             </p>
           </div>
 
@@ -403,8 +440,15 @@ export default async function ParaPrestadoresPage() {
                   <p className="text-xs font-bold uppercase tracking-widest text-white/50">
                     {plano.nome}
                   </p>
-                  <div className="mt-2 flex items-end gap-1">
-                    <span className="font-display text-4xl font-black text-white">
+                  <p className="mt-1 text-sm text-white/50">{plano.descricao}</p>
+                  <div className="mt-3 flex items-end gap-1">
+                    <span
+                      className={`font-display text-4xl font-black ${
+                        plano.id === "presenca"
+                          ? "text-cyan-400"
+                          : "text-white"
+                      }`}
+                    >
                       {plano.preco}
                     </span>
                     <span className="mb-1 text-sm text-white/40">
@@ -415,12 +459,26 @@ export default async function ParaPrestadoresPage() {
 
                 <ul className="mt-6 flex-1 space-y-3">
                   {plano.recursos.map((r) => (
-                    <li key={r} className="flex items-start gap-2.5 text-sm text-white/80">
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-brand-400"
-                        strokeWidth={2.5}
-                      />
-                      {r}
+                    <li
+                      key={r.texto}
+                      className={`flex items-start gap-2.5 text-sm ${
+                        r.ativo
+                          ? "text-white/80"
+                          : "text-white/25 line-through"
+                      }`}
+                    >
+                      {r.ativo ? (
+                        <CheckCircle2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-brand-400"
+                          strokeWidth={2.5}
+                        />
+                      ) : (
+                        <X
+                          className="mt-0.5 h-4 w-4 shrink-0 text-white/20"
+                          strokeWidth={2.5}
+                        />
+                      )}
+                      {r.texto}
                     </li>
                   ))}
                 </ul>
@@ -441,9 +499,19 @@ export default async function ParaPrestadoresPage() {
             ))}
           </div>
 
-          <p className="mt-8 text-center text-xs text-white/30">
-            * Preços em fase beta — pode haver reajuste com aviso prévio de 30 dias.
-          </p>
+          {/* Garantias */}
+          <div className="mt-10 flex flex-wrap justify-center gap-4 sm:gap-8">
+            {[
+              "✓ Sem fidelidade",
+              "✓ Cancele num clique",
+              "✓ Sem letra miúda — preço fixo",
+              "✓ O tutor nunca paga",
+            ].map((g) => (
+              <span key={g} className="text-sm text-white/40">
+                {g}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -480,7 +548,10 @@ export default async function ParaPrestadoresPage() {
           </div>
           <p className="mt-6 text-center text-sm text-fg-muted">
             Não viu sua categoria?{" "}
-            <Link href="/parcerias" className="font-bold text-brand-600 hover:text-brand-500">
+            <Link
+              href="/parcerias"
+              className="font-bold text-brand-600 hover:text-brand-500"
+            >
               Fale com a gente
             </Link>{" "}
             — provavelmente dá.
@@ -503,7 +574,10 @@ export default async function ParaPrestadoresPage() {
                 className="rounded-2xl border border-warm-200 bg-white p-5"
               >
                 <div className="flex items-start gap-3">
-                  <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" strokeWidth={2} />
+                  <Building2
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand-500"
+                    strokeWidth={2}
+                  />
                   <div>
                     <p className="font-bold text-fg">{faq.q}</p>
                     <p className="mt-2 text-sm leading-relaxed text-fg-muted">
