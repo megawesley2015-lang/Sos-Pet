@@ -41,7 +41,7 @@ export function AssinarPremiumButton({ prestadorId }: Props) {
       ) : (
         <Crown className="h-4 w-4" />
       )}
-      {loading ? "Aguarde..." : "Assinar Premium — R$59/mês"}
+      {loading ? "Aguarde..." : "Assinar Plano Profissional — R$197/mês"}
     </button>
   );
 }

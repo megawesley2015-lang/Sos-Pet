@@ -3,8 +3,8 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getUserSafe } from "@/lib/auth/safe";
 import { getProviderForOwner } from "@/lib/services/providers";
 
-const PREMIUM_PRICE = 59.0;
-const PREMIUM_TITLE = "SOS Pet Aumigo — Perfil Premium Mensal";
+const PREMIUM_PRICE = 197.0;
+const PREMIUM_TITLE = "SOS Pet Aumigo — Plano Profissional Mensal";
 
 export async function POST(
   _req: NextRequest,
@@ -73,7 +73,7 @@ export async function POST(
         metadata: {
           prestador_id: id,
           user_id: user.id,
-          tipo: "premium_mensal",
+          tipo: "profissional_mensal",
         },
       }),
     }
