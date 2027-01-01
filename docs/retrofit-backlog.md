@@ -7,6 +7,21 @@
 >
 > Nada aqui deve ser implementado sem aprovação humana explícita.
 
+## Bloco 5 — Auditoria Completa (2027-01-01)
+
+### M ✅ `/dicas` — abas "Perdi meu pet" / "Encontrei um pet" (2027-01-01)
+- **Situação real:** página existia mas sem abas — só mostrava guia para "lost".
+- **Feito:** `DicasTabs.tsx` (client component) com estado de aba ativo, 6 passos para "Perdi meu pet", 5 passos para "Encontrei um pet", CTA que muda cor e destino por aba (laranja → teal), acessibilidade `role="tab"`.
+- **Mantido:** FAQ estático no server component, JSON-LD FAQPage, metadata SEO.
+
+### N 🟡 `/meus-pets` — lista horizontal (pendente)
+### O 🟡 `/perfil/[id]` — cover photo + abas (pendente)
+### P 🟡 `/plaquinha` — visual animado (pendente)
+### Q 🟡 `/dashboard-prestador` — contatos recentes + progresso perfil (pendente)
+### R 🟡 `/registro` — seletor de papel (decisão de UX)
+### S 🟡 `/pets/novo` — posição da foto (pendente)
+### T 🟡 `/sentinela` — cor do subtítulo (trivial)
+
 ## Bloco 1 — Prestadores & Serviços
 
 ### 1.1 ✅ `/para-prestadores` — preços e planos alinhados com mockup (2026-12-30)

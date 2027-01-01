@@ -8,9 +8,10 @@ import type { PetPublic } from "@/types/pets";
 
 interface Props {
   pet: PetPublic;
+  variant?: 'card' | 'inline';
 }
 
-export function PetOwnerActions({ pet }: Props) {
+export function PetOwnerActions({ pet, variant = 'card' }: Props) {
   const [confirming, setConfirming] = useState(false);
   const [isPending, startTransition] = useTransition();
 
@@ -27,9 +28,13 @@ export function PetOwnerActions({ pet }: Props) {
     }
   }
 
+  const wrapCls = variant === 'inline'
+    ? 'flex flex-wrap gap-1.5'
+    : 'flex flex-wrap gap-1.5 rounded-2xl border border-warm-200 bg-warm-50 px-2 py-2';
+
   if (isResolved) {
     return (
-      <div className="flex gap-1.5 rounded-2xl border border-warm-200 bg-warm-50 px-2 py-2">
+      <div className={variant === 'inline' ? 'flex gap-1.5' : 'flex gap-1.5 rounded-2xl border border-warm-200 bg-warm-50 px-2 py-2'}>
         <Link
           href={`/pets/${pet.id}`}
           className="flex-1 rounded-xl border border-warm-200 bg-warm-50 py-2 text-center text-xs font-semibold text-fg-muted transition hover:bg-warm-100"
@@ -51,7 +56,7 @@ export function PetOwnerActions({ pet }: Props) {
   if (!isActive) return null;
 
   return (
-    <div className="flex flex-wrap gap-1.5 rounded-2xl border border-warm-200 bg-warm-50 px-2 py-2">
+    <div className={wrapCls}>
       <button
         type="button"
         onClick={handleShare}

@@ -2,8 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Plus, PawPrint } from "lucide-react";
 import { TopBar } from "@/components/layout/TopBar";
-import { PetCard } from "@/components/pets/PetCard";
-import { PetOwnerActions } from "@/app/meus-pets/PetOwnerActions";
+import { MeusPetItem } from "@/app/meus-pets/MeusPetItem";
 import { CTAButton } from "@/components/ui/CTAButton";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getUserSafe } from "@/lib/auth/safe";
@@ -98,18 +97,22 @@ export default async function MeusPetsPage({
           ) : pets.length === 0 ? (
             <EmptyState />
           ) : (
-            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
-              {pets.map((pet, i) => (
-                <li
-                  key={pet.id}
-                  className={`flex flex-col gap-1.5 ${i < 8 ? "animate-fade-in" : ""}`}
-                  style={i < 8 ? { animationDelay: `${i * 50}ms` } : undefined}
-                >
-                  <PetCard pet={pet} />
-                  <PetOwnerActions pet={pet} />
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="flex flex-col gap-4" role="list">
+                {pets.map((pet) => (
+                  <MeusPetItem key={pet.id} pet={pet} />
+                ))}
+              </ul>
+
+              {/* Card de adicionar */}
+              <Link
+                href="/pets/novo"
+                className="mt-4 flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-warm-300 bg-transparent px-6 py-7 text-sm font-bold text-fg-muted transition-colors hover:border-brand-400 hover:bg-brand-500/5 hover:text-brand-600"
+              >
+                <Plus className="h-4 w-4" />
+                Cadastrar outro pet
+              </Link>
+            </>
           )}
         </main>
       </div>
