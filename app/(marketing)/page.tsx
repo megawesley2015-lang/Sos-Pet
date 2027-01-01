@@ -4,6 +4,7 @@ import { SearchModal } from "@/components/search/SearchModal";
 import { ArrowRight, Siren, ShieldCheck, PawPrint, MapPin } from "lucide-react";
 import { createServiceClient } from "@/lib/supabase/server";
 import FaixaParceirosServer from "@/components/FaixaParceiros.server";
+import { AlertaBairroForm } from "@/components/marketing/AlertaBairroForm";
 import "./home-mock.css";
 
 export const dynamic = "force-dynamic";
@@ -481,37 +482,17 @@ export default async function LandingPage() {
 
       {/* ── ENGAJAMENTO (fora da jornada crítica): Alerta por bairro + Instagram ── */}
       <div className="wrap">
-        {/* ── ALERTA POR BAIRRO (visual — backend em breve) ── */}
+        {/* ── ALERTA POR BAIRRO ── */}
         <section className="block">
           <div className="alert-cta">
             <div>
               <h2>Seja avisado quando sumir um pet perto de você 🔔</h2>
               <p>
-                Cadastre seu bairro e receba alerta no WhatsApp sempre que um pet for dado como perdido
+                Cadastre sua cidade e receba alerta sempre que um pet for dado como perdido
                 na sua região. Quanto mais olhos, mais reencontros.
               </p>
             </div>
-            <div className="alert-form">
-              <div className="row">
-                <select defaultValue="" aria-label="Sua cidade" disabled>
-                  <option value="">Sua cidade</option>
-                  <option>Santos</option>
-                  <option>Guarujá</option>
-                  <option>São Vicente</option>
-                </select>
-                <select defaultValue="" aria-label="Seu bairro" disabled>
-                  <option value="">Seu bairro</option>
-                  <option>Gonzaga</option>
-                  <option>Embaré</option>
-                  <option>Ponta da Praia</option>
-                </select>
-              </div>
-              <input placeholder="Seu WhatsApp — (13) 9 9999-9999" aria-label="Seu WhatsApp" disabled />
-              <button type="button" className="btn btn--neon" disabled>
-                🔔 Ativar alertas do meu bairro
-              </button>
-              <small>Em breve — estamos construindo o alerta por bairro. Sem spam, e você poderá cancelar quando quiser.</small>
-            </div>
+            <AlertaBairroForm />
           </div>
         </section>
 

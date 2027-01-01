@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 export default function LoginPage() {
   return (
     <AuthCard
+      variant="split"
       title="Entrar"
       subtitle="Acesse sua conta para gerenciar seus registros."
       footer={

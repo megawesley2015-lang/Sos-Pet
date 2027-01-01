@@ -79,6 +79,21 @@ export default async function OngPetsPage({
   const params = await searchParams;
   const { status, health, species, castrated, order = "rescue_desc" } = params;
 
+  // Contagem por status (todos os pets, sem filtro) para os badges das tabs
+  const { data: allPetsStatus } = await supabase
+    .from("shelter_pets")
+    .select("status")
+    .eq("shelter_id", shelter.id);
+
+  const statusCounts = (allPetsStatus ?? []).reduce<Record<string, number>>(
+    (acc, pet) => {
+      acc[pet.status] = (acc[pet.status] ?? 0) + 1;
+      return acc;
+    },
+    {}
+  );
+  const totalCount = (allPetsStatus ?? []).length;
+
   let query = supabase
     .from("shelter_pets")
     .select("id, name, species, breed, color, size, sex, health_status, status, rescue_date, rescue_location, photo_url, estimated_age, is_castrated")
@@ -131,6 +146,54 @@ export default async function OngPetsPage({
           <Plus className="h-4 w-4" />
           Cadastrar pet
         </Link>
+      </div>
+
+      {/* Tabs de status com contagem */}
+      <div className="flex flex-wrap gap-2">
+        {/* Tab "Todos" */}
+        <Link
+          href="/ong/pets"
+          className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+            !status
+              ? "border-[#20B2AA] bg-[#20B2AA] text-white"
+              : "border-warm-200 bg-warm-50 text-fg-muted hover:border-warm-300 hover:bg-warm-100"
+          }`}
+        >
+          Todos
+          <span
+            className={`rounded-full px-1.5 py-0.5 text-xs ${
+              !status ? "bg-white/20 text-white" : "bg-warm-100 text-fg-subtle"
+            }`}
+          >
+            {totalCount}
+          </span>
+        </Link>
+
+        {/* Tabs por status */}
+        {(["available", "fostered", "adopted", "deceased"] as ShelterPetStatus[]).map((s) => {
+          const isActive = status === s;
+          const count = statusCounts[s] ?? 0;
+          return (
+            <Link
+              key={s}
+              href={`/ong/pets?status=${s}`}
+              className={`flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                isActive
+                  ? "border-[#20B2AA] bg-[#20B2AA] text-white"
+                  : "border-warm-200 bg-warm-50 text-fg-muted hover:border-warm-300 hover:bg-warm-100"
+              }`}
+            >
+              {STATUS_LABEL[s]}
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-xs ${
+                  isActive ? "bg-white/20 text-white" : "bg-warm-100 text-fg-subtle"
+                }`}
+              >
+                {count}
+              </span>
+            </Link>
+          );
+        })}
       </div>
 
       {/* Filtros */}
