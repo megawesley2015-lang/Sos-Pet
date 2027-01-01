@@ -118,6 +118,11 @@ export default async function PrestadorDetalhePage({ params }: PageProps) {
   const isOwner = !!user && prestador.user_id === user.id;
   const myReview = user ? await getMyReview(prestador.id) : null;
 
+  const DIA_LABEL: Record<string, string> = {
+    seg: "Segunda", ter: "Terça", qua: "Quarta",
+    qui: "Quinta", sex: "Sexta", sab: "Sábado", dom: "Domingo",
+  };
+
   // JSON-LD LocalBusiness — Google rich result com avaliações.
   const jsonLd = providerJsonLd(prestador, getBaseUrl());
 
@@ -129,7 +134,7 @@ export default async function PrestadorDetalhePage({ params }: PageProps) {
       />
       <TopBar />
 
-      <main className="mx-auto max-w-4xl px-4 pb-16">
+      <main className="mx-auto max-w-5xl px-4 pb-16">
         {/* Capa */}
         <div className="relative -mx-4 h-44 overflow-hidden bg-gradient-to-br from-warm-100 to-warm-200 sm:h-56">
           {prestador.capa_url ? (
@@ -219,181 +224,204 @@ export default async function PrestadorDetalhePage({ params }: PageProps) {
           </div>
         </header>
 
-        {/* Stats + Avaliação resumo */}
-        <section className="mt-6 grid gap-3 sm:grid-cols-2">
-          <div className="flex items-center gap-3 rounded-xl border border-warm-200 bg-white p-4 shadow-warm-card">
-            <Star className="h-7 w-7 fill-brand-500 text-brand-500" />
-            <div className="flex-1">
-              <p className="font-display text-2xl font-bold text-fg">
-                {prestador.media_avaliacoes.toFixed(1)}
-                <span className="ml-1 text-sm font-normal text-fg-muted">
-                  / 5
-                </span>
-              </p>
-              <p className="text-xs text-fg-muted">
-                {prestador.total_avaliacoes}{" "}
-                {prestador.total_avaliacoes === 1
-                  ? "avaliação"
-                  : "avaliações"}
-              </p>
-            </div>
-            <StarRating
-              name="overall"
-              readOnly
-              value={prestador.media_avaliacoes}
-              size="sm"
-            />
+        {/* 2-col: coluna principal + sidebar sticky */}
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px] lg:items-start">
+
+          {/* ─── Coluna principal ─── */}
+          <div className="space-y-5">
+
+            {/* Stats */}
+            <section className="grid gap-3 sm:grid-cols-2">
+              <div className="flex items-center gap-3 rounded-xl border border-warm-200 bg-white p-4 shadow-warm-card">
+                <Star className="h-7 w-7 fill-brand-500 text-brand-500" />
+                <div className="flex-1">
+                  <p className="font-display text-2xl font-bold text-fg">
+                    {prestador.media_avaliacoes.toFixed(1)}
+                    <span className="ml-1 text-sm font-normal text-fg-muted">/ 5</span>
+                  </p>
+                  <p className="text-xs text-fg-muted">
+                    {prestador.total_avaliacoes}{" "}
+                    {prestador.total_avaliacoes === 1 ? "avaliação" : "avaliações"}
+                  </p>
+                </div>
+                <StarRating name="overall" readOnly value={prestador.media_avaliacoes} size="sm" />
+              </div>
+
+              <div className="flex items-center gap-3 rounded-xl border border-warm-200 bg-white p-4 shadow-warm-card">
+                <Eye className="h-7 w-7 text-brand-500" />
+                <div>
+                  <p className="font-display text-2xl font-bold text-fg">
+                    {(stats?.visualizacoes ?? 0).toLocaleString("pt-BR")}
+                  </p>
+                  <p className="text-xs text-fg-muted">visualizações</p>
+                </div>
+              </div>
+            </section>
+
+            {/* Badges */}
+            {(prestador.emergencia24h || prestador.delivery || prestador.agendamento_online) && (
+              <section className="flex flex-wrap gap-2">
+                {prestador.emergencia24h && <Badge icon={Zap} label="Atende 24h" color="brand" />}
+                {prestador.delivery && <Badge icon={Truck} label="Faz delivery" color="cyan" />}
+                {prestador.agendamento_online && <Badge icon={ExternalLink} label="Agendamento online" color="cyan" />}
+              </section>
+            )}
+
+            {/* Sobre */}
+            {prestador.descricao && (
+              <section className="rounded-2xl border border-warm-200 bg-white p-5 shadow-warm-card">
+                <h2 className="text-xs font-bold uppercase tracking-wide text-fg-muted">Sobre</h2>
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-fg">
+                  {prestador.descricao}
+                </p>
+              </section>
+            )}
+
+            {/* Serviços */}
+            {prestador.servicos && prestador.servicos.length > 0 && (
+              <section className="rounded-2xl border border-warm-200 bg-white p-5 shadow-warm-card">
+                <h2 className="text-xs font-bold uppercase tracking-wide text-fg-muted">Serviços</h2>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {prestador.servicos.map((s) => (
+                    <span
+                      key={s}
+                      className="inline-flex items-center rounded-full border border-warm-200 bg-warm-50 px-3 py-1 text-xs font-medium text-fg"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Horários */}
+            {prestador.horarios_disponiveis && typeof prestador.horarios_disponiveis === "object" && (
+              <section className="rounded-2xl border border-warm-200 bg-white p-5 shadow-warm-card">
+                <h2 className="text-xs font-bold uppercase tracking-wide text-fg-muted">
+                  Horários de atendimento
+                </h2>
+                <ul className="mt-3 divide-y divide-warm-100">
+                  {Object.entries(prestador.horarios_disponiveis as Record<string, string>).map(
+                    ([dia, horas]) => (
+                      <li key={dia} className="flex items-center justify-between py-2 text-sm">
+                        <span className="font-medium text-fg">{DIA_LABEL[dia] ?? dia}</span>
+                        <span className="text-fg-muted">{horas}</span>
+                      </li>
+                    )
+                  )}
+                </ul>
+              </section>
+            )}
+
+            {/* Avaliações */}
+            <section>
+              <h2 className="mb-3 font-display text-xl font-bold text-fg">Avaliações</h2>
+              <div className="mb-6 rounded-2xl border border-warm-200 bg-white p-5 shadow-warm-card">
+                <AvaliacaoForm
+                  prestadorId={prestador.id}
+                  slug={slug}
+                  isLoggedIn={!!user}
+                  myReview={myReview}
+                />
+              </div>
+              <AvaliacoesList reviews={reviews} />
+            </section>
+
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl border border-warm-200 bg-white p-4 shadow-warm-card">
-            <Eye className="h-7 w-7 text-brand-500" />
-            <div>
-              <p className="font-display text-2xl font-bold text-fg">
-                {(stats?.visualizacoes ?? 0).toLocaleString("pt-BR")}
-              </p>
-              <p className="text-xs text-fg-muted">visualizações</p>
-            </div>
-          </div>
-        </section>
+          {/* ─── Sidebar (sticky) ─── */}
+          <div className="space-y-4 lg:sticky lg:top-20">
+            <section className="rounded-2xl border border-[#20B2AA]/40 bg-[#E1F5EE] p-5 shadow-warm-card">
+              <h2 className="text-xs font-bold uppercase tracking-wide text-[#0F6E56]">
+                Entre em contato
+              </h2>
 
-        {/* Badges */}
-        <section className="mt-4 flex flex-wrap gap-2">
-          {prestador.emergencia24h && (
-            <Badge icon={Zap} label="Atende 24h" color="brand" />
-          )}
-          {prestador.delivery && (
-            <Badge icon={Truck} label="Faz delivery" color="cyan" />
-          )}
-          {prestador.agendamento_online && (
-            <Badge icon={ExternalLink} label="Agendamento online" color="cyan" />
-          )}
-        </section>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {prestador.whatsapp && prestador.agendamento_online && (
+                  <SchedulingModal
+                    prestadorId={prestador.id}
+                    phone={prestador.whatsapp}
+                    prestadorNome={prestador.nome}
+                    horarios={prestador.horarios_disponiveis as Record<string, unknown> | null}
+                    dias={prestador.dias_atendimento as Record<string, unknown> | null}
+                  />
+                )}
+                {prestador.whatsapp && !prestador.agendamento_online && (
+                  <WhatsappButton
+                    prestadorId={prestador.id}
+                    phone={prestador.whatsapp}
+                    prestadorNome={prestador.nome}
+                  />
+                )}
+                {prestador.telefone && !prestador.whatsapp && (
+                  <PhoneButton prestadorId={prestador.id} phone={prestador.telefone} />
+                )}
+                {prestador.telefone && prestador.whatsapp && (
+                  <PhoneButton prestadorId={prestador.id} phone={prestador.telefone} />
+                )}
+              </div>
 
-        {/* Sobre */}
-        {prestador.descricao && (
-          <section className="mt-6 rounded-2xl border border-warm-200 bg-white p-5 shadow-warm-card">
-            <h2 className="text-xs font-bold uppercase tracking-wide text-fg-muted">
-              Sobre
-            </h2>
-            <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-fg">
-              {prestador.descricao}
-            </p>
-          </section>
-        )}
-
-        {/* Contato — hero */}
-        <section className="mt-6 rounded-2xl border border-[#20B2AA]/40 bg-[#E1F5EE] p-5 shadow-warm-card">
-          <h2 className="text-xs font-bold uppercase tracking-wide text-[#0F6E56]">
-            Entre em contato
-          </h2>
-
-          <div className="mt-3 flex flex-wrap gap-2">
-            {prestador.whatsapp && prestador.agendamento_online && (
-              <SchedulingModal
-                prestadorId={prestador.id}
-                phone={prestador.whatsapp}
-                prestadorNome={prestador.nome}
-                horarios={prestador.horarios_disponiveis as Record<string, unknown> | null}
-                dias={prestador.dias_atendimento as Record<string, unknown> | null}
-              />
-            )}
-            {prestador.whatsapp && !prestador.agendamento_online && (
-              <WhatsappButton
-                prestadorId={prestador.id}
-                phone={prestador.whatsapp}
-                prestadorNome={prestador.nome}
-              />
-            )}
-            {prestador.telefone && !prestador.whatsapp && (
-              <PhoneButton
-                prestadorId={prestador.id}
-                phone={prestador.telefone}
-              />
-            )}
-            {prestador.telefone && prestador.whatsapp && (
-              <PhoneButton
-                prestadorId={prestador.id}
-                phone={prestador.telefone}
-              />
-            )}
-          </div>
-
-          <ul className="mt-4 space-y-2 text-sm text-fg">
-            {prestador.endereco && (
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-fg-muted" />
-                <span>{prestador.endereco}</span>
-              </li>
-            )}
-            {prestador.telefone && (
-              <li className="flex items-center gap-2">
-                <span className="text-xs text-fg-muted">Telefone:</span>
-                <span>{formatPhone(prestador.telefone)}</span>
-              </li>
-            )}
-            {prestador.whatsapp && (
-              <li className="flex items-center gap-2">
-                <span className="text-xs text-fg-muted">WhatsApp:</span>
-                <span>{formatPhone(prestador.whatsapp)}</span>
-              </li>
-            )}
-            {prestador.email && (
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-fg-muted" />
-                <a
-                  href={`mailto:${prestador.email}`}
-                  className="text-[#0F6E56] hover:text-[#0a5040] underline"
-                >
-                  {prestador.email}
-                </a>
-              </li>
-            )}
-            {prestador.instagram && (
-              <li className="flex items-center gap-2">
-                <Instagram className="h-4 w-4 text-fg-muted" />
-                <a
-                  href={`https://instagram.com/${prestador.instagram}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0F6E56] hover:text-[#0a5040] underline"
-                >
-                  @{prestador.instagram}
-                </a>
-              </li>
-            )}
-            {prestador.site && (
-              <li className="flex items-center gap-2">
-                <Globe className="h-4 w-4 text-fg-muted" />
-                <a
-                  href={prestador.site}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0F6E56] hover:text-[#0a5040] underline"
-                >
-                  {prestador.site.replace(/^https?:\/\//, "")}
-                </a>
-              </li>
-            )}
-          </ul>
-        </section>
-
-        {/* Avaliações */}
-        <section className="mt-8">
-          <h2 className="mb-3 font-display text-xl font-bold text-fg">
-            Avaliações
-          </h2>
-
-          <div className="mb-6 rounded-2xl border border-warm-200 bg-white p-5 shadow-warm-card">
-            <AvaliacaoForm
-              prestadorId={prestador.id}
-              slug={slug}
-              isLoggedIn={!!user}
-              myReview={myReview}
-            />
+              <ul className="mt-4 space-y-2 text-sm text-fg">
+                {prestador.endereco && (
+                  <li className="flex items-start gap-2">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-fg-muted" />
+                    <span>{prestador.endereco}</span>
+                  </li>
+                )}
+                {prestador.telefone && (
+                  <li className="flex items-center gap-2">
+                    <span className="text-xs text-fg-muted">Telefone:</span>
+                    <span>{formatPhone(prestador.telefone)}</span>
+                  </li>
+                )}
+                {prestador.whatsapp && (
+                  <li className="flex items-center gap-2">
+                    <span className="text-xs text-fg-muted">WhatsApp:</span>
+                    <span>{formatPhone(prestador.whatsapp)}</span>
+                  </li>
+                )}
+                {prestador.email && (
+                  <li className="flex items-center gap-2">
+                    <Mail className="h-4 w-4 text-fg-muted" />
+                    <a
+                      href={`mailto:${prestador.email}`}
+                      className="text-[#0F6E56] hover:text-[#0a5040] underline"
+                    >
+                      {prestador.email}
+                    </a>
+                  </li>
+                )}
+                {prestador.instagram && (
+                  <li className="flex items-center gap-2">
+                    <Instagram className="h-4 w-4 text-fg-muted" />
+                    <a
+                      href={`https://instagram.com/${prestador.instagram}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0F6E56] hover:text-[#0a5040] underline"
+                    >
+                      @{prestador.instagram}
+                    </a>
+                  </li>
+                )}
+                {prestador.site && (
+                  <li className="flex items-center gap-2">
+                    <Globe className="h-4 w-4 text-fg-muted" />
+                    <a
+                      href={prestador.site}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0F6E56] hover:text-[#0a5040] underline"
+                    >
+                      {prestador.site.replace(/^https?:\/\//, "")}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </section>
           </div>
 
-          <AvaliacoesList reviews={reviews} />
-        </section>
+        </div>
       </main>
     </div>
   );

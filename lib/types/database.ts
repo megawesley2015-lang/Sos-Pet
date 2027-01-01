@@ -1812,9 +1812,10 @@ export type ProfileInsert = Database['public']['Tables']['profiles']['Insert']
 export type ProfileUpdate = Database['public']['Tables']['profiles']['Update']
 
 // ── Prestadores ───────────────────────────────────────────────────────────────
-// Extendido com colunas legadas ainda pendentes de migration
+// Extendido com colunas adicionadas via migration add_prestadores_servicos_horarios
 export type PrestadorRow = Database['public']['Tables']['prestadores']['Row'] & {
-  horarios_disponiveis?: string | null
+  servicos?: string[] | null
+  horarios_disponiveis?: Json | null
   dias_atendimento?: string[] | null
 }
 export type PrestadorInsert = Database['public']['Tables']['prestadores']['Insert']

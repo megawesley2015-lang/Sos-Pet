@@ -59,19 +59,13 @@
 - **Commit:** `d49217d`
 - **Feito:** grid 2-col já existia, melhorado para `lg:grid-cols-2 lg:gap-10 items-start`. Galeria: `shadow-warm-card` + thumbnails decorativos. Info: parcelas, QR code badge (teal, só plaquinha), features list expandida, breadcrumb melhorado.
 
-### H 🔴 `/prestadores/[slug]` — sidebar 2-col + schema (decisão pendente)
-- **Análise (d49217d):** Layout 2-col sticky pode ser feito **só CSS/JSX** sem migration.
-- **Schema faltando:**
-  - `servicos TEXT[]` — campo de lista de serviços textuais (não existe)
-  - `horarios_disponiveis JSONB` — planejado no tipo TS mas migration não executada
-  - `dias_atendimento TEXT[]` — mesmo caso
-- **Migration SQL necessária:**
-  ```sql
-  ALTER TABLE prestadores ADD COLUMN IF NOT EXISTS servicos TEXT[] DEFAULT '{}';
-  ALTER TABLE prestadores ADD COLUMN IF NOT EXISTS horarios_disponiveis JSONB DEFAULT NULL;
-  ALTER TABLE prestadores ADD COLUMN IF NOT EXISTS dias_atendimento TEXT[] DEFAULT NULL;
-  ```
-- **Ação:** aprovar migration → agente `sql` executa → agente `dev` implementa o layout 2-col.
+### H ✅ `/prestadores/[slug]` — sidebar 2-col sticky + Serviços + Horários (2027-01-01)
+- **Migration aplicada:** `servicos TEXT[]`, `horarios_disponiveis JSONB`, `dias_atendimento TEXT[]` adicionados via Supabase MCP.
+- **Tipos atualizados:** `PrestadorRow` em `lib/types/database.ts` — `servicos?: string[] | null`, `horarios_disponiveis?: Json | null`.
+- **Layout:** `max-w-4xl → max-w-5xl`, grid `lg:grid-cols-[1fr_300px] lg:items-start`. Contato migrado para sidebar sticky (`lg:sticky lg:top-20`).
+- **Seção Serviços:** chips `bg-warm-50 border-warm-200` com cada item de `prestador.servicos[]`.
+- **Seção Horários:** tabela `divide-y divide-warm-100` com `DIA_LABEL` mapeando `seg/ter/...` → "Segunda/Terça/...".
+- **Mantido:** toda lógica de contato (WhatsApp/Phone/SchedulingModal), badges, avaliações, JSON-LD, isOwner.
 
 ### I 🔴 `/pets/[id]` — campo recompensa (decisão pendente)
 - **Análise (d49217d):** campo `recompensa` **não existe** na tabela `pets` nem na view `pets_public`.
