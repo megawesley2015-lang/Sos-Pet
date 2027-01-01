@@ -38,3 +38,47 @@
 ### 3.2 ✅ `/perfil/configuracoes` — dark tokens cleanup (2026-12-31)
 - **Commit:** `13741c1` — dark tokens → warm equivalents.
 - **Feito:** warning box `yellow-500/30 → yellow-200/50/700`, city row container `ink-700/40 border-white/10 → warm-200/50`, WhatsApp on/off `green-500/20 text-green-400 → green-50 text-green-700`, Email on/off `blue-500/20 text-blue-400 → blue-50 text-blue-700`, inactive `bg-ink-600 → bg-warm-100 hover:warm-200`.
+
+## Bloco 4 — Mockup Loop 2 (workflow 5-agentes, 2026-12-31)
+
+### C+D ✅ Login + Registro — split 2-col (2026-12-31)
+- **Commit:** `d49217d`
+- **Feito:** `AuthCard.tsx` ganha `variant?: "centered"|"split"` (padrão unchanged). `variant="split"` renderiza grid 2-col: lado esquerdo=form, lado direito=`BrandPanel` (gradiente brand + teal glow + 3 stats "números ilustrativos"). Login passa `variant="split"`. Registro já tinha `RegistroShell` com painel teal — não tocado.
+- **Mobile:** painel escondido (`hidden lg:block`) — form sempre visível.
+
+### E ✅ Home — Alerta por Bairro funcional (2026-12-31)
+- **Commit:** `d49217d`
+- **Feito:** `AlertaBairroForm.tsx` (Client) com email + select 9 cidades da Baixada Santista. Server Action `cadastrarAlertaBairro` com graceful fallback se tabela `alertas_bairro` não existir no banco (retorna sucesso silencioso). `TODO` SQL comentado na action.
+- **Pendente (schema):** aplicar migration no Supabase para persistir as inscrições reais — ver TODO no `actions.ts`.
+
+### F ✅ ONG pets — tabs por status com count (2026-12-31)
+- **Commit:** `d49217d`
+- **Feito:** tabs acima do FilterBar (Todos + Disponível/Lar temp./Adotado/Falecido com count badge). Query secundária em paralelo para contar por status. FilterBar mantido intacto como filtro secundário.
+
+### G ✅ Loja `/loja/[id]` — 2-col melhorado (2026-12-31)
+- **Commit:** `d49217d`
+- **Feito:** grid 2-col já existia, melhorado para `lg:grid-cols-2 lg:gap-10 items-start`. Galeria: `shadow-warm-card` + thumbnails decorativos. Info: parcelas, QR code badge (teal, só plaquinha), features list expandida, breadcrumb melhorado.
+
+### H 🔴 `/prestadores/[slug]` — sidebar 2-col + schema (decisão pendente)
+- **Análise (d49217d):** Layout 2-col sticky pode ser feito **só CSS/JSX** sem migration.
+- **Schema faltando:**
+  - `servicos TEXT[]` — campo de lista de serviços textuais (não existe)
+  - `horarios_disponiveis JSONB` — planejado no tipo TS mas migration não executada
+  - `dias_atendimento TEXT[]` — mesmo caso
+- **Migration SQL necessária:**
+  ```sql
+  ALTER TABLE prestadores ADD COLUMN IF NOT EXISTS servicos TEXT[] DEFAULT '{}';
+  ALTER TABLE prestadores ADD COLUMN IF NOT EXISTS horarios_disponiveis JSONB DEFAULT NULL;
+  ALTER TABLE prestadores ADD COLUMN IF NOT EXISTS dias_atendimento TEXT[] DEFAULT NULL;
+  ```
+- **Ação:** aprovar migration → agente `sql` executa → agente `dev` implementa o layout 2-col.
+
+### I 🔴 `/pets/[id]` — campo recompensa (decisão pendente)
+- **Análise (d49217d):** campo `recompensa` **não existe** na tabela `pets` nem na view `pets_public`.
+- **Migration SQL necessária:**
+  ```sql
+  ALTER TABLE pets ADD COLUMN IF NOT EXISTS recompensa TEXT DEFAULT NULL;
+  -- Recriar view pets_public incluindo recompensa (ver análise completa)
+  ```
+- **Impacto:** 4–6 arquivos (database.ts, pets/[id]/page.tsx, form de cadastro/edição, api routes Zod schema, services/pets.ts).
+- **Ação:** aprovar migration → agente `sql` executa + regenera tipos → agente `dev` implementa UI.
