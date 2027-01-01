@@ -1,16 +1,6 @@
 "use server";
 
-import { createServiceClient } from "@/lib/supabase/server";
-
-// TODO: criar tabela alertas_bairro no Supabase:
-//   CREATE TABLE IF NOT EXISTS alertas_bairro (
-//     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-//     email TEXT NOT NULL,
-//     cidade TEXT NOT NULL,
-//     created_at TIMESTAMPTZ DEFAULT NOW()
-//   );
-//   ALTER TABLE alertas_bairro ENABLE ROW LEVEL SECURITY;
-//   CREATE POLICY "insert_public" ON alertas_bairro FOR INSERT TO public WITH CHECK (true);
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export type AlertaBairroState =
   | { status: "idle" }
@@ -31,25 +21,14 @@ export async function cadastrarAlertaBairro(
     return { status: "error", message: "Selecione sua cidade." };
   }
 
-  try {
-    const supabase = createServiceClient();
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const client = supabase as any;
-    const { error } = await client
-      .from("alertas_bairro")
-      .insert({ email, cidade });
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase
+    .from("alertas_bairro" as never)
+    .insert({ email, cidade } as never);
 
-    if (error) {
-      // Tabela ainda não existe ou outro erro de banco — aceitar silenciosamente
-      // para não bloquear o usuário. Dados serão coletados quando a tabela existir.
-      console.warn("[alertas_bairro] insert falhou (tabela pode não existir):", error.message);
-    }
-
-    // Sempre retorna sucesso para o usuário — lista de espera registrada
-    return { status: "success" };
-  } catch (err) {
-    console.warn("[alertas_bairro] erro inesperado:", err);
-    // Silencia o erro de infra — UI fica responsiva
-    return { status: "success" };
+  if (error) {
+    return { status: "error", message: "Erro ao salvar. Tente novamente." };
   }
+
+  return { status: "success" };
 }
