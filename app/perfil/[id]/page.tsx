@@ -287,9 +287,11 @@ function ProfilePetCard({ pet }: { pet: PetRow }) {
             {pet.neighborhood}, {pet.city}
           </span>
         </div>
-        <p className="mt-0.5 text-[10px] text-fg-subtle">
-          {formatRelativeDate(pet.event_date ?? "")}
-        </p>
+        {pet.event_date && (
+          <p className="mt-0.5 text-[10px] text-fg-subtle">
+            {formatRelativeDate(pet.event_date)}
+          </p>
+        )}
       </div>
     </Link>
   );
