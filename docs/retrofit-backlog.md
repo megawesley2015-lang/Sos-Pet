@@ -20,6 +20,9 @@
 ### O ✅ `/perfil/[id]` — cover photo + abas (2027-01-01)
 - **Feito:** banner gradient brand (#FF851B → #c96205) 150px + overlay teal radial. Avatar 88px sobrepondo a capa com `-mt-11`, borda branca 3px. Abas URL-based (`?tab=pets|avistamentos|configuracoes`) — underline laranja no ativo. Aba "Configurações" só aparece para o dono. "Avistamentos" mostra empty state "Em breve". Stats chips preservados. Contatos nunca expostos — apenas nome/espécie/bairro/cidade. `select("*")` corrigido para colunas explícitas.
 - **Schema fix:** removido `recompensa` do select em `pets_public` (coluna não refletida nos tipos TypeScript gerados).
+### U ✅ `/achados-e-perdidos/novo` — gray cleanup (2027-01-01)
+- **Feito:** `text-gray-800/700/500/400` → `text-fg`, `text-fg-muted`, `text-fg-subtle`. `border-gray-200` → `border-warm-200`. Só CSS, nenhuma lógica tocada.
+
 ### P 🟡 `/plaquinha` — visual animado (pendente)
 ### Q 🟡 `/dashboard-prestador` — contatos recentes + progresso perfil (pendente)
 ### R 🟡 `/registro` — seletor de papel (decisão de UX)

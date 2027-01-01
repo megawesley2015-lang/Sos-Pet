@@ -94,20 +94,21 @@ export async function checkRateLimit(
   key:    string,
   config: RateLimitConfig
 ): Promise<RateLimitResult> {
-  if (!isUpstashConfigured && process.env.NODE_ENV === 'production') {
-    throw new Error(
-      'Rate limiter Redis não configurado. ' +
-      'Defina UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN na Vercel.'
-    )
-  }
   if (isUpstashConfigured) {
-    const limiter = getUpstashLimiter(config)
-    const result  = await limiter.limit(key)
-    return {
-      allowed:   result.success,
-      remaining: result.remaining,
-      resetAt:   result.reset,
+    try {
+      const limiter = getUpstashLimiter(config)
+      const result  = await limiter.limit(key)
+      return {
+        allowed:   result.success,
+        remaining: result.remaining,
+        resetAt:   result.reset,
+      }
+    } catch (err) {
+      console.error('[rate-limit] Upstash falhou, usando in-memory:', err)
+      // fallthrough para in-memory
     }
+  } else if (process.env.NODE_ENV === 'production') {
+    console.warn('[rate-limit] Upstash não configurado em produção, usando in-memory')
   }
   return checkInMemory(key, config)
 }

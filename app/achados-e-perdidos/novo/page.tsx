@@ -65,8 +65,8 @@ export default function NovoPetPage() {
   return (
     <main className="max-w-2xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">🐾 Registrar Pet</h1>
-        <p className="text-gray-500 text-sm mt-1">
+        <h1 className="text-2xl font-bold text-fg">🐾 Registrar Pet</h1>
+        <p className="text-fg-muted text-sm mt-1">
           Preencha as informações do pet perdido ou encontrado.
         </p>
       </div>
@@ -75,7 +75,7 @@ export default function NovoPetPage() {
 
         {/* Tipo de registro */}
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+          <label className="block text-sm font-semibold text-fg mb-1.5">
             Tipo de registro *
           </label>
           <div className="flex gap-4">
@@ -89,7 +89,7 @@ export default function NovoPetPage() {
                   className="accent-[#20B2AA]"
                   required
                 />
-                <span className="capitalize font-medium text-gray-700">{tipo}</span>
+                <span className="capitalize font-medium text-fg">{tipo}</span>
               </label>
             ))}
           </div>
@@ -208,7 +208,7 @@ export default function NovoPetPage() {
 
         {/* Foto */}
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+          <label className="block text-sm font-semibold text-fg mb-1.5">
             Foto do pet
           </label>
           <input
@@ -216,7 +216,7 @@ export default function NovoPetPage() {
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={handleFotoChange}
-            className="block w-full text-sm text-gray-500
+            className="block w-full text-sm text-fg-muted
                        file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0
                        file:text-sm file:font-semibold file:bg-[#20B2AA]/10
                        file:text-[#20B2AA] hover:file:bg-[#20B2AA]/20 cursor-pointer"
@@ -230,7 +230,7 @@ export default function NovoPetPage() {
           {fotoUrl && !uploading && (
             <p className="text-xs text-green-600 mt-1">✅ Foto enviada com sucesso</p>
           )}
-          <p className="text-xs text-gray-400 mt-1">JPEG, PNG ou WebP · Máx. 5MB</p>
+          <p className="text-xs text-fg-subtle mt-1">JPEG, PNG ou WebP · Máx. 5MB</p>
         </div>
 
         {/* Contato */}
@@ -243,7 +243,7 @@ export default function NovoPetPage() {
             maxLength={20}
             className={inputClass(!!err('contato'))}
           />
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-fg-subtle mt-1">
             Exibido apenas na página de detalhes do pet.
           </p>
         </Field>
@@ -284,7 +284,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="block text-sm font-semibold text-gray-700 mb-1.5">{label}</label>
+      <label className="block text-sm font-semibold text-fg mb-1.5">{label}</label>
       {children}
       {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
     </div>
@@ -297,6 +297,6 @@ function inputClass(hasError: boolean) {
     'focus:outline-none focus:ring-2 transition-colors duration-200',
     hasError
       ? 'border-red-400 focus:border-red-400 focus:ring-red-200'
-      : 'border-gray-200 focus:border-[#20B2AA] focus:ring-[#20B2AA]/20',
+      : 'border-warm-200 focus:border-[#20B2AA] focus:ring-[#20B2AA]/20',
   ].join(' ')
 }
