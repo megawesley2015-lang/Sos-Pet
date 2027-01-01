@@ -1,16 +1,18 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PawPrint, CheckCircle2, MapPin } from "lucide-react";
+import { PawPrint, CheckCircle2, MapPin, Pencil } from "lucide-react";
 import { createSupabaseServerClient, createServiceClient } from "@/lib/supabase/server";
 import { TopBar } from "@/components/layout/TopBar";
 import { SOSBadge } from "@/components/ui/SOSBadge";
 import { formatRelativeDate, SPECIES_LABEL } from "@/lib/utils/format";
+import type { ReactNode } from "react";
 import type { PetRow, ProfileRow, PetKind } from "@/lib/types/database";
 
 interface PageProps {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ tab?: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -31,41 +33,41 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function PerfilPage({ params }: PageProps) {
-  const { id } = await params;
+export default async function PerfilPage({ params, searchParams }: PageProps) {
+  const [{ id }, { tab = "pets" }] = await Promise.all([params, searchParams]);
 
-  // Busca paralela: profile (public) + pets ativos + count de resolvidos
   const supabase = await createSupabaseServerClient();
   const service = createServiceClient();
 
-  const [profileRes, petsRes, resolvedRes] = await Promise.all([
+  const [profileRes, petsRes, resolvedRes, authRes] = await Promise.all([
     supabase
       .from("profiles")
       .select("id, full_name, avatar_url, created_at")
       .eq("id", id)
       .maybeSingle(),
 
-    // pets_public já filtra status=active e expõe owner_id
     supabase
       .from("pets_public")
-      .select("*")
+      .select("id, owner_id, kind, status, name, species, breed, color, size, sex, age_approx, description, behavior, neighborhood, city, state, event_date, photo_url, created_at, updated_at, latitude, longitude")
       .eq("owner_id", id)
       .order("created_at", { ascending: false })
       .limit(48),
 
-    // Service role para contar resolvidos (pets não visíveis anonimamente)
     service
       .from("pets")
       .select("id", { count: "exact", head: true })
       .eq("owner_id", id)
       .eq("status", "resolved"),
+
+    supabase.auth.getUser(),
   ]);
 
   if (!profileRes.data) notFound();
 
   const profile = profileRes.data as Pick<ProfileRow, "id" | "full_name" | "avatar_url" | "created_at">;
-  const pets = (petsRes.data ?? []) as PetRow[];
+  const pets = (petsRes.data ?? []) as unknown as PetRow[];
   const resolvedCount = resolvedRes.count ?? 0;
+  const isOwner = authRes.data.user?.id === id;
 
   const displayName = profile.full_name ?? "Tutor anônimo";
   const initials = displayName
@@ -79,83 +81,139 @@ export default async function PerfilPage({ params }: PageProps) {
     year: "numeric",
   });
 
-  const lostCount = pets.filter((p) => p.kind === "lost").length;
-  const foundCount = pets.filter((p) => p.kind === "found").length;
+  const lostCount     = pets.filter((p) => p.kind === "lost").length;
+  const foundCount    = pets.filter((p) => p.kind === "found").length;
+
+  const TABS = [
+    { key: "pets",          label: "Meus pets" },
+    { key: "avistamentos",  label: "Avistamentos" },
+    ...(isOwner ? [{ key: "configuracoes", label: "Configurações" }] : []),
+  ];
 
   return (
     <div className="min-h-screen bg-bg bg-radial-brand" data-theme="light">
       <TopBar />
-      <main className="mx-auto max-w-4xl px-4 pb-16 pt-8">
+      <main className="mx-auto max-w-4xl px-4 pb-16 pt-6">
 
-        {/* Header do perfil */}
-        <div className="mb-8 flex flex-col items-center gap-5 sm:flex-row sm:items-start sm:gap-8">
-          {/* Avatar */}
-          <div className="relative shrink-0">
-            {profile.avatar_url ? (
-              <div className="h-24 w-24 overflow-hidden rounded-full border-2 border-brand-200 shadow-warm-hover">
+        {/* ── Capa gradient ── */}
+        <div className="relative h-[150px] overflow-hidden rounded-2xl shadow-warm-card" style={{
+          background: "linear-gradient(135deg, #FF851B, #c96205)",
+        }}>
+          {/* Teal radial overlay */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "radial-gradient(ellipse 50% 70% at 85% 20%, rgba(32,178,170,0.4), transparent 60%)" }}
+          />
+        </div>
+
+        {/* ── Cabeçalho: avatar + nome + botão editar ── */}
+        <div className="relative z-10 -mt-11 flex flex-wrap items-end justify-between gap-3 px-2">
+          <div className="flex flex-wrap items-end gap-4">
+            {/* Avatar sobreposto à capa */}
+            <div className="h-[88px] w-[88px] shrink-0 overflow-hidden rounded-full border-[3px] border-white bg-warm-50 shadow-warm-card">
+              {profile.avatar_url ? (
                 <Image
                   src={profile.avatar_url}
                   alt={displayName}
-                  width={96}
-                  height={96}
+                  width={88}
+                  height={88}
                   className="h-full w-full object-cover"
                 />
-              </div>
-            ) : (
-              <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-brand-200 bg-brand-50 text-2xl font-bold text-brand-600 shadow-warm-card">
-                {initials || <PawPrint className="h-10 w-10 text-brand-500" />}
-              </div>
-            )}
-          </div>
-
-          {/* Info */}
-          <div className="text-center sm:text-left">
-            <h1 className="font-display text-3xl font-black text-fg">
-              {displayName}
-            </h1>
-            <p className="mt-1 text-sm text-fg-muted">
-              Membro desde {memberSince}
-            </p>
-
-            {/* Stats */}
-            <div className="mt-4 flex flex-wrap justify-center gap-4 sm:justify-start">
-              <Stat value={lostCount} label="perdidos" color="text-brand-600" />
-              <Stat value={foundCount} label="encontrados" color="text-brand-500" />
-              {resolvedCount > 0 && (
-                <Stat
-                  value={resolvedCount}
-                  label="reencontrados"
-                  color="text-green-600"
-                  icon={<CheckCircle2 className="h-3.5 w-3.5" />}
-                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-brand-50 text-2xl font-bold text-brand-600">
+                  {initials || <PawPrint className="h-9 w-9 text-brand-500" />}
+                </div>
               )}
             </div>
+
+            {/* Nome + meta */}
+            <div className="pb-1.5">
+              <h1 className="font-display text-2xl font-black text-fg">{displayName}</h1>
+              <p className="mt-0.5 text-sm text-fg-muted">Membro desde {memberSince}</p>
+            </div>
           </div>
+
+          {/* Botão editar (só dono) */}
+          {isOwner && (
+            <Link
+              href="/perfil/configuracoes"
+              className="mb-1.5 flex items-center gap-1.5 rounded-full border border-warm-200 bg-white px-4 py-2 text-xs font-semibold text-fg-muted shadow-warm-card transition hover:bg-warm-50"
+            >
+              <Pencil className="h-3.5 w-3.5" />
+              Editar perfil
+            </Link>
+          )}
         </div>
 
-        {/* Pets ativos */}
-        {pets.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-warm-200 bg-warm-50 p-12 text-center shadow-warm-card">
-            <PawPrint className="mx-auto mb-3 h-10 w-10 text-brand-500/30" />
-            <p className="text-sm text-fg-muted">
-              Este tutor não tem registros ativos no momento.
-            </p>
-          </div>
-        ) : (
-          <>
-            <h2 className="mb-4 font-display text-lg font-bold text-fg">
-              Registros ativos
-              <span className="ml-2 text-sm font-normal text-fg-muted">
-                ({pets.length})
-              </span>
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {pets.map((pet) => (
-                <ProfilePetCard key={pet.id} pet={pet} />
-              ))}
+        {/* ── Stats ── */}
+        <div className="mt-5 flex flex-wrap gap-3 px-2">
+          <Stat value={lostCount}     label="perdidos"     color="text-brand-600" />
+          <Stat value={foundCount}    label="encontrados"  color="text-brand-500" />
+          {resolvedCount > 0 && (
+            <Stat
+              value={resolvedCount}
+              label="reencontrados"
+              color="text-green-600"
+              icon={<CheckCircle2 className="h-3.5 w-3.5" />}
+            />
+          )}
+        </div>
+
+        {/* ── Abas ── */}
+        <nav className="mt-6 flex border-b border-warm-200" aria-label="Seções do perfil">
+          {TABS.map((t) => {
+            const isActive = tab === t.key;
+            const href = t.key === "configuracoes"
+              ? "/perfil/configuracoes"
+              : `/perfil/${id}?tab=${t.key}`;
+            return (
+              <Link
+                key={t.key}
+                href={href}
+                className={`px-4 py-3 text-sm font-semibold transition-colors border-b-2 ${
+                  isActive
+                    ? "border-brand-500 text-brand-600"
+                    : "border-transparent text-fg-muted hover:text-fg"
+                }`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {t.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* ── Conteúdo da aba ── */}
+        <div className="mt-6">
+          {tab === "pets" && (
+            pets.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-warm-200 bg-warm-50 p-12 text-center shadow-warm-card">
+                <PawPrint className="mx-auto mb-3 h-10 w-10 text-brand-500/30" />
+                <p className="text-sm text-fg-muted">
+                  Este tutor não tem registros ativos no momento.
+                </p>
+              </div>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {pets.map((pet) => (
+                  <ProfilePetCard key={pet.id} pet={pet} />
+                ))}
+              </div>
+            )
+          )}
+
+          {tab === "avistamentos" && (
+            <div className="rounded-2xl border border-dashed border-warm-200 bg-warm-50 p-12 text-center shadow-warm-card">
+              <p className="text-2xl">📍</p>
+              <p className="mt-3 text-sm font-semibold text-fg-muted">
+                Avistamentos em breve
+              </p>
+              <p className="mt-1 text-xs text-fg-subtle">
+                Esta seção mostrará os avistamentos registrados por este tutor.
+              </p>
             </div>
-          </>
-        )}
+          )}
+        </div>
 
         {/* Disclaimer de contato */}
         <p className="mt-10 text-center text-xs text-fg-subtle">
@@ -177,7 +235,7 @@ function Stat({
   value: number;
   label: string;
   color: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
 }) {
   return (
     <div className="flex items-center gap-1.5 rounded-full border border-warm-200 bg-warm-100 px-3 py-1.5">
@@ -192,7 +250,7 @@ function ProfilePetCard({ pet }: { pet: PetRow }) {
   return (
     <Link
       href={`/pets/${pet.id}`}
-      className="group overflow-hidden rounded-xl border border-warm-200 bg-white transition-all hover:border-brand-500/40 shadow-warm-card hover:shadow-warm-hover"
+      className="group overflow-hidden rounded-xl border border-warm-200 bg-white shadow-warm-card transition-all hover:border-brand-500/40 hover:shadow-warm-hover"
     >
       {/* Imagem */}
       <div className="relative h-36 bg-gradient-to-br from-ink-600 to-ink-900">
@@ -230,7 +288,7 @@ function ProfilePetCard({ pet }: { pet: PetRow }) {
           </span>
         </div>
         <p className="mt-0.5 text-[10px] text-fg-subtle">
-          {formatRelativeDate(pet.event_date ?? '')}
+          {formatRelativeDate(pet.event_date ?? "")}
         </p>
       </div>
     </Link>

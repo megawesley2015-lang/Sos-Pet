@@ -14,8 +14,12 @@
 - **Feito:** `DicasTabs.tsx` (client component) com estado de aba ativo, 6 passos para "Perdi meu pet", 5 passos para "Encontrei um pet", CTA que muda cor e destino por aba (laranja → teal), acessibilidade `role="tab"`.
 - **Mantido:** FAQ estático no server component, JSON-LD FAQPage, metadata SEO.
 
-### N 🟡 `/meus-pets` — lista horizontal (pendente)
-### O 🟡 `/perfil/[id]` — cover photo + abas (pendente)
+### N ✅ `/meus-pets` — lista horizontal (2027-01-01)
+- **Feito:** `MeusPetItem.tsx` (client component) com avatar 84px, gradiente warm para fallback, badge de status (ativo/reencontrado), ações inline via `PetOwnerActions variant="inline"`. Grid → lista vertical. Card dashed "Cadastrar outro pet" ao final.
+
+### O ✅ `/perfil/[id]` — cover photo + abas (2027-01-01)
+- **Feito:** banner gradient brand (#FF851B → #c96205) 150px + overlay teal radial. Avatar 88px sobrepondo a capa com `-mt-11`, borda branca 3px. Abas URL-based (`?tab=pets|avistamentos|configuracoes`) — underline laranja no ativo. Aba "Configurações" só aparece para o dono. "Avistamentos" mostra empty state "Em breve". Stats chips preservados. Contatos nunca expostos — apenas nome/espécie/bairro/cidade. `select("*")` corrigido para colunas explícitas.
+- **Schema fix:** removido `recompensa` do select em `pets_public` (coluna não refletida nos tipos TypeScript gerados).
 ### P 🟡 `/plaquinha` — visual animado (pendente)
 ### Q 🟡 `/dashboard-prestador` — contatos recentes + progresso perfil (pendente)
 ### R 🟡 `/registro` — seletor de papel (decisão de UX)
