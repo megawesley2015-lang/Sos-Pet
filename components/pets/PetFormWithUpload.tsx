@@ -156,6 +156,18 @@ export function PetForm() {
         <input type="date" className={inputCls} max={new Date().toISOString().split('T')[0]} {...register('event_date')} />
       </Field>
 
+      {/* Recompensa — só para pets perdidos */}
+      {kind === 'lost' && (
+        <Field label="Recompensa (opcional)" error={errors.recompensa?.message}>
+          <input
+            type="text"
+            placeholder="Ex: R$ 200,00 — quem encontrar"
+            className={inputCls}
+            {...register('recompensa')}
+          />
+        </Field>
+      )}
+
       {/* Bloco de contato */}
       <div className="rounded-xl border border-warm-200 bg-warm-50 p-4 flex flex-col gap-4">
         <div>

@@ -67,12 +67,10 @@
 - **Seção Horários:** tabela `divide-y divide-warm-100` com `DIA_LABEL` mapeando `seg/ter/...` → "Segunda/Terça/...".
 - **Mantido:** toda lógica de contato (WhatsApp/Phone/SchedulingModal), badges, avaliações, JSON-LD, isOwner.
 
-### I 🔴 `/pets/[id]` — campo recompensa (decisão pendente)
-- **Análise (d49217d):** campo `recompensa` **não existe** na tabela `pets` nem na view `pets_public`.
-- **Migration SQL necessária:**
-  ```sql
-  ALTER TABLE pets ADD COLUMN IF NOT EXISTS recompensa TEXT DEFAULT NULL;
-  -- Recriar view pets_public incluindo recompensa (ver análise completa)
-  ```
-- **Impacto:** 4–6 arquivos (database.ts, pets/[id]/page.tsx, form de cadastro/edição, api routes Zod schema, services/pets.ts).
-- **Ação:** aprovar migration → agente `sql` executa + regenera tipos → agente `dev` implementa UI.
+### I ✅ `/pets/[id]` — campo recompensa (2027-01-01)
+- **Migration aplicada:** `ALTER TABLE pets ADD COLUMN recompensa TEXT DEFAULT NULL` + `pets_public` view recriada incluindo `recompensa`.
+- **Tipos atualizados:** `database.ts` — `recompensa: string | null` adicionado em Row, Insert e Update do table `pets`.
+- **Schemas Zod:** `lib/schemas/pet.ts` + `lib/validation/pet.ts` — campo `recompensa` opcional, max 120 chars.
+- **Service:** `getPetById` selects atualizados (tabela direta + pets_public via anon path).
+- **Formulário:** `PetFormWithUpload.tsx` — campo "Recompensa (opcional)" só aparece quando `kind === 'lost'`.
+- **Detalhe `/pets/[id]`:** badge 🏆 teal exibe `pet.recompensa` no bloco de contato (só pet perdido + recompensa preenchida).

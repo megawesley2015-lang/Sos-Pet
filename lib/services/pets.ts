@@ -48,7 +48,7 @@ export async function listPets(filters: PetFilters = {}): Promise<{
   if (filters.ownerId) {
     let q = supabase
       .from("pets")
-      .select("id, created_at, updated_at, owner_id, kind, name, species, breed, color, size, sex, age_approx, description, behavior, neighborhood, city, state, event_date, photo_url, contact_name, contact_phone, contact_whatsapp, status, latitude, longitude")
+      .select("id, created_at, updated_at, owner_id, kind, name, species, breed, color, size, sex, age_approx, description, behavior, neighborhood, city, state, event_date, photo_url, contact_name, contact_phone, contact_whatsapp, status, latitude, longitude, recompensa")
       .order("created_at", { ascending: false })
       .limit(filters.limit ?? 48)
       .eq("owner_id", filters.ownerId);
@@ -110,14 +110,14 @@ export const getPetById = cache(async (id: string): Promise<PetRow | null> => {
   // Caminho rápido: owner/admin acessa tabela direto
   const { data: ownerRow } = await supabase
     .from("pets")
-    .select("id, created_at, updated_at, owner_id, kind, name, species, breed, color, size, sex, age_approx, description, behavior, neighborhood, city, state, event_date, photo_url, contact_name, contact_phone, contact_whatsapp, status, latitude, longitude")
+    .select("id, created_at, updated_at, owner_id, kind, name, species, breed, color, size, sex, age_approx, description, behavior, neighborhood, city, state, event_date, photo_url, contact_name, contact_phone, contact_whatsapp, status, latitude, longitude, recompensa")
     .eq("id", id)
     .maybeSingle();
   if (ownerRow) return ownerRow as PetRow;
 
   // Anônimo: monta a partir da view pública + RPC de contato
   const [pubRes, contactRes] = await Promise.all([
-    supabase.from("pets_public").select("id, created_at, updated_at, owner_id, kind, name, species, breed, color, size, sex, age_approx, description, behavior, neighborhood, city, state, event_date, photo_url, status, latitude, longitude").eq("id", id).maybeSingle(),
+    supabase.from("pets_public").select("id, created_at, updated_at, owner_id, kind, name, species, breed, color, size, sex, age_approx, description, behavior, neighborhood, city, state, event_date, photo_url, status, latitude, longitude, recompensa").eq("id", id).maybeSingle(),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (supabase as any)
       .rpc("get_pet_contact", { pet_id: id })
@@ -171,7 +171,7 @@ export async function getPetForOwner(
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from("pets")
-    .select("id, created_at, updated_at, owner_id, kind, name, species, breed, color, size, sex, age_approx, description, behavior, neighborhood, city, state, event_date, photo_url, contact_name, contact_phone, contact_whatsapp, status, latitude, longitude")
+    .select("id, created_at, updated_at, owner_id, kind, name, species, breed, color, size, sex, age_approx, description, behavior, neighborhood, city, state, event_date, photo_url, contact_name, contact_phone, contact_whatsapp, status, latitude, longitude, recompensa")
     .eq("id", id)
     .eq("owner_id", userId)
     .maybeSingle();

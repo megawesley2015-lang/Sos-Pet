@@ -109,6 +109,12 @@ const petSchemaBase = z.object({
 
   contact_whatsapp: z.boolean().default(false),
 
+  recompensa: z
+    .string()
+    .max(120, 'Máximo 120 caracteres')
+    .optional()
+    .or(z.literal('')),
+
   // Coordenadas GPS — opcionais, capturadas pelo browser
   // z.preprocess trata string vazia (FormData) e undefined (JSON sem o campo)
   latitude: z.preprocess(

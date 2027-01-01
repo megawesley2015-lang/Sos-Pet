@@ -94,6 +94,12 @@ export const createPetSchema = z.object({
     .union([z.literal("on"), z.literal("true"), z.boolean(), z.undefined()])
     .transform((v) => v === "on" || v === "true" || v === true),
 
+  recompensa: z
+    .string()
+    .max(120, "Máximo 120 caracteres")
+    .optional()
+    .transform((v) => (v?.trim() ? v.trim() : null)),
+
   // Geolocalização — opcional (pode ser capturada via GPS no client)
   latitude: z.preprocess(
     (v) => (v === "" || v == null ? undefined : Number(v)),

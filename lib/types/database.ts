@@ -701,6 +701,7 @@ export type Database = {
           neighborhood: string
           owner_id: string | null
           photo_url: string | null
+          recompensa: string | null
           sex: string | null
           size: string | null
           species: string
@@ -732,6 +733,7 @@ export type Database = {
           neighborhood: string
           owner_id?: string | null
           photo_url?: string | null
+          recompensa?: string | null
           sex?: string | null
           size?: string | null
           species: string
@@ -763,6 +765,7 @@ export type Database = {
           neighborhood?: string
           owner_id?: string | null
           photo_url?: string | null
+          recompensa?: string | null
           sex?: string | null
           size?: string | null
           species?: string

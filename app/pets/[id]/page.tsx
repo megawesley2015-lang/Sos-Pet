@@ -426,6 +426,15 @@ export default async function PetDetailPage({ params, searchParams }: PageProps)
                 phoneHref={`tel:${pet.contact_phone}`}
               />
 
+              {pet.kind === "lost" && pet.recompensa && (
+                <div className="mt-3 flex items-center gap-2 rounded-xl border border-brand-500/30 bg-brand-500/10 px-3 py-2">
+                  <span className="text-lg">🏆</span>
+                  <div>
+                    <p className="text-xs font-bold text-brand-700">Recompensa oferecida</p>
+                    <p className="text-sm font-semibold text-fg">{pet.recompensa}</p>
+                  </div>
+                </div>
+              )}
               {pet.kind === "lost" && (
                 <p className="mt-3 text-xs text-fg-subtle">
                   Encontrou {pet.name ?? "o pet"}? Avise o tutor antes de tudo. Nunca pague recompensa antecipada.
